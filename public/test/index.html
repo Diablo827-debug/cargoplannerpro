@@ -376,6 +376,7 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 <div class="dk" style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px"><label class="ball"><input type="checkbox" id="dkOn"> <b>Nocne liczenie</b></label>
 <span>o godz.</span><input type="time" id="dkTime" value="20:00" style="width:120px"><span>liczyć i drukować na</span><select id="dkDays" style="min-height:44px;font-size:16px"><option value="1">1 dzień (jutro)</option><option value="2">2 dni</option><option value="3">3 dni</option><option value="5">5 dni</option><option value="7" selected>tydzień</option><option value="14">2 tygodnie</option></select><span>do przodu</span></div>
 <div class="dk"><span>Gotowe PDF zapisuj do</span><code id="dkPdf">— nie zapisuj PDF —</code><button class="btn" id="dkPickPdf">Wybierz folder</button></div>
+<div class="dk"><label class="ball"><input type="checkbox" id="dkLive"> <b>Rozpisuj od razu nowe zamówienia z folderu</b> <small class="muted">(liczy i zapisuje w ciągu minuty od pojawienia się pliku, bez druku)</small></label></div><div id="dkLiveMsg" class="muted" style="font-size:13px"></div>
 <div class="dk"><label class="ball"><input type="checkbox" id="dkPrint"> <b>Drukuj sam po policzeniu</b></label></div>
 <div class="dk" id="dkPrRow"><span>Etykiety (termiczna 150×100)</span><select id="dkPrL" style="min-height:44px;flex:1;min-width:180px"></select></div>
 <div class="dk" id="dkPrRow2b"><label class="ball"><input type="checkbox" id="dkA4"> Drukuj też ułożenie palet na A4</label></div><div class="dk" id="dkPrRow2"><span>Ułożenie palet (A4)</span><select id="dkPrA" style="min-height:44px;flex:1;min-width:180px"></select></div>
@@ -1662,8 +1663,29 @@ catch(e){if(!(e&&e.done)){console.error(e);msg='Błąd nocnego liczenia: '+(e&&e
 try{dkSet=await DK.nightlyDone({msg})&&await DK.getSettings()||dkSet}catch(e){}$('saveMsg').innerHTML=`<p class="msg info">${esc(msg)}</p>`;dkRender()}
 if(DK){$('deskWeb').hidden=true;$('deskApp').hidden=false;
 DK.getSettings().then(async s=>{dkSet=s||{};if(!dkGet('gds-d7',false)){dkPut('gds-d7',true);dkSet=await DK.setSettings({daysAhead:7})}if(!dkSet.folder)$('deskCard').open=true;dkRender()});
-DK.onFolder(f=>{dkFiles=f||[];planFiles=dkFiles;dkRender();planRender()});DK.onNightly(o=>dkNightly(o));
+DK.onFolder(f=>{dkFiles=f||[];planFiles=dkFiles;dkRender();planRender();dkLive()});DK.onNightly(o=>dkNightly(o));
 const setS=async o=>{dkSet=await DK.setSettings(o);dkRender()};
+/* ===== na bieżąco: nowy plik w folderze → od razu policz i zapisz (bez druku) ===== */
+const liveOn=()=>{try{return localStorage.getItem('gds-live')!=='0'}catch(e){return true}};
+var liveBusy=false,lastAct=Date.now();['pointerdown','keydown','input'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},true));
+window.dkLive=async function(force){if(!DK||!liveOn()||liveBusy||running)return;const canSave=!!db&&!(multi&&!cid);if(!canSave)return;
+const S=dkSeen();if(!Object.keys(S).length)return;/* pierwszy wybór folderu: stare pliki nie są nowe */
+const savedAt={};(savedDocs||[]).forEach(d=>{const x=d.data()||{};if(x.ord)savedAt[String(x.ord)]=Math.max(savedAt[String(x.ord)]||0,x.updatedAt||0)});
+const nw=(dkFiles||[]).filter(f=>/\.(xlsx?|csv)$/i.test(f.name)&&!(S[f.path]&&S[f.path]>=Math.round(f.mtime)));if(!nw.length)return;
+/* nie przeszkadzaj, gdy właśnie coś poprawiasz – poczekaj na minutę spokoju */
+if(!force&&Date.now()-lastAct<60000){$('dkLiveMsg').textContent=`Nowe pliki: ${nw.length} – policzę, gdy przez minutę nic nie będziesz klikać.`;setTimeout(()=>dkLive(),61000-(Date.now()-lastAct));return}
+liveBusy=true;const keepOn=batch.find(b=>b.on),keepRes=result,keepPal=curPal,done=[],skip=[],bad=[];
+try{for(const f of nw){let F;try{F=await dkFile(f)}catch(e){bad.push(f.name);continue}
+ const before=new Set(batch);await importMany([F]);const b=batch.find(x=>!before.has(x)&&x.file===F.name)||batch.find(x=>x.file===F.name);if(!b){bad.push(f.name);continue}
+ if(savedAt[String(b.ord)]&&savedAt[String(b.ord)]>f.mtime&&!b.res){skip.push(b.ord);continue}
+ const pe=boardData().find(e=>e.ord===String(b.ord));if(pe&&pe.due)b.due=pe.due;if(pe&&pe.plan){const bd=badgeDest(pe.plan.badge);if(bd)b.dest=bd;if(skipAuto(pe.plan)){skip.push(b.ord+' (ręcznie)');continue}}
+ quiet=true;try{openBatch(batch.indexOf(b));result=null;await calculate();b.res=result;b.saved=false;if(result){b.st=result.pallets.length+' pal. · '+result.pallets.map(p=>p.L+'×'+p.W).join(', ');b.cls=result.unplaceable.length?'warn':'ok';currentPlanId=null;currentPlanName='';$('planName').value='Zlecenie '+b.ord;await savePlan();b.saved=true;done.push(b.ord);if(hasGab(b))revAdd([b])}else{b.st='✗ nie da się ułożyć';b.cls='bad';bad.push(b.ord)}}finally{quiet=false}}
+ const S2=dkSeen();nw.forEach(f=>S2[f.path]=Math.round(f.mtime));dkPut('gds-seen',S2)}
+finally{liveBusy=false;if(keepOn&&batch.includes(keepOn)){quiet=true;openBatch(batch.indexOf(keepOn));quiet=false}else if(keepRes){result=keepRes;curPal=keepPal;showResult()}renderBatch();boardRender()}
+const t=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const m=`${t} – rozpisane i zapisane: ${done.length?done.join(', '):'—'}${skip.length?' · pominięte: '+skip.join(', '):''}${bad.length?' · błąd: '+bad.join(', '):''}`;
+$('dkLiveMsg').textContent=m;if(done.length)$('saveMsg').innerHTML=`<p class="msg info">📥 Nowe zamówienia z folderu rozpisane i zapisane: ${done.join(', ')}. Nic nie drukowałem – sprawdź i drukuj dzień, kiedy chcesz.</p>`};
+if(DK){$('dkLive').checked=liveOn();$('dkLive').onchange=e=>{try{localStorage.setItem('gds-live',e.target.checked?'1':'0')}catch(x){}if(e.target.checked)dkLive(true)}}
+
 $('dkPick').onclick=async()=>{const p=await DK.pickFolder('orders');if(p){dkSet=await DK.getSettings();dkFiles=await DK.listFolder();
 /* pliki już leżące w folderze przy pierwszym wyborze nie są „nowe” – nowe są tylko te, które dojdą później */const S2=dkSeen();if(!Object.keys(S2).length){dkFiles.forEach(f=>S2[f.path]=Math.round(f.mtime));dkPut('gds-seen',S2)}dkRender()}};
 $('dkPickPdf').onclick=async()=>{const p=await DK.pickFolder('pdf');if(p){dkSet=await DK.getSettings();dkRender()}};
