@@ -258,6 +258,8 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 #fixCard{display:none!important}#mebCopy{background:var(--card);box-shadow:none;border-color:var(--bd);color:var(--tx)}
 #board .bday>summary{font-size:14px}#board .bday>summary .tag{font-size:10.5px}
 .colR .rec .kpi b{font-size:17px}
+.lab .lday{font-size:7mm;font-weight:800;text-align:center;border:.6mm solid #000;border-radius:2mm;padding:1mm 0;margin:1mm 0 2mm}
+#board .bact{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}#board .bact .btn{padding:6px 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -389,7 +391,7 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 </section>
 <details id="planCard" class="card desk">
 <summary><b>📅 Harmonogram wydań</b> <small id="planSum" class="muted"></small></summary>
-<div class="dk"><label class="btn or" style="cursor:pointer">📄 Wczytaj PDF planu wydań<input type="file" id="planFile" accept=".pdf,application/pdf" hidden></label><span class="muted" style="font-size:13px">z mebway.app → „Plan wydań” → PDF</span></div>
+<div class="dk"><label class="btn or" style="cursor:pointer">📄 Wczytaj PDF planu wydań<input type="file" id="planFile" accept=".pdf,application/pdf" multiple hidden></label><span class="muted" style="font-size:13px">z mebway.app → „Plan wydań” → PDF</span></div>
 <div id="planMsg"></div><div id="planView"></div>
 </details>
 <section class="card" id="boardCard"><h2>Zamówienia <small class="muted" style="font-weight:500;font-size:12px">R rozpisane · D wydrukowane · W wydane</small></h2>
@@ -1022,15 +1024,18 @@ renderBatch();if(keep.on>=0)openBatch(keep.on);result=keep.result;curPal=keep.cu
 if(!rows.length){sm.innerHTML='<p class="msg err">Brak palet z płyty do wydruku.</p>';return}
 if(opt.pi!=null){const keepR=rows.filter(x=>x.r.pallets.indexOf(x.p)===opt.pi);rows.length=0;rows.push(...keepR);if(!rows.length){sm.innerHTML='<p class="msg err">Ta paleta jest pusta.</p>';return}}
 const today=new Date().toLocaleDateString('pl-PL'),D={PL:'POLSKA',ES:'HISZPANIA',US:'USA'};const isPar=x=>x.r.cfg&&x.r.cfg.parcel;
-const grp={};rows.forEach(x=>{const d=x.r.dest||'PL',key=d+'|'+x.p.L+'|'+x.p.W;(grp[key]=grp[key]||{d,L:x.p.L,W:x.p.W,deck:x.p.deck,c:0,o:new Set()}).c++;grp[key].o.add(x.b.ord)});
-const G=Object.values(grp).sort((a,b)=>a.d.localeCompare(b.d)||b.L-a.L||b.W-a.W);const pages=[];
-const EXTRA=(()=>{const ex={};rows.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);return E.length?`<div class="lex">${E.map(([k,q])=>`<span>${k} cm – <b>${q}</b> szt.</span>`).join('')}</div>`:''})();
-if(opt.pi==null){const seen=new Map();rows.forEach(x=>{if(!seen.has(x.r))seen.set(x.r,{ord:String(x.b.ord||'—'),due:x.b.due||'',r:x.r})});pages.push(sumPages([...seen.values()]))}
-const CAP=14,PG=[];for(let i=0;i<G.length;i+=CAP*2)PG.push(G.slice(i,i+CAP*2));
+const pages=[];if(opt.pi==null&&!opt.cutOnly){const seen=new Map();rows.forEach(x=>{if(!seen.has(x.r))seen.set(x.r,{ord:String(x.b.ord||'—'),due:x.b.due||'',r:x.r})});pages.push(sumPages([...seen.values()]))}
 const tbl=(part,fs,rh)=>`<table class="lt" style="font-size:${fs}mm"><tr><th>Wymiar</th><th>Blat</th><th>Szt.</th></tr>${part.map(g=>`<tr style="height:${rh}mm"><td><b>${g.L} × ${g.W}</b>${g.L>240?' <small>gab.</small>':''}</td><td>${g.d==='US'?'skrz.':g.deck+' mm'}</td><td><b>${g.c}</b></td></tr>`).join('')}</table>`;
-if(opt.pi==null)PG.forEach((GG,pi)=>{const cols=GG.length>CAP?2:1,per=Math.ceil(GG.length/cols),rh=cols>1?7:Math.min(10,100/Math.max(per,1)),fs=rh*.66;
-pages.push(`<div class="lab labv"><div class="lh"><b>PALETY NA DZIŚ</b><span>${today}${PG.length>1?' · '+(pi+1)+'/'+PG.length:''}</span></div><div class="lcols">${Array.from({length:cols},(_,c)=>tbl(GG.slice(c*per,(c+1)*per),fs,rh)).join('')}</div>${pi===PG.length-1?EXTRA:''}</div>`)});
-rows.forEach(x=>{const d=x.r.dest||'PL';pages.push(`<div class="lab"><div class="lh"><b>${x.p.L} × ${x.p.W} cm</b><span>${x.b.due?'termin '+esc(/^\d{4}-\d\d-\d\d$/.test(x.b.due)?new Date(x.b.due+'T00:00').toLocaleDateString('pl-PL'):x.b.due):''}</span></div><div class="lbig" style="font-size:${Math.round((String(x.b.ord).length>8?Math.max(9,Math.round(150/String(x.b.ord).length)):24)*(x.p.gab?.78:1))}mm">${esc(x.b.ord)}</div>${x.p.gab?'<div class="lmid"><b>GABARYT</b></div>':''}<div class="lmid">${d==='US'?(isPar(x)?'paczka':'skrzynia'):'blat '+x.p.deck+' mm'} · ${isPar(x)?'paczka':'paleta'} ${x.k+1}/${x.n}</div><div class="lf">wys. z paletą ${x.p.tot} cm · ok. ${Math.round(x.p.gross)} kg · ${x.p.placed.length} el.</div></div>`)});
+/* palety do wycięcia – osobno na każdy dzień wysyłki: „NA PONIEDZIAŁEK 1.12.2026” */
+const byDay={};rows.forEach(x=>{const k=String(x.b.due||'');(byDay[k]=byDay[k]||[]).push(x)});
+if(opt.pi==null)Object.keys(byDay).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b)).forEach(dk=>{const RR=byDay[dk];const iso=/^\d{4}-\d\d-\d\d$/.test(dk);const dayName=iso?dowOf(dk).toUpperCase():'';const dayDate=iso?new Date(dk+'T00:00').toLocaleDateString('pl-PL'):dk;
+const grp={};RR.forEach(x=>{const d=x.r.dest||'PL',key=d+'|'+x.p.L+'|'+x.p.W;(grp[key]=grp[key]||{d,L:x.p.L,W:x.p.W,deck:x.p.deck,c:0,o:new Set()}).c++;grp[key].o.add(x.b.ord)});
+const G=Object.values(grp).sort((a,b)=>a.d.localeCompare(b.d)||b.L-a.L||b.W-a.W);
+const ex={};RR.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);const EXTRA=E.length?`<div class="lex">${E.map(([k,q])=>`<span>${k} cm – <b>${q}</b> szt.</span>`).join('')}</div>`:'';
+const CAP=14,PG=[];for(let i=0;i<G.length;i+=CAP*2)PG.push(G.slice(i,i+CAP*2));
+PG.forEach((GG,pi)=>{const cols=GG.length>CAP?2:1,per=Math.ceil(GG.length/cols),rh=cols>1?7:Math.min(10,92/Math.max(per,1)),fs=rh*.66;
+pages.push(`<div class="lab labv"><div class="lh"><b>PALETY DO WYCIĘCIA</b><span>${PG.length>1?(pi+1)+'/'+PG.length:''}</span></div>${dk?`<div class="lday">NA ${dayName?dayName+' ':''}${esc(dayDate)}</div>`:''}<div class="lcols">${Array.from({length:cols},(_,c)=>tbl(GG.slice(c*per,(c+1)*per),fs,rh)).join('')}</div>${pi===PG.length-1?EXTRA:''}</div>`)})});
+if(!opt.cutOnly)rows.forEach(x=>{const d=x.r.dest||'PL';pages.push(`<div class="lab"><div class="lh"><b>${x.p.L} × ${x.p.W} cm</b><span>${x.b.due?'termin '+esc(/^\d{4}-\d\d-\d\d$/.test(x.b.due)?new Date(x.b.due+'T00:00').toLocaleDateString('pl-PL'):x.b.due):''}</span></div><div class="lbig" style="font-size:${Math.round((String(x.b.ord).length>8?Math.max(9,Math.round(150/String(x.b.ord).length)):24)*(x.p.gab?.78:1))}mm">${esc(x.b.ord)}</div>${x.p.gab?'<div class="lmid"><b>GABARYT</b></div>':''}<div class="lmid">${d==='US'?(isPar(x)?'paczka':'skrzynia'):'blat '+x.p.deck+' mm'} · ${isPar(x)?'paczka':'paleta'} ${x.k+1}/${x.n}</div><div class="lf">wys. z paletą ${x.p.tot} cm · ok. ${Math.round(x.p.gross)} kg · ${x.p.placed.length} el.</div></div>`)});
 const out=$('bPrint');out.innerHTML=pages.join('');document.body.classList.add('bprint','lprint');
 const printedEnts=[...new Map(rows.map(x=>[x.r,{ord:x.b.ord,due:x.b.due,res:x.r}])).values()];
 const done=()=>{document.body.classList.remove('bprint','lprint');out.innerHTML='';removeEventListener('afterprint',done);if(!opt.noMark)prMark(printedEnts);try{planRender()}catch(e){}};addEventListener('afterprint',done);
@@ -1517,8 +1522,11 @@ const status=(txt.match(/\b(Wstrzymane|Zaplanowane|W pakowaniu|Gotowe|Wydane)\b/
 let note=txt.replace(method,'').replace(status,'').replace(/^-\s*/,'').replace(/bez m²|[\d.,]+\s*m²|\d+\s*pal\.|^\s*-\s*|\s-\s/g,' ').replace(/\b[A-Z]{2}\b/,'').replace(/\s+/g,' ').trim();
 if(!day.orders.some(o=>o.ord===n.s))day.orders.push({ord:n.s,badge,pal:pal?+pal:null,m2:m2||'',status,method,note:note.slice(0,140)})})})}
 return Object.values(out).sort((a,b)=>a.date<b.date?-1:1)}
-const planAll=()=>{try{return JSON.parse(localStorage.getItem('gds-plans')||'{}')}catch(e){return{}}};
-function planStore(days){const P=planAll();try{planDiff(P,days)}catch(e){console.warn(e)}days.forEach(d=>P[d.date]=d);const lim=new Date(Date.now()-21*86400000).toISOString().slice(0,10);Object.keys(P).forEach(k=>{if(k<lim)delete P[k]});try{localStorage.setItem('gds-plans',JSON.stringify(P))}catch(e){}return P}
+const planRaw=()=>{try{return JSON.parse(localStorage.getItem('gds-plans')||'{}')}catch(e){return{}}};
+/* plan z ręcznymi zmianami dat: ręczna data wygrywa, dopóki nie wczytasz nowszego planu z tym zamówieniem */
+const planAll=()=>{const P=planRaw();const OV=(typeof META!=='undefined'&&META.due)||{};const ks=Object.keys(OV);if(!ks.length)return P;
+Object.keys(P).forEach(d=>{const D=P[d];D.orders=(D.orders||[]).filter(o=>{const v=OV[o.ord];if(!v||!v.d||v.d===d||(D.at||0)>(v.at||0))return true;const T=P[v.d]=P[v.d]||{date:v.d,orders:[],at:0};if(!T.orders.some(x=>x.ord===o.ord))T.orders.push({...o,moved:d});return false})});return P};
+function planStore(days,noSync){const P=planRaw();if(!noSync)try{planDiff(P,days)}catch(e){console.warn(e)}const now=Date.now();days.forEach(d=>{if(!d.at)d.at=now;P[d.date]=d});if(!noSync&&typeof metaRef==='function'){const r=metaRef('_plans');if(r&&r.set){const o={};days.forEach(d=>o[d.date]=d);r.set({days:o},{merge:true}).catch(e=>console.warn(e))}}const lim=new Date(Date.now()-21*86400000).toISOString().slice(0,10);Object.keys(P).forEach(k=>{if(k<lim)delete P[k]});try{localStorage.setItem('gds-plans',JSON.stringify(P))}catch(e){}return P}
 const isoDay=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 const DOWS=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];const dowOf=d=>DOWS[new Date(d+'T12:00').getDay()];
 let planFiles=null;const numsOf=n=>(String(n).match(/\d{3,7}/g)||[]);
@@ -1583,9 +1591,10 @@ attachSaved(mt);const inPlan=b=>!!b.plan&&dates.includes(b.due);
 const canSave=!!db&&!(multi&&!cid)&&opt.save!==false;if(canSave)await saveBatch();batch=keepB;batch.forEach(b=>b.sel=inPlan(b)&&!!b.res);renderBatch();
 const done=batch.filter(b=>inPlan(b)&&b.res);const nP=done.reduce((a,b)=>a+b.res.pallets.length,0);
 msgEl.innerHTML=`<p class="msg ${miss.length?'warn':'info'}">Policzono ${done.length} zam. (${nP} palet) na ${dates.length===1?dowOf(dates[0])+' '+fmtD(dates[0]):dates.length+' dni'}.${canSave?' Zapisane w „Moje plany”.':opt.save===false?' <b>Nic nie zapisano ani nie wydrukowano</b> – przejrzyj zamówienia na liście, popraw co trzeba i kliknij „💾 Zapisz wszystkie”, a potem „🖨 Drukuj dzienne z zapisanych”.':''}${miss.length?` Brak pliku Excel dla: ${miss.join(', ')}.`:''}${ded.length?` Transport dedykowany (ręcznie): ${ded.join(', ')}.`:''}</p>`;planRender();return{n:done.length,nP,miss,canSave,ded}}
-$('planFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('planMsg').innerHTML='<p class="msg info">Czytam plan…</p>';
-try{const days=await parsePlan(await f.arrayBuffer(),f.name);if(!days.length)throw new Error('nie znalazłem dni ani numerów zamówień');planStore(days);const n=days.reduce((a,d)=>a+d.orders.length,0);
-$('planMsg').innerHTML=`<p class="msg info">Plan wczytany: ${fmtD(days[0].date)}–${fmtD(days[days.length-1].date)}, ${n} zamówień.</p>`;$('planCard').open=true;planRender()}catch(x){console.error(x);$('planMsg').innerHTML=`<p class="msg err">Nie udało się odczytać planu: ${esc(x.message||x)}</p>`}};
+$('planFile').onchange=async e=>{const FS=[...e.target.files];e.target.value='';if(!FS.length)return;$('planMsg').innerHTML='<p class="msg info">Czytam plan…</p>';const out=[];
+/* kilka planów naraz (np. 2–4 tygodnie): starszy najpierw, nowszy nadpisuje te same dni */FS.sort((a,b)=>(a.lastModified||0)-(b.lastModified||0)||a.name.localeCompare(b.name));
+for(const f of FS){try{const days=await parsePlan(await f.arrayBuffer(),f.name);if(!days.length)throw new Error('nie znalazłem dni ani numerów zamówień');planStore(days);const n=days.reduce((a,d)=>a+d.orders.length,0);out.push(`<p class="msg info">${esc(f.name)}: ${fmtD(days[0].date)}–${fmtD(days[days.length-1].date)}, ${n} zamówień${db?' – zapisane w bazie':''}.</p>`)}catch(x){console.error(x);out.push(`<p class="msg err">${esc(f.name)}: nie udało się odczytać planu – ${esc(x.message||x)}</p>`)}}
+$('planMsg').innerHTML=out.join('');$('planCard').open=true;planRender()};
 setTimeout(()=>planRender(),0);
 /* ================= PROGRAM NA WINDOWS: folder zamówień + nocne liczenie ================= */
 const DK=window.gdsDesktop||null;let dkFiles=[],dkSet={};
@@ -1674,11 +1683,12 @@ $('prgBtn').onclick=()=>{try{$('prgDlg').showModal()}catch(e){$('prgDlg').setAtt
 document.querySelectorAll('dialog.sdlg [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog.sdlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 /* stan wspólny w bazie (stacks/_status i stacks/_dims – bez updatedAt, więc nie pojawiają się na liście planów) */
-let META={wyd:{},prn:{}},DIMS={},metaKey='',metaUns=[];
-try{DIMS=JSON.parse(localStorage.getItem('gds-dims')||'{}')}catch(e){}try{META.wyd=JSON.parse(localStorage.getItem('gds-wyd')||'{}')}catch(e){}
+let META={wyd:{},prn:{},due:{}},DIMS={},metaKey='',metaUns=[];
+try{DIMS=JSON.parse(localStorage.getItem('gds-dims')||'{}')}catch(e){}try{META.due=JSON.parse(localStorage.getItem('gds-due')||'{}')}catch(e){}try{META.wyd=JSON.parse(localStorage.getItem('gds-wyd')||'{}')}catch(e){}
 function metaRef(id){try{return db&&!(multi&&!cid)?db.collection(P('stacks')).doc(id):null}catch(e){return null}}
-function metaSub(){const k=(db?'1':'0')+'|'+(cid||'');if(k===metaKey)return;metaKey=k;metaUns.forEach(u=>{try{u()}catch(e){}});metaUns=[];const a=metaRef('_status'),b=metaRef('_dims');if(!a)return;
-if(a.onSnapshot)metaUns.push(a.onSnapshot(d=>{const x=d.data()||{};META.wyd=x.wyd||{};META.prn=x.prn||{};try{localStorage.setItem('gds-wyd',JSON.stringify(META.wyd))}catch(e){}boardRender()},()=>{}));
+function metaSub(){const k=(db?'1':'0')+'|'+(cid||'');if(k===metaKey)return;metaKey=k;metaUns.forEach(u=>{try{u()}catch(e){}});metaUns=[];const a=metaRef('_status'),b=metaRef('_dims'),c=metaRef('_plans');if(!a)return;
+if(c&&c.onSnapshot)metaUns.push(c.onSnapshot(d=>{const R=(d.data()||{}).days||{};const L=planRaw();const nw=Object.values(R).filter(x=>x&&x.date&&(!L[x.date]||(x.at||0)>(L[x.date].at||0)));if(nw.length){planStore(nw,true);planRender()}},()=>{}));
+if(a.onSnapshot)metaUns.push(a.onSnapshot(d=>{const x=d.data()||{};META.wyd=x.wyd||{};META.prn=x.prn||{};META.due=x.due||{};try{localStorage.setItem('gds-due',JSON.stringify(META.due))}catch(e){}try{localStorage.setItem('gds-wyd',JSON.stringify(META.wyd))}catch(e){}boardRender()},()=>{}));
 if(b.onSnapshot)metaUns.push(b.onSnapshot(d=>{DIMS={...DIMS,...(d.data()||{})};try{localStorage.setItem('gds-dims',JSON.stringify(DIMS))}catch(e){}},()=>{}))}
 /* pamięć ręcznych poprawek mebla: nazwa + wymiar z pliku → Twój wymiar, rodzaj i ułożenie */
 const memNorm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -1701,7 +1711,7 @@ Object.keys(PL).forEach(d=>(PL[d].orders||[]).forEach(o=>{const e=get(o.ord);if(
 batch.forEach(b=>{const e=get(b.ord);e.b=b;if(!e.due)e.due=b.due||'';e.dest=b.dest||'PL'});
 const nwst={};(savedDocs||[]).forEach(d=>{const x=d.data()||{};if(!x.ord)return;const k=String(x.ord);if(!nwst[k]||String(x.updatedAt||'')>String(nwst[k].data().updatedAt||''))nwst[k]=d});
 Object.entries(nwst).forEach(([k,d])=>{const e=get(k);e.doc=d;const x=d.data();if(!e.due)e.due=x.due||'';if(!e.dest)e.dest=x.dest||'PL'});
-const plan=e=>e.plan&&badgeDest(e.plan.badge);M.forEach(e=>{if(!e.dest)e.dest=plan(e)||'PL'});return[...M.values()]}
+const plan=e=>e.plan&&badgeDest(e.plan.badge);const OV=META.due||{};M.forEach(e=>{if(!e.dest)e.dest=plan(e)||'PL';const v=OV[e.ord];if(v&&v.d&&!(e.plan&&e.due!==v.d)){e.due=v.d;e.manual=true}});return[...M.values()]}
 function entPals(e){if(e.b&&e.b.res)return e.b.res.pallets||[];if(e.doc)return(e.doc.data().pallets)||[];return null}
 function entBad(e,R){const ps=entPals(e)||[];const un=(e.b&&e.b.res&&e.b.res.unplaceable&&e.b.res.unplaceable.length)||0;return R.has(e.ord)||un>0||ps.some(p=>p.gab&&!p.acc)}
 function boardRender(){const el=$('board');if(!el)return;metaSub();const today=isoDay(new Date()),lim=isoDay(new Date(Date.now()-14*86400000));const PR=prGet(),W=META.wyd||{},R=new Set(revGet().map(x=>x.ord)),pd=pdGet();
@@ -1713,7 +1723,7 @@ const groups={};act.forEach(e=>{const k=!e.due?'~':e.due<today?'<':e.due;(groups
 const keys=Object.keys(groups).sort((a,b)=>a==='<'?-1:b==='<'?1:a==='~'?1:b==='~'?-1:a.localeCompare(b));
 const row=e=>{const ps=entPals(e),bad=entBad(e,R),pr=PR[e.ord],ded=e.plan&&isDedic(e.plan),hold=e.plan&&/wstrzym/i.test(e.plan.status||'');
 const unsaved=e.b&&e.b.res&&!e.b.saved&&!e.b.fromSave;const pt=ded?'<span class="muted">transport dedykowany – ręcznie</span>':hold?'<span class="muted">wstrzymane</span>':ps&&ps.length?ps.slice(0,4).map(p=>p.L+'×'+p.W).join(' · ')+(ps.length>4?` +${ps.length-4}`:''):'<span class="muted">nie policzone</span>';
-return`<tr data-o="${esc(e.ord)}" class="${e.ord===boardSel?'on':''}${bad?' bad':''}"><td class="n">${esc(e.ord)}</td><td><span class="dst ${e.dest}">${e.dest}</span></td><td class="p">${pt}${bad?' <span class="tag r">sprawdź</span>':''}${unsaved?' <span class="tag w">niezapisane</span>':''}${moved[e.ord]?` <span class="tag w" title="przeniesione w nowym planie">z ${sdow(moved[e.ord])}</span>`:''}</td>
+return`<tr data-o="${esc(e.ord)}" class="${e.ord===boardSel?'on':''}${bad?' bad':''}"><td class="n">${esc(e.ord)}</td><td><span class="dst ${e.dest}">${e.dest}</span></td><td class="p">${pt}${bad?' <span class="tag r">sprawdź</span>':''}${unsaved?' <span class="tag w">niezapisane</span>':''}${moved[e.ord]?` <span class="tag w" title="przeniesione w nowym planie">z ${sdow(moved[e.ord])}</span>`:''}${e.manual?' <span class="tag" title="data wysyłki zmieniona ręcznie">📅 ręcznie</span>':''}</td>
 <td class="c"><span class="ck a${e.doc?' y':''}" title="${e.doc?'Rozpisane i zapisane':'Nie zapisane'}">${e.doc?'✓':''}</span></td><td class="c"><button class="ck${pr?' y':''}" data-ckd="${esc(e.ord)}" title="${pr?'Wydrukowane '+new Date(pr.at).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'})+' – kliknij, aby odznaczyć':'Nie drukowane – kliknij, aby oznaczyć ręcznie'}">${pr?'✓':''}</button></td><td class="c"><button class="ck${W[e.ord]?' y':''}" data-ckw="${esc(e.ord)}" title="${W[e.ord]?'Wydane – kliknij, aby cofnąć':'Oznacz jako wydane (trafi do archiwum)'}">${W[e.ord]?'✓':''}</button></td></tr>`};
 const tbl=L=>`<table class="otb"><tr><th>Nr</th><th></th><th>Palety</th><th class="c">R</th><th class="c">D</th><th class="c">W</th></tr>${L.sort(byNum).map(row).join('')}</table>`;
 const firstDay=keys.find(k=>k!=='<'&&k!=='~');const oSt=(()=>{try{return JSON.parse(sessionStorage.getItem('gds-bopen')||'null')}catch(e){return null}})();
@@ -1722,11 +1732,11 @@ const name=k==='<'?'Zaległe – jeszcze nie wydane':k==='~'?'Bez daty':`${dowOf
 return`<details class="bday${k===today?' today':''}${k==='<'?' late':''}" data-k="${k}"${isOpen?' open':''}><summary>${name} <span class="tag">${L.length} zam.${nP?' · '+nP+' pal.':''}</span>${nc?`<span class="tag w">${nc} nie policzone</span>`:''}${nb?`<span class="tag r">${nb} sprawdź</span>`:''}<span class="sp"></span>${k.length===10?`${PL_has(k)?`<button class="btn" data-bcalc="${k}" title="Policz zamówienia z planu na ten dzień (bez zapisu i druku)">▶ Policz</button>`:''}<button class="btn or" data-blab="${k}" title="Zestawienie + do cięcia + etykiety – tylko jeszcze niedrukowane">🖨 Etykiety dnia</button><button class="btn" data-bpdf="${k}" title="PDF wszystkich zapisanych zamówień dnia${DK&&dkSet.pdfFolder?' do folderu '+esc(dkSet.pdfFolder):''}">PDF dnia</button>`:''}</summary>${tbl(L)}</details>`}).join('');
 if(!keys.length)h=`<p class="muted" style="margin:6px 0">${q?'Brak zamówień pasujących do wyszukiwania.':'Brak aktywnych zamówień. Wczytaj plan wydań (PDF) albo pliki Excel zamówień.'}</p>`;
 if(arch.length)h+=`<details class="barch"${q?' open':''}><summary>Archiwum – wydane i starsze (${arch.length})</summary>${tbl(arch.sort((a,b)=>String(b.due).localeCompare(String(a.due))).slice(0,150))}</details>`;
-el.innerHTML=h;
+h=`<div class="bact"><button class="btn" data-bweek="1" title="Same wykazy palet do wycięcia – osobna kartka na każdy dzień wysyłki (z zapisanych zamówień)">🪚 Do cięcia – cały tydzień</button></div>`+h;el.innerHTML=h;
 el.querySelectorAll('details.bday').forEach(d=>d.addEventListener('toggle',()=>{let o={};try{o=JSON.parse(sessionStorage.getItem('gds-bopen')||'{}')||{}}catch(e){}o[d.dataset.k]=d.open;try{sessionStorage.setItem('gds-bopen',JSON.stringify(o))}catch(e){}}));
 const bw=$('bwN');if(bw)bw.textContent=batch.length?'· '+batch.length:''}
 const PL_has=d=>{const P=planAll();return!!(P[d]&&P[d].orders&&P[d].orders.length)};
-$('board').addEventListener('click',async e=>{const bc=e.target.closest('[data-bcalc]');if(bc){e.preventDefault();planRun([bc.dataset.bcalc],{save:false});return}
+$('board').addEventListener('click',async e=>{if(e.target.closest('[data-bweek]')){cutWeek();return}const bc=e.target.closest('[data-bcalc]');if(bc){e.preventDefault();planRun([bc.dataset.bcalc],{save:false});return}
 const bl=e.target.closest('[data-blab]');if(bl){e.preventDefault();dayPrint(bl.dataset.blab,false);return}const bp=e.target.closest('[data-bpdf]');if(bp){e.preventDefault();dayPrint(bp.dataset.bpdf,true);return}
 const cd=e.target.closest('[data-ckd]');if(cd){e.stopPropagation();const o=cd.dataset.ckd,P=prGet();if(P[o]){if(!confirm(`Odznaczyć „wydrukowane” dla ${o}? Wtedy wydrukuje się ponownie przy druku dnia.`))return;delete P[o];prPut(P)}else{const en=boardData().find(x=>x.ord===o);const ps=en&&entPals(en);P[o]={at:Date.now(),day:(en&&en.due)||'',sig:ps?palSig({pallets:ps}):'',n:1};prPut(P)}boardRender();return}
 const cw=e.target.closest('[data-ckw]');if(cw){e.stopPropagation();const o=cw.dataset.ckw;const v=META.wyd[o]?null:Date.now();if(v)META.wyd[o]=v;else delete META.wyd[o];try{localStorage.setItem('gds-wyd',JSON.stringify(META.wyd))}catch(x){}const r=metaRef('_status');if(r&&r.set)r.set({wyd:{[o]:v}},{merge:true}).catch(()=>{});boardRender();return}
@@ -1736,7 +1746,7 @@ if(e.b){const i=batch.indexOf(e.b);openBatch(i);renderBatch()}
 else if(e.doc){loadPlan(e.doc.data(),e.doc.id)}
 else if(DK&&e.plan){try{const fs=await DK.listFolder();const f=fileFor(o,fs);if(f){const F=await dkFile(f);await importMany([F]);const b=batch.find(x=>String(x.ord)===o);if(b){b.due=e.due;b.plan=e.plan;const bd=badgeDest(e.plan.badge);if(bd)b.dest=bd;openBatch(batch.indexOf(b));renderBatch()}}else $('saveMsg').innerHTML=`<p class="msg warn">Brak pliku Excel zamówienia ${esc(o)} w folderze.</p>`}catch(x){}}
 else $('saveMsg').innerHTML=`<p class="msg warn">Zamówienie ${esc(o)} jest tylko w planie – wrzuć jego plik Excel albo użyj „▶ Policz” przy dniu.</p>`;
-boardRender();$('secOrder').scrollIntoView({block:'nearest'})}
+if(e.due&&(e.b||e.doc))$('ordDate').value=e.due;boardRender();$('secOrder').scrollIntoView({block:'nearest'})}
 /* druk dnia z zapisanych: etykiety (tylko nowe) albo PDF (wszystkie) */
 async function dayPrint(d,pdf){const L=boardData().filter(e=>e.due===d&&!(e.plan&&(skipAuto(e.plan))));const PR=prGet();const list=[],noS=[],gab=[];
 L.forEach(e=>{if(!e.doc){if(entPals(e)||e.plan)noS.push(e.ord);return}list.push({ord:e.ord,due:d,res:resFromDoc(e.doc.data())})});
@@ -1773,6 +1783,18 @@ $('palPrint').onclick=()=>{if(!result||!result.pallets||!result.pallets[curPal])
 if(pd&&(pd.moved.length||pd.added.length||pd.removed.length))box.insertAdjacentHTML('afterbegin',`<div class="bchg">⚠ Zmiany względem poprzedniego planu (${fmtD(pd.a)}–${fmtD(pd.z)}): ${pd.moved.map(([o,f,t])=>`<b>${esc(o)}</b> ${sdow(f)} → ${sdow(t)}`).join(' · ')}${pd.added.length?`${pd.moved.length?' · ':''}nowe: ${pd.added.map(([o,d])=>`<b>${esc(o)}</b> (${sdow(d)})`).join(', ')}`:''}${pd.removed.length?` · usunięte: ${pd.removed.map(([o])=>`<b>${esc(o)}</b>`).join(', ')}`:''}</div>`);
 else if(pd)box.insertAdjacentHTML('afterbegin',`<div class="bchg" style="color:var(--ok)">✓ Nowy plan bez zmian w już zaplanowanych zamówieniach.</div>`);boardRender()}}
 $('savedQ').addEventListener('input',()=>boardRender());
+/* wykazy do cięcia na cały tydzień – każdy dzień na osobnej kartce */
+async function cutWeek(){const t=isoDay(new Date()),end=isoDay(new Date(Date.now()+7*86400000));const L=boardData().filter(e=>e.due&&e.due>=t&&e.due<=end&&e.doc&&!(e.plan&&skipAuto(e.plan)));const m=$('saveMsg');
+if(!L.length){m.innerHTML='<p class="msg err">Brak zapisanych zamówień na najbliższy tydzień – najpierw przelicz i zapisz.</p>';return}
+const list=L.sort((a,b)=>a.due.localeCompare(b.due)).map(e=>({ord:e.ord,due:e.due,res:resFromDoc(e.doc.data())}));const nd=new Set(list.map(x=>x.due)).size;
+const go=()=>printLabels(list,{force:true,noMark:true,cutOnly:true});if(DK&&dkSet.autoPrint&&DK.printSilent){const a=await dkPrintTo('',go,'labels');m.innerHTML=`<p class="msg ${a&&a.ok?'info':'err'}">${a&&a.ok?`Wydrukowano wykazy do cięcia: ${nd} dni.`:'Błąd drukarki'}</p>`}else{go();m.innerHTML=`<p class="msg info">Wykazy do cięcia: ${nd} dni, każdy na osobnej kartce.</p>`}
+const noS=boardData().filter(e=>e.due&&e.due>=t&&e.due<=end&&!e.doc&&!(e.plan&&skipAuto(e.plan))).map(e=>e.ord);if(noS.length)m.insertAdjacentHTML('beforeend',`<p class="msg warn">Niezapisane – nie ma ich w wykazie: ${noS.join(', ')}.</p>`)}
+/* ręczna zmiana daty wysyłki */
+function dueSet(o,d){const v={d,at:Date.now()};META.due[o]=v;try{localStorage.setItem('gds-due',JSON.stringify(META.due))}catch(e){}const r=metaRef('_status');if(r&&r.set)r.set({due:{[o]:v}},{merge:true}).catch(()=>{});
+batch.forEach(b=>{if(String(b.ord)===o)b.due=d});if(result&&String(result.ord||'')===o)result.due=d;boardSel=o;boardRender();planRender();
+$('saveMsg').innerHTML=`<p class="msg info">Data wysyłki ${esc(o)} zmieniona na ${dowOf(d)} ${fmtD(d)}. Zostaje, dopóki nie wczytasz nowszego planu wydań z tym zamówieniem.</p>`}
+$('ordDate').addEventListener('change',()=>{const o=String($('ordNo').value||'').trim(),d=$('ordDate').value;if(o&&/^\d{4}-\d\d-\d\d$/.test(d))dueSet(o,d)});
+
 
 const P=sub=>multi&&cid?`companies/${cid}/${sub}`:sub;
 const myMail=()=>String(myName||'').toLowerCase();
