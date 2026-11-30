@@ -843,7 +843,7 @@ if(deskT.test(txt)&&!/_(KR|KD|SB|SU|NW|RG|SZ)_/i.test(code)&&!/^(kontener|komod|
  const nK=/\b(maron|felix|elton|jasper|ronald|simon)\b/i.test(txt+' '+base)?2:/\b(natal|lucas|orson|kris|porter)\b/i.test(txt+' '+base)?1:0;
  F('blat',l,w,1,T);if(2-nK>0)F('bok',w-0.4,Math.max(1,h-T),2-nK,LT);F('blenda',Math.max(5,l-2*LT-1),hb,1,1.8,!(l2>0)&&!nK);
  if(nK){/* kontener: wysokość jak noga, szer. ok. 40 cm; kontenery stawiamy jeden na drugim */const kl=l2>0&&l2<=80?l2:40,kd=w2>0?w2:Math.max(30,w-10),kh=h2>0&&h2<h?h2:Math.max(5,h-T);it({desk:true,base,n:base+' – kontener',t:'solid',l:kl,w:kd,h:kh,fixT:1,q:qq*nK,kont:true});continue}
- if(l2>0){const d2=w2>0?w2:Math.max(30,w-10),hh=h2>0&&h2<h?h2:Math.max(5,h-T);/* komoda biurka (Magnus) do 200 cm szer. → zawsze na boku, jak najwyżej w pionie */it({desk:true,base,n:base+' – '+(w2>0||h2>0?'komoda':'kontener'),t:'solid',l:l2,w:d2,h:hh,fixT:1,...((w2>0||h2>0)&&l2<=200?{pose:'side'}:{})})}
+ if(l2>0){const d2=w2>0?w2:Math.max(30,w-10),hh=h2>0&&h2<h?h2:Math.max(5,h-T);/* komoda biurka (Magnus) do 200 cm szer. → zawsze na boku, jak najwyżej w pionie */it({desk:true,base,n:base+' – '+(w2>0||h2>0?'komoda':'kontener'),t:'solid',l:l2,w:d2,h:hh,fixT:1,...((w2>0||h2>0)&&l2<=200?{magSide:true}:{})})}
  continue}
 it({n:nm,t:h<=5?'flat':'solid',l,w,h,kg});if(l2>0&&w2>0&&h2>0)it({n:nm+' – moduł 2',t:'solid',l:l2,w:w2,h:h2})}
 if(out.length)return{sheet:sh.name,rows:out,meta:sheetMeta(sh)}}return null}
@@ -1032,10 +1032,10 @@ bs.forEach((b,k)=>boxes.push({id:'us'+key+'_'+k,g:b.g,n:key+(bs.length>1?' – p
 else for(let i=0;i<items.length;i++){const it=items[i];const l=+it.l,w=+it.w,h=+it.h,q=Math.round(+it.q||0);
 if(!(l>0&&w>0&&h>0&&q>0)){msg(`Uzupełnij wymiary i ilość pozycji ${esc(it.n||LETTERS[i]||i+1)}.`);return}
 const nm=it.n||(isFlat(it)?'Formatka ':'Mebel ')+(LETTERS[i]||i+1),kg1=kgOf(it),flat=isFlat(it);
-for(let k=0;k<q;k++)plain.push({id:i+'_p'+k,g:i,n:nm,l,w,h,kg:kg1,cnt:1,flat,solid:!flat,fragile:!!it.fragile,side:!flat&&!!it.side,fix:poseOv[i+'_p'+k]||poseOv[i+'_'+k]||poseOv['g'+i]||it.pose||''});
+for(let k=0;k<q;k++)plain.push({id:i+'_p'+k,g:i,n:nm,l,w,h,kg:kg1,cnt:1,flat,solid:!flat,fragile:!!it.fragile,side:!flat&&!!it.side,fix:poseOv[i+'_p'+k]||poseOv[i+'_'+k]||poseOv['g'+i]||itPose(it)});
 if(flat&&!it.fragile&&q>1){const maxPer=Math.max(1,Math.min(Math.floor(Hst/h+1e-9),kg1>0?Math.floor(kgCap/kg1+1e-9):1e9));const ns=Math.ceil(q/maxPer);let left=q;
-for(let s2=0;s2<ns;s2++){const c=Math.ceil(left/(ns-s2));left-=c;boxes.push({id:i+'_s'+s2,g:i,n:nm,l,w,h:r1(h*c*1000)/1000,kg:kg1*c,cnt:c,ph:h,flat:true,solid:false,fragile:false,side:false,fix:poseOv[i+'_s'+s2]||poseOv['g'+i]||it.pose||''})}}
-else for(let k=0;k<q;k++)boxes.push({id:i+'_'+k,g:i,n:nm,l,w,h,kg:kg1,cnt:1,flat,solid:!flat,fragile:!!it.fragile,side:!flat&&!!it.side,fix:poseOv[i+'_'+k]||poseOv['g'+i]||it.pose||''})}
+for(let s2=0;s2<ns;s2++){const c=Math.ceil(left/(ns-s2));left-=c;boxes.push({id:i+'_s'+s2,g:i,n:nm,l,w,h:r1(h*c*1000)/1000,kg:kg1*c,cnt:c,ph:h,flat:true,solid:false,fragile:false,side:false,fix:poseOv[i+'_s'+s2]||poseOv['g'+i]||itPose(it)})}}
+else for(let k=0;k<q;k++)boxes.push({id:i+'_'+k,g:i,n:nm,l,w,h,kg:kg1,cnt:1,flat,solid:!flat,fragile:!!it.fragile,side:!flat&&!!it.side,fix:poseOv[i+'_'+k]||poseOv['g'+i]||itPose(it)})}
 if(!boxes.length){msg('Dodaj przynajmniej jedną pozycję.');return}if(boxes.length>400){msg('Maksymalnie 400 pozycji w jednym planie.');return}
 const ms=Math.min(deepCalc?24000:4500,(custom?1500+boxes.length*30:1200+boxes.length*25)*(deepCalc?5:1));const t0=Date.now();const tick=setInterval(()=>bar.style.width=Math.min(95,(Date.now()-t0)/ms*100)+'%',100);
 await new Promise(r=>setTimeout(r,20));res=custom?PalletEngine.solveCustom(boxes,C,{ms,alts:plain.length&&plain.length!==boxes.length&&plain.length<=80?[plain]:[]}):PalletEngine.solveMixed(boxes,P,{ms});clearInterval(tick);
@@ -1151,7 +1151,7 @@ el.querySelectorAll('[data-pp]').forEach(btn=>btn.onclick=()=>{poseLocal(pi,btn.
 $('ppRe')&&($('ppRe').onclick=async()=>{const bb=result.pallets[curPal].placed[pi]||{};const v=bb.edge?'edge':(bb.pose||'auto');el.hidden=true;
 if($('ppAll')&&$('ppAll').checked){it.pose=v==='auto'?'':v;Object.keys(poseOv).forEach(k=>{if(k.split('_')[0]===String(b.g))delete poseOv[k]})}else{const key=/_s\d+$/.test(b.id)||!b.id?'g'+b.g:b.id;if(v==='auto')delete poseOv[key];else poseOv[key]=v}
 poseWant={id:b.id||'',g:b.g,v,n:b.n,all:!!($('ppAll')&&$('ppAll').checked)}
-renderItems();const keep=curPal;await calculate();if(result&&keep<result.pallets.length){curPal=keep;showResult()}checkPose()})}
+renderItems();const r0=result,p0=r0&&r0.pallets[curPal];if(r0&&r0.custom&&r0.pallets.length>1&&p0){repackOne(p0,r0);checkPose();return}const keep=curPal;await calculate();if(result&&keep<result.pallets.length){curPal=keep;showResult()}checkPose()})}
 function checkPose(){const w=poseWant;poseWant=null;if(!w||!result||w.v==='auto')return;const all=result.pallets.flatMap(p=>p.placed);const per=w.id&&!w.all&&!/_s\d+$/.test(w.id),pid=w.id.replace(/_(\d+)$/,'_p$1');const L=all.filter(q=>per?(q.id===w.id||q.id===pid):q.g===w.g);
 const want=w.v,bad=L.filter(q=>q.pose!==want&&!(want==='up'&&q.pose==='up'));if(!bad.length){msg('');return}
 const q=bad[0],it=items[q.g]||{},d=[+it.l,+it.w,+it.h].sort((a,b)=>b-a),C=custCfg(),Hl=(C.maxH||220)-(C.palH||15);
@@ -1288,8 +1288,17 @@ function rebuildPal(p,r){const c=r.cfg,D={...PalletEngine.DEST[r.dest||'PL'],...
 if(D.us){const t=D.wall??2.5;pb=PalletEngine.crateBuild(p.L,p.W,Math.max(1,p.tot-(c.palH||0)-2*t),D,c.palH||0);p.crateKg=pb.crateKg;p.woodKg=pb.palKg}
 else{pb=PalletEngine.palletBuild(p.L,p.W,{...c,deckMm:D.deck});const old=(p.cut||[]).filter(x=>/Przegroda|Trójkąt/.test(x.n));if(old.length){const kgm2=c.boardKgM2||12.7;pb.kg+=old.reduce((a,x)=>a+x.l*x.w/(x.tri?2:1)/1e4*kgm2*x.q,0);pb.cut=[...pb.cut,...old]}}
 p.palKg=pb.kg;p.cut=pb.cut;p.gross=p.kg+pb.kg+(p.packKg||0)}
+/* komoda Magnusa: na boku tylko w Polsce; Hiszpania i reszta – stoi normalnie */
+function itPose(it,d){d=d||dest;if(it.pose&&!(it.pose==='side'&&it.desk&&/komoda/i.test(it.n||'')))return it.pose;return(it.magSide||(it.pose==='side'&&it.desk))&&d==='PL'?'side':''}
+/* przelicz TYLKO tę paletę (meble zostają na palecie, na którą je położyłeś); wymiar dobiera się według zasad */
+function repackOne(p,r){snapOrig(p);const base=fixedBase(p,r);const c=r.cfg||custCfg();let rr=null;try{rr=PalletEngine.solveCustom(base,{...c,dest:r.dest||dest},{ms:Math.min(4000,1500+base.length*60)})}catch(e){console.error(e)}
+if(rr&&rr.pallets.length===1&&!rr.unplaceable.length){const q=rr.pallets[0];const keepU=p.uid,keepO=p.orig;Object.keys(p).forEach(k=>delete p[k]);
+Object.assign(p,q,{uid:keepU,orig:keepO,placed:q.placed.map(b=>({id:b.id||'',x:b.x,y:b.y,z:b.z,l:b.l,w:b.w,h:b.h,g:b.g,kg:b.kg,f:b.fragile?1:0,n:b.n,c:b.cnt||1,ph:b.ph||0,s:b.solid?1:0,pose:b.pose||'',...(b.edge?{edge:true}:{})}))});shelfSetOwn(p,[],r);
+rebuildPal(p,r);syncBatch();showResult();setTimeout(()=>{$('fixMsg').innerHTML=`<p class="msg info">Przeliczona tylko paleta ${curPal+1}: ${p.L}×${p.W}×${p.tot} cm. Pozostałe palety bez zmian.</p>`},0);return}
+/* nie mieści się na jednej – zostaje obecny wymiar, nadmiar na półkę (bez nowych palet) */const rp=repackFixed(p,r,p.L,p.W,p.fixT||c.maxH||220);const ph=c.palH||0;p.tot=Math.ceil(PalletEngine.topOf(p)+ph);rebuildPal(p,r);syncBatch();showResult();
+setTimeout(()=>{$('fixMsg').innerHTML=`<p class="msg ${rp.left?'warn':'info'}">Przeliczona tylko paleta ${curPal+1} na obecnym wymiarze ${p.L}×${p.W}.${rp.left?` ${rp.left} el. się nie zmieściło – leżą na półce.`:''}</p>`},0)}
 function fixedBase(p,r){const src=[...p.placed,...shelfOwn(p,r)];
-return src.map(b=>{const it=items[b.g]||{};const fix=poseOv[b.id]||poseOv['g'+b.g]||it.pose||'';const o={id:b.id,g:b.g,n:b.n,kg:b.kg,cnt:b.c||1,ph:b.ph||0,fragile:!!b.f,solid:!!b.s,flat:!b.s,side:false,fix};
+return src.map(b=>{const it=items[b.g]||{};const fix=poseOv[b.id]||poseOv['g'+b.g]||itPose(it);const o={id:b.id,g:b.g,n:b.n,kg:b.kg,cnt:b.c||1,ph:b.ph||0,fragile:!!b.f,solid:!!b.s,flat:!b.s,side:false,fix};
 if(b.s&&+it.l)Object.assign(o,{l:+it.l,w:+it.w,h:+it.h});else if(!b.s&&+it.l){const t=+it.h||Math.min(b.l,b.w,b.h)/(b.c||1);Object.assign(o,{l:Math.max(+it.l,+it.w),w:Math.min(+it.l,+it.w),h:r1(t*(b.c||1)*1000)/1000})}else Object.assign(o,{l:b.l,w:b.w,h:b.h});return o})}
 /* poziomy zasad: 0 = meble stoją obok siebie, 1 = wolno piętrować, 2 = wolno też położyć bryłę */
 function fixedRuns(base,p,r,L,W,T,lvl,ms,reps){const c=r.cfg||{},E=PalletEngine,D={...E.DEST[r.dest||'PL'],...(c.destOverride||{})},ph=c.palH||0,wall=D.us?(D.wall??2.5):0,margin=D.us?2*wall:(D.margin||0);
