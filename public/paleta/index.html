@@ -1480,13 +1480,20 @@ function planPrint(d,kind){if(kind==='labels'){planPrintSaved([d]);return}if(!se
 /* druk dzienny z ZAPISANYCH planów: każdy dzień osobno (zestawienie + do cięcia + etykiety), już wydrukowane pomija */
 function savedFor(ord){const L=(savedDocs||[]).filter(d=>String((d.data()||{}).ord||'').trim()===ord).sort((a,b)=>String(b.data().updatedAt||'').localeCompare(String(a.data().updatedAt||'')));return L[0]||null}
 function waitPrint(){return new Promise(r=>{let ok=false;const f=()=>{ok=true;removeEventListener('afterprint',f);setTimeout(r,300)};addEventListener('afterprint',f);setTimeout(()=>{if(!ok){removeEventListener('afterprint',f);r()}},300000)})}
-async function planPrintSaved(days){const P=planAll(),PR=prGet(),log=[],noSave=[];let any=false;
+async function planPrintSaved(days,opt){opt=opt||{};const P=planAll(),PR=prGet(),log=[],noSave=[],gabs=[];let any=false,n=0;
 for(const d of days){const D=P[d];if(!D)continue;const list=[];for(const o of D.orders){if(skipAuto(o))continue;const doc=savedFor(o.ord);if(!doc){noSave.push(o.ord);continue}const x=doc.data();list.push({ord:o.ord,due:d,res:resFromDoc(x)})}
- const fresh=list.filter(e=>!PR[e.ord]);const ch=list.filter(e=>PR[e.ord]&&PR[e.ord].sig&&palSig(e.res)!==PR[e.ord].sig);if(ch.length)revAdd(ch,'zmiana palet po wydruku');
- if(!fresh.length){if(list.length)log.push(`${dowOf(d)}: wszystko już wydrukowane`);continue}any=true;
- if(DK&&dkSet.autoPrint&&DK.printSilent){const a=await dkPrintTo('',()=>printLabels(fresh,{force:true,noMark:true}),'labels');if(a&&a.ok)prMark(fresh);log.push(`${dowOf(d)}: ${a&&a.ok?'wydrukowano '+fresh.length+' zam.':'błąd drukarki'}`)}
- else{const w=waitPrint();await printLabels(fresh,{force:true});await w;log.push(`${dowOf(d)}: ${fresh.length} zam.`)}}
-$('planMsg').innerHTML=`<p class="msg ${noSave.length?'warn':'info'}">${any?'Druk dzienny: ':''}${log.join(' · ')||'Nic do druku.'}${noSave.length?` Niezapisane (pominięte): ${noSave.join(', ')} – przelicz i zapisz je najpierw.`:''}</p>`;planRender()}
+ const ch=list.filter(e=>PR[e.ord]&&PR[e.ord].sig&&palSig(e.res)!==PR[e.ord].sig);if(ch.length)revAdd(ch,'zmiana palet po wydruku');
+ /* gabaryt nigdy nie idzie sam do druku – czeka w „Do sprawdzenia” */const g=list.filter(e=>!PR[e.ord]&&hasGab(e));if(g.length){revAdd(g);gabs.push(...g.map(e=>e.ord))}
+ const fresh=list.filter(e=>!PR[e.ord]&&!hasGab(e));
+ if(!fresh.length){if(list.length)log.push(`${dowOf(d)}: nic nowego`);continue}any=true;
+ if(DK&&(opt.night||dkSet.autoPrint)&&(dkSet.pdfFolder||(dkSet.autoPrint&&DK.printSilent))){let ok=false;
+  if(dkSet.pdfFolder){const a=await dkPrintTo(`Cargo ${d} ${dowOf(d)} etykiety`,()=>printLabels(fresh,{force:true,noMark:true}));if(a)ok=true}
+  if(dkSet.autoPrint&&DK.printSilent){const a=await dkPrintTo('',()=>printLabels(fresh,{force:true,noMark:true}),'labels');ok=!!(a&&a.ok);if(!ok)log.push(`${dowOf(d)}: błąd drukarki`+(a&&a.err?' ('+a.err+')':''))}
+  if(ok){prMark(fresh);n+=fresh.length;log.push(`${dowOf(d)}: wydrukowano ${fresh.length} zam.`)}}
+ else if(opt.night){log.push(`${dowOf(d)}: ${fresh.length} zam. czeka na druk`)}
+ else{const w=waitPrint();await printLabels(fresh,{force:true});await w;n+=fresh.length;log.push(`${dowOf(d)}: ${fresh.length} zam.`)}}
+const txt=`${any?'Druk dzienny z zapisanych: ':''}${log.join(' · ')||'Nic do druku.'}${noSave.length?` Niezapisane (pominięte): ${noSave.join(', ')} – przelicz i zapisz je najpierw.`:''}${gabs.length?' DO SPRAWDZENIA (gabaryt, nie wydrukowano): '+gabs.join(', ')+'.':''}`;
+$('planMsg').innerHTML=`<p class="msg ${noSave.length||gabs.length?'warn':'info'}">${esc(txt)}</p>`;planRender();return{txt,n,noSave,gabs}}
 /* zapisane plany: nie licz od nowa tego, co już zapisane po ostatniej zmianie pliku (ręczne poprawki zostają) */
 function resFromDoc(x){return{mode:x.mode||'mixed',custom:!!x.custom,cfg:x.cfg||null,P:x.P||null,st:x.st||'',alt:x.alt||[],dest:x.dest||'',items:x.items||[],pallets:x.pallets||[],shelf:x.shelf||[],unplaceable:x.unplaceable||[],pattern:x.pattern||null,ord:x.ord||'',due:x.due||'',at:x.updatedAt}}
 function attachSaved(mt){const by={};(savedDocs||[]).forEach(d=>{const x=d.data()||{};if(!x.ord)return;const t=new Date(x.updatedAt||0).getTime();const k=String(x.ord);if(!by[k]||t>by[k].t)by[k]={id:d.id,x,t}});
@@ -1542,12 +1549,9 @@ async function dkNightly(o){const days=Math.max(1,+(o&&o.daysAhead)||+dkSet.days
 const ymd=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};const from=new Date(t0.getTime()+86400000),to=new Date(t0.getTime()+days*86400000);const F=ymd(from),Tt=ymd(to);
 let msg='';try{for(let w=0;running&&w<120;w++)await new Promise(r=>setTimeout(r,1000));
 /* jest plan wydań z Mebway na te dni → liczymy według planu, druk osobno na każdy dzień */
-{const PL=planAll(),pds=Object.keys(PL).filter(d=>d>=F&&d<=Tt&&PL[d].orders.length).sort();if(pds.length){const r=await planRun(pds,{deep:true});const out=[];
-const gabs=batch.filter(b=>b.res&&pds.includes(b.due)&&hasGab(b));if(gabs.length)revAdd(gabs);
-let nNew=0;for(const d of pds){if(!selDay(d,true))continue;const day=autoFilter();if(!day.length)continue;nNew+=day.length;const tag=`Cargo ${d} ${dowOf(d)}`;if(dkSet.pdfFolder){await dkPrintTo(tag+' etykiety',()=>printLabels(null,{force:true,noMark:true}))}
-let okP=true;if(dkSet.autoPrint&&DK.printSilent){batch.forEach(b=>b.sel=day.includes(b));const a=await dkPrintTo('',()=>printLabels(null,{force:true,noMark:true}),'labels');okP=!!(a&&a.ok);if(!okP)out.push(dowOf(d)+': błąd drukarki')}
-if(okP&&(dkSet.pdfFolder||(dkSet.autoPrint&&DK.printSilent)))prMark(day.map(b=>({ord:b.ord,due:b.due,res:b.res})))}
-msg=`Plan wydań ${fmtD(pds[0])}–${fmtD(pds[pds.length-1])}: ${r.n} zam., ${r.nP||0} palet.${r.canSave?' Zapisane w „Moje plany”.':' NIE zapisano – zaloguj się.'}${nNew?`${dkSet.pdfFolder?' PDF na każdy dzień w folderze.':''}${dkSet.autoPrint?' Wydrukowano nowe: '+nNew+' zam.':''}`:' Nic nowego do druku – wszystko było już drukowane.'}${r.miss.length?' Brak plików: '+r.miss.join(', ')+'.':''}${r.ded&&r.ded.length?' Transport dedykowany (ręcznie): '+r.ded.join(', ')+'.':''}${gabs.length?' DO SPRAWDZENIA (gabaryt, nie wydrukowano): '+gabs.map(b=>b.ord).join(', ')+'.':''}${out.length?' '+out.join('; ')+'.':''}`;
+{const PL=planAll(),pds=Object.keys(PL).filter(d=>d>=F&&d<=Tt&&PL[d].orders.length).sort();if(pds.length){const r=await planRun(pds,{deep:true});
+/* druk tylko z zapisanych planów (ręczne poprawki i to, co zapisałeś wcześniej, mają pierwszeństwo) */await new Promise(z=>setTimeout(z,1500));const pr=await planPrintSaved(pds,{night:true});
+msg=`Plan wydań ${fmtD(pds[0])}–${fmtD(pds[pds.length-1])}: ${r.n} zam., ${r.nP||0} palet.${r.canSave?' Zapisane w „Moje plany”.':' NIE zapisano – zaloguj się.'} ${pr.txt}${r.miss.length?' Brak plików: '+r.miss.join(', ')+'.':''}${r.ded&&r.ded.length?' Transport dedykowany (ręcznie): '+r.ded.join(', ')+'.':''}`;
 throw{done:1}}}
 const all=await DK.listFolder(),files=all.filter(f=>f.mtime>Date.now()-150*86400000);const pick=[],dues=[];let noDue=0,bad=0;
 for(const f of files){const m=await dkMetaOf(f);if(m.bad)bad++;else if(!m.due)noDue++;else dues.push(m.due);if(m.due&&m.due>=F&&m.due<=Tt)pick.push({f,m})}
@@ -1560,9 +1564,9 @@ msg=`Brak zamówień z terminem na ${range}. W folderze: ${all.length} plików (
 else{batch=[];$('impMsg').innerHTML='';const fs=[];for(const x of todo){try{fs.push(await dkFile(x.f))}catch(e){}}await importMany(fs);deepCalc=true;try{await runBatch()}finally{deepCalc=false}
 const canSave=!!db&&!(multi&&!cid);if(canSave)await saveBatch();batch.forEach(b=>b.sel=true);renderBatch();
 const S2=dkSeen();todo.forEach(x=>S2[x.f.path]=Math.round(x.f.mtime));dkPut('gds-seen',S2);const gabs2=batch.filter(hasGab);if(gabs2.length){revAdd(gabs2);batch.forEach(b=>{if(hasGab(b))b.sel=false});renderBatch()}
-const newSel=autoFilter();let pdfs=[];if(newSel.length&&dkSet.pdfFolder){const tag=`Cargo ${F}${F!==Tt?'_'+Tt:''}`;const a=await dkPrintTo(tag+' etykiety',()=>printLabels(null,{force:true,noMark:true}));if(a)pdfs.push(a);}
-let printed='';if(newSel.length&&dkSet.autoPrint&&DK.printSilent){batch.forEach(b=>b.sel=newSel.includes(b));const a=await dkPrintTo('',()=>printLabels(null,{force:true,noMark:true}),'labels');if(a&&a.ok)prMark(newSel.map(b=>({ord:b.ord,due:b.due,res:b.res})));printed=a&&a.ok?' Etykiety wydrukowane.':' Etykiety: błąd drukarki'+(a&&a.err?' ('+a.err+')':'')+'.'}
-else if(newSel.length&&pdfs.length)prMark(newSel.map(b=>({ord:b.ord,due:b.due,res:b.res})));if(!newSel.length)printed=' Nic nowego do druku – wszystko było już drukowane.';
+await new Promise(z=>setTimeout(z,1500));const newSel0=autoFilter();const newSel=[],noS=[];newSel0.forEach(b=>{const doc=savedFor(String(b.ord));if(doc)newSel.push({ord:String(b.ord),due:b.due,res:resFromDoc(doc.data())});else noS.push(b.ord)});let pdfs=[];if(newSel.length&&dkSet.pdfFolder){const tag=`Cargo ${F}${F!==Tt?'_'+Tt:''}`;const a=await dkPrintTo(tag+' etykiety',()=>printLabels(newSel,{force:true,noMark:true}));if(a)pdfs.push(a);}
+let printed='';if(newSel.length&&dkSet.autoPrint&&DK.printSilent){const a=await dkPrintTo('',()=>printLabels(newSel,{force:true,noMark:true}),'labels');if(a&&a.ok)prMark(newSel);printed=a&&a.ok?' Etykiety wydrukowane.':' Etykiety: błąd drukarki'+(a&&a.err?' ('+a.err+')':'')+'.'}
+else if(newSel.length&&pdfs.length)prMark(newSel);if(!newSel.length)printed=' Nic nowego do druku – wszystko było już drukowane.';if(noS.length)printed+=' Niezapisane – nie drukuję: '+noS.join(', ')+'.';
 const nP=batch.reduce((a,b)=>a+((b.res&&b.res.pallets)||[]).length,0),nES=batch.filter(b=>b.dest==='ES').length;
 msg=`Na ${range}: ${batch.length} zam.${nES?` (ES ${nES})`:''}, ${nP} palet.${canSave?' Zapisane w „Moje plany”.':' NIE zapisano – zaloguj się w programie.'}${pdfs.length?' PDF w folderze.':''}${printed}${gabs2.length?' DO SPRAWDZENIA (gabaryt, nie wydrukowano): '+gabs2.map(b=>b.ord).join(', ')+'.':''}`}}
 catch(e){if(!(e&&e.done)){console.error(e);msg='Błąd nocnego liczenia: '+(e&&e.message||e)}}
