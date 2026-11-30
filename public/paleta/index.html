@@ -1008,6 +1008,9 @@ if(currentPlanId){b.planId=currentPlanId;b.planName=currentPlanName;b.saved=true
 if(keep>=0)openBatch(keep);renderBatch();sm.innerHTML=`<p class="msg ${err?'err':'info'}">Zapisano ${ok} z ${todo.length} planów.</p>`}
 
 /* ---------- LICZENIE ---------- */
+/* dlaczego mebel się nie zmieścił – konkretnie */
+function unWhy(list,C){C=C||{};const gab=(+($('gabL')||{}).value||400),mh=(C.maxH||220)-(C.palH||15),mk=C.maxKg||400;
+return list.map(b=>{const d=[b.l,b.w,b.h].sort((x,y)=>y-x);const why=d[0]>gab?`dłuższy niż ${gab} cm (gabaryt)`:d[2]>mh?`za wysoki – nawet położony ma ${d[2]} cm, limit ${mh} cm`:(b.kg||0)>mk?`za ciężki (${Math.round(b.kg)} kg)`:d[1]>140&&d[2]>mh?'za szeroki i za wysoki':`nie mieści się w limitach (wys. ${mh} cm, szer. palety)`;return`<b>${esc(b.n)}</b> ${b.l}×${b.w}×${b.h} cm – ${why}`}).join('; ')}
 function msg(html,cls='err'){$('msgs').innerHTML=html?`<p class="msg ${cls}">${html}</p>`:''}
 async function calculate(){if(running)return;msg('');const custom=palMode==='custom'&&mode!=='uni';const P=palParams();const C=custCfg();
 if(!custom){if(!(P.L>0&&P.W>0)){msg('Podaj wymiary palety.');return}if(!(P.H>0)){msg('Maks. wysokość musi być większa niż wysokość palety.');return}}
@@ -1052,13 +1055,15 @@ if(got){res={...res,pallets:got.rr.pallets,unplaceable:[]};forceNote=`Na ${force
 else forceNote=`Na ${forcePal} ${forcePal===1?'palecie':'paletach'} się nie zmieści nawet z piętrowaniem i większym obrysem (limit ${C.maxH} cm wysokości i ${C.maxKg} kg). Najmniej: ${res.pallets.length}.`}}
 else forceNote='';
 if(custom&&C.dest!=='US'&&$('gabOn').checked&&res.unplaceable.length){const D0=PalletEngine.DEST[C.dest]||{},m=(C.destOverride&&C.destOverride.margin)??D0.margin??10,gl=(+$('gabL').value||400)-(C.dest==='PL'?m:0),gw=140;
-const big=res.unplaceable.filter(b=>Math.max(b.l,b.w)+(C.dest==='PL'?0:m)>(C.dest==='PL'?230:240));if(big.length){const rest=res.unplaceable.filter(b=>!big.includes(b));const rg=PalletEngine.solveCustom(big.map(b=>{const d=[b.l,b.w,b.h].sort((x,y)=>y-x);return b.solid?{...b,fix:b.fix||'flat'}:{...b,l:d[0],w:d[1],h:d[2],pose:'flat',fix:'flat'}}),{...C,panelUp:false,destOverride:{...(C.destOverride||{}),shapes:[[gl,gw]]}},{ms:400});rg.pallets.forEach(p=>p.gab=true);res.pallets.push(...rg.pallets);res.unplaceable=[...rest,...rg.unplaceable]}}
+const big=res.unplaceable.filter(b=>Math.max(b.l,b.w)+(C.dest==='PL'?0:m)>(C.dest==='PL'?230:240));if(big.length){const rest=res.unplaceable.filter(b=>!big.includes(b));/* gabaryt: mebel najpierw STOI (np. komoda 240×40×182), płasko dopiero gdy na stojąco się nie da */const GC={...C,panelUp:false,destOverride:{...(C.destOverride||{}),shapes:[[gl,gw]]}};const flatP=b=>{const d=[b.l,b.w,b.h].sort((x,y)=>y-x);return{...b,l:d[0],w:d[1],h:d[2],pose:'flat',fix:'flat'}};
+let rg=PalletEngine.solveCustom(big.map(b=>b.solid?{...b,fix:b.fix&&b.fix!=='auto'?b.fix:''}:flatP(b)),GC,{ms:500});if(rg.unplaceable.length){const r2=PalletEngine.solveCustom(rg.unplaceable.map(b=>b.solid?{...b,fix:'flat'}:b),GC,{ms:400});rg={...rg,pallets:[...rg.pallets,...r2.pallets],unplaceable:r2.unplaceable}}
+rg.pallets.forEach(p=>p.gab=true);res.pallets.push(...rg.pallets);res.unplaceable=[...rest,...rg.unplaceable]}}
 if(custom&&C.dest==='US'&&C.us.parcel&&res.unplaceable.length){const left=res.unplaceable;res.unplaceable=[];for(const b of left){const r2=PalletEngine.solveCustom([b],C,{ms:250});res.pallets.push(...r2.pallets);res.unplaceable.push(...r2.unplaceable)}}src=items.map(x=>({...x}))}
 const mapB=b=>({id:b.id||'',x:b.x,y:b.y,z:b.z,l:b.l,w:b.w,h:b.h,g:b.g,kg:b.kg,f:b.fragile?1:0,n:b.n,c:b.cnt||1,ph:b.ph||0,s:b.solid?1:0,pose:b.pose||''});
 result={mode,custom,cfg:custom?C:null,P:custom?null:P,st:res.st||'',alt:res.alt||[],dest:custom?C.dest:'',items:src,
 pallets:res.pallets.map(p=>custom?{kg:p.kg,L:p.L,W:p.W,tot:p.tot,palKg:p.palKg,packKg:p.packKg,gross:p.gross,deck:p.deck,cut:p.cut,gab:!!p.gab,us:!!p.us,crateKg:p.crateKg||0,woodKg:p.woodKg||0,placed:p.placed.map(mapB)}:{kg:p.kg,placed:p.placed.map(mapB)}),
 unplaceable:(res.unplaceable||[]).map(b=>({n:b.n,l:b.l,w:b.w,h:b.h,c:b.cnt||1})),pattern:res.pattern||null,ord:$('ordNo').value.trim(),due:$('ordDate').value,at:new Date().toISOString()};
-if(!result.pallets.length){msg(result.unplaceable.length?'Żadna pozycja nie mieści się na palecie (za duża, za wysoka albo za ciężka).':'Nie udało się ułożyć.');return}
+if(!result.pallets.length){msg(result.unplaceable.length?'Nie mieści się na żadnej palecie: '+unWhy(result.unplaceable,C):'Nie udało się ułożyć.');return}
 curPal=0;currentPlanId=null;currentPlanName='';syncBatch();showResult();setStep(3);if(window.innerWidth<1000&&!quiet)$('secRes').scrollIntoView({behavior:'smooth',block:'start'})}
 finally{running=false;$('go').disabled=false;$('goTxt').textContent=lbl;$('prog').hidden=true}}
 function palP(r,i){if(!r.custom)return r.P;const p=r.pallets[i]||r.pallets[0],c=r.cfg;return{L:p.L,W:p.W,H:c.maxH-c.palH,ph:c.palH,over:0,pkg:p.palKg+p.packKg,maxH:c.maxH,maxKgT:c.maxKg}}
