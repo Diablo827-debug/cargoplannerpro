@@ -1054,6 +1054,12 @@ for(const [why,cc] of steps){const rr=PalletEngine.solveCustom(all2,cc,{ms:Math.
 if(got){res={...res,pallets:got.rr.pallets,unplaceable:[]};forceNote=`Na ${forcePal} ${forcePal===1?'palecie':'paletach'} – udało się, ale tylko gdy dopuściłem: ${got.why}. Sprawdź ułożenie.`}
 else forceNote=`Na ${forcePal} ${forcePal===1?'palecie':'paletach'} się nie zmieści nawet z piętrowaniem i większym obrysem (limit ${C.maxH} cm wysokości i ${C.maxKg} kg). Najmniej: ${res.pallets.length}.`}}
 else forceNote='';
+/* długie meble (np. komoda 240×40×182) → POWIĘKSZONA paleta (normalna, dłuższa), razem z resztą – nie gabaryt */
+if(custom&&C.dest!=='US'&&res.unplaceable.length){const D0=PalletEngine.DEST[C.dest]||{},lim=C.dest==='PL'?230:240,mg=C.dest==='PL'?0:((C.destOverride&&C.destOverride.margin)??D0.margin??10);
+const longS=res.unplaceable.filter(b=>b.solid&&Math.max(b.l,b.w)+mg>lim&&Math.min(b.l,b.w)<=(C.dest==='PL'?100:120));
+if(longS.length){const need=Math.ceil(Math.max(...longS.map(b=>Math.max(b.l,b.w)))+mg);const sh=(D0.shapes||[[lim,C.dest==='PL'?100:120]]).map(([x,y])=>x>=lim?[Math.max(x,need),y]:[x,y]);
+const all3=plain.length?plain:boxes;const rr=PalletEngine.solveCustom(all3,{...C,destOverride:{...(C.destOverride||{}),shapes:sh}},{ms:Math.max(800,ms)});
+if(rr.unplaceable.length<res.unplaceable.length){rr.pallets.forEach(p=>{if(Math.max(p.L,p.W)>(C.dest==='PL'?240:260))p.big=true});res={...res,pallets:rr.pallets,unplaceable:rr.unplaceable}}}}
 if(custom&&C.dest!=='US'&&$('gabOn').checked&&res.unplaceable.length){const D0=PalletEngine.DEST[C.dest]||{},m=(C.destOverride&&C.destOverride.margin)??D0.margin??10,gl=(+$('gabL').value||400)-(C.dest==='PL'?m:0),gw=140;
 const big=res.unplaceable.filter(b=>Math.max(b.l,b.w)+(C.dest==='PL'?0:m)>(C.dest==='PL'?230:240));if(big.length){const rest=res.unplaceable.filter(b=>!big.includes(b));/* gabaryt: mebel najpierw STOI (np. komoda 240×40×182), płasko dopiero gdy na stojąco się nie da */const GC={...C,panelUp:false,destOverride:{...(C.destOverride||{}),shapes:[[gl,gw]]}};const flatP=b=>{const d=[b.l,b.w,b.h].sort((x,y)=>y-x);return{...b,l:d[0],w:d[1],h:d[2],pose:'flat',fix:'flat'}};
 let rg=PalletEngine.solveCustom(big.map(b=>b.solid?{...b,fix:b.fix&&b.fix!=='auto'?b.fix:''}:flatP(b)),GC,{ms:500});if(rg.unplaceable.length){const r2=PalletEngine.solveCustom(rg.unplaceable.map(b=>b.solid?{...b,fix:'flat'}:b),GC,{ms:400});rg={...rg,pallets:[...rg.pallets,...r2.pallets],unplaceable:r2.unplaceable}}
