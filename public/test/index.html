@@ -926,9 +926,14 @@ if(deskT.test(txt)&&!/_(KR|KD|SB|SU|NW|RG|SZ)_/i.test(code)&&!/^(kontener|komod|
  F=(n,a,b,k,th,last)=>it({desk:!!last,fixT:1,base,n:base+' – '+n,t:'flat',l:r1(Math.max(a,b)),w:r1(Math.min(a,b)),h:th,q:qq*k,note:n==='blat'?nt:''});
  const hb=Math.min(!(l2>0)&&h2>0&&h2<h?h2:36,Math.max(5,h-T-2));
  /* biurka z kontenerami zamiast nóg: MARON, FELIX, ELTON, JASPER, RONALD, SIMON – 2 kontenery; NATAL, LUCAS, ORSON, KRIS, PORTER – 1 kontener */
- const nK=/\b(maron|felix|elton|jasper|ronald|simon)\b/i.test(txt+' '+base)?2:/\b(natal|lucas|orson|kris|porter)\b/i.test(txt+' '+base)?1:0;
+ const nK=/\b(maron|felix|elton|jasper|ronald|simon|maestro)\b/i.test(txt+' '+base)?2:/\b(natal|lucas|orson|kris|porter)\b/i.test(txt+' '+base)?1:0;
+ /* kontener 20–40 kg zależnie od wielkości (ok. 30 kg przy 40×60×72) */const kKg=(kl,kd,kh)=>Math.max(20,Math.min(40,Math.round(kl*kd*kh/172800*30)));
+ /* MAESTRO: blat skręcony z dwoma wieńcami 18 mm odsuniętymi 13 cm – jedna sztywna bryła ok. 18 cm, lekka; + 2 kontenery jak w Maronie */
+ if(/\bmaestro\b/i.test(txt+' '+base)){/* blat z wieńcami stoi na boku, a 2 kontenery stoją przy nim i podpierają go, żeby się nie przewrócił → liczymy jako jeden zestaw */
+  const BL=r1(Math.max(l,w)),BD=r1(Math.min(l,w)),kd=w2>0?w2:Math.max(30,w-10),kh=h2>0&&h2<h?h2:Math.max(5,h-T-13),kk=kKg(40,kd,kh),bk=+kg>0?+kg:Math.round(BL*BD*4.6*0.0006);
+  /* kontenery przy blacie układamy węższym bokiem (np. 200×90 → paleta ok. 210×90, wys. ok. 110) */const ka=Math.min(kd,kh),kb=Math.max(kd,kh);it({desk:true,base,n:base+' – zestaw: blat z wieńcami na boku + 2 kontenery',t:'solid',l:Math.max(BL,80),w:r1(18+ka),h:r1(Math.max(BD,kb)),kg:bk+2*kk,fixT:1,q:qq,note:`Blat ${BL}×${BD} z wieńcami (ok. 18 cm) stoi na boku, obok 2 kontenery 40×${r1(kd)}×${r1(kh)} (~${kk} kg) jako podpora. Popraw wymiary/wagę, jeśli inne.`});continue}
  F('blat',l,w,1,T);if(2-nK>0)F('bok',w-0.4,Math.max(1,h-T),2-nK,LT);F('blenda',Math.max(5,l-2*LT-1),hb,1,1.8,!(l2>0)&&!nK);
- if(nK){/* kontener: wysokość jak noga, szer. ok. 40 cm; kontenery stawiamy jeden na drugim */const kl=l2>0&&l2<=80?l2:40,kd=w2>0?w2:Math.max(30,w-10),kh=h2>0&&h2<h?h2:Math.max(5,h-T);it({desk:true,base,n:base+' – kontener',t:'solid',l:kl,w:kd,h:kh,fixT:1,q:qq*nK,kont:true});continue}
+ if(nK){/* kontener: wysokość jak noga, szer. ok. 40 cm; kontenery stawiamy jeden na drugim */const kl=l2>0&&l2<=80?l2:40,kd=w2>0?w2:Math.max(30,w-10),kh=h2>0&&h2<h?h2:Math.max(5,h-T);it({desk:true,base,n:base+' – kontener',t:'solid',l:kl,w:kd,h:kh,kg:kKg(kl,kd,kh),fixT:1,q:qq*nK,kont:true});continue}
  if(l2>0){const d2=w2>0?w2:Math.max(30,w-10),hh=h2>0&&h2<h?h2:Math.max(5,h-T);/* komoda biurka (Magnus) do 200 cm szer. → zawsze na boku, jak najwyżej w pionie */it({desk:true,base,n:base+' – '+(w2>0||h2>0?'komoda':'kontener'),t:'solid',l:l2,w:d2,h:hh,fixT:1,...((w2>0||h2>0)&&l2<=200?{magSide:true}:{})})}
  continue}
 it({n:nm,t:h<=5?'flat':'solid',l,w,h,kg});if(l2>0&&w2>0&&h2>0)it({n:nm+' – moduł 2',t:'solid',l:l2,w:w2,h:h2})}
