@@ -191,6 +191,84 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 .view3d{position:relative}.altbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.altbar #altNext{flex:1;justify-content:center;font-size:17px;min-height:48px}.altbar #altPrev{min-height:48px;min-width:56px;justify-content:center}.altbar #altInfo{width:100%;font-size:14px}.shelf{margin-top:10px;border:1.5px dashed var(--or);border-radius:12px;padding:10px}.shelf .si{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px}.shelf .si:first-of-type{border-top:0}.posepop{position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 16px));bottom:8px;max-height:70vh;overflow:auto;z-index:1000;background:var(--panel);border:1.5px solid var(--or);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:5}.posepop .pph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}.posepop .ppb{display:flex;gap:8px;flex-wrap:wrap}.posepop .ppb .btn{flex:1;min-width:90px;justify-content:center}
 .posepop .ppm{display:flex;gap:6px;flex-wrap:wrap}.posepop .ppm .btn{flex:1;min-width:64px;padding:8px 6px;justify-content:center}.posepop .ppm select{width:auto;min-width:72px}
 </style>
+<style>
+/* ===== nowy układ (GDS Cargo, szeroki ekran) ===== */
+@media screen{:root{--bg:#0a1120;--panel:#0f1a2e;--card:#15223a;--card2:#1a2a46;--bd:#243656;--or:#1e88ff;--or2:#39a6ff;--orbg:#0f2a52;--tx2:#a2b3d2;--tx3:#6d82a8}
+body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 60%),var(--bg)}
+.btn.or{background:linear-gradient(180deg,#3d9bff,#1673e6);border-color:#1e88ff;box-shadow:0 6px 18px rgba(30,136,255,.25)}}
+.app.wide{max-width:none;padding:0 16px 16px}
+.top2{display:flex;align-items:center;gap:12px;padding:8px 0 10px;margin-bottom:12px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.top2 .lg{height:50px;width:auto;border-radius:8px}.top2 h1{margin:0;font-size:20px}.top2 p{margin:0;color:var(--tx2);font-size:12px}
+.top2 .sq{flex:1;min-width:260px;max-width:560px;margin-left:auto;position:relative}.top2 .sq input{width:100%;min-height:42px;font-size:15px}
+.topres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--panel);border:1px solid var(--bd);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45);max-height:60vh;overflow:auto}.topres:empty{display:none}
+.topres .tr{padding:8px 10px}
+.top2 .user{margin-left:0;display:flex;align-items:center;gap:8px;color:var(--tx2);font-size:13px}
+.grid3{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:1280px){.grid3{grid-template-columns:minmax(400px,440px) minmax(600px,1.6fr) minmax(400px,1fr);align-items:start}
+.grid3>div{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-width:thin}}
+.colL,.colM,.colR{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sdlg{width:min(980px,96vw);max-height:92vh;border:1px solid var(--bd);border-radius:14px;background:var(--panel);color:var(--tx);padding:14px}
+.sdlg::backdrop{background:rgba(0,0,0,.6)}.sdlg .ih{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:17px}.sdlg .x{background:none;border:none;color:var(--tx2);font-size:28px;cursor:pointer}
+.sdlg #deskCard>summary{display:none}
+/* zamówienie */
+#secOrder .oh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}#secOrder .ordno{font-size:22px;font-weight:800;max-width:200px}#secOrder #ordDate{max-width:170px}
+#secOrder .modes{margin:0 0 8px}#secOrder .modes .mode{padding:6px 10px;min-height:0}#secOrder .modes .mode span{display:none}
+.oact{display:flex;gap:8px;flex-wrap:wrap}.oact .btn{padding:8px 12px}
+/* tabela mebli */
+.itbl{width:100%;border-collapse:collapse;font-size:13.5px}.itbl th{font-size:11px;color:var(--tx3);text-align:left;font-weight:600;padding:4px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.itbl td{padding:3px 3px;border-top:1px solid var(--bd);vertical-align:middle}.itbl tr.mem td:first-child{box-shadow:inset 3px 0 var(--or2)}
+.itbl input,.itbl select{background:transparent;border:1px solid transparent;color:var(--tx);font-family:inherit;font-size:14px;padding:4px 5px;border-radius:6px;min-height:32px;width:100%}
+.itbl input:hover,.itbl input:focus,.itbl select:hover{border-color:var(--bd);background:var(--card2)}.itbl input.n{width:50px;padding:4px 3px;text-align:right}.itbl td.nm{min-width:170px}.itbl td.nm input{font-weight:700}
+.itbl select{width:auto;padding:4px 2px;font-size:13px}
+.ty{display:inline-flex;border:1px solid var(--bd);border-radius:7px;overflow:hidden;white-space:nowrap}.ty button{font-family:inherit;font-size:12px;font-weight:600;padding:5px 7px;background:none;border:none;color:var(--tx3);cursor:pointer}.ty button.on{background:var(--or);color:#fff}
+.itbl .rm{background:none;border:none;color:var(--tx3);font-size:20px;cursor:pointer;padding:0 4px}.itbl .rm:hover{color:var(--bad)}
+.itbl .fr{width:18px;height:18px;min-height:0}.itbl .star{color:var(--or2);font-weight:800}
+.itbl tr.note td{border-top:none;padding-top:0;font-size:12px;color:var(--warn)}
+/* palety */
+#palCard h2{flex-wrap:wrap}.pctl{display:flex;align-items:center;gap:6px;font-size:13px}.pctl .wseg{margin:0}.pctl .wseg button{padding:4px 9px;min-height:0;font-size:12px}#npMsg:empty{display:none}
+.pctl2 .lyt{display:flex;align-items:center;gap:8px;margin:0 0 10px}.pctl2 .lyt label{margin:0;white-space:nowrap}.pctl2 select{max-width:320px;min-height:36px}
+#palStrip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}#palStrip:empty{display:none}
+.pcard{border:1px solid var(--bd);border-radius:11px;padding:8px 9px;background:var(--card);min-width:230px;cursor:pointer}
+.pcard.on{border-color:var(--or);box-shadow:0 0 0 1px var(--or)}.pcard.chk{border-color:var(--bad);background:var(--badbg)}
+.pcard .h{display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;margin-bottom:6px}.pcard .h .sp{flex:1}.pcard .h small{color:var(--tx3);font-weight:500}
+.pcard .dm{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--tx3)}.pcard .dm input{width:58px;text-align:center;min-height:34px;padding:4px;font-size:15px;font-weight:700}
+.pcard .pb{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.pcard .pb .btn{padding:4px 8px;font-size:12px}.btn.red{color:var(--bad);border-color:rgba(255,123,123,.45)}
+.tag{font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--bd);color:var(--tx2);font-weight:700;white-space:nowrap}.tag.r{color:var(--bad);border-color:rgba(255,123,123,.6)}.tag.w{color:var(--warn);border-color:rgba(255,191,94,.5)}
+.padd{border:1.5px dashed var(--tx3);border-radius:11px;min-width:130px;min-height:80px;display:flex;align-items:center;justify-content:center;color:var(--tx2);font-weight:700;cursor:pointer;background:none;font:inherit;font-weight:700}
+.padd:hover{border-color:var(--or);color:var(--or2)}
+.gobox .btn.big{padding:11px;font-size:16px}
+/* tablica zamówień */
+#board .bday{border:1px solid var(--bd);border-radius:10px;margin-top:8px;background:var(--card)}#board .bday>summary{padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:center;font-weight:700;list-style:none;flex-wrap:wrap}
+#board .bday>summary::-webkit-details-marker{display:none}#board .bday>summary:before{content:'▸';color:var(--tx3)}#board .bday[open]>summary:before{content:'▾'}
+#board .bday>summary .sp{flex:1}#board .bday>summary .btn{padding:4px 9px;font-size:12px;min-height:0}
+#board .bday.today{border-color:var(--or)}#board .bday.late>summary{color:var(--warn)}
+.otb{width:100%;border-collapse:collapse}.otb th{font-size:10.5px;color:var(--tx3);text-align:left;font-weight:600;padding:3px 6px;text-transform:uppercase}.otb th.c,.otb td.c{text-align:center;width:34px}
+.otb td{padding:5px 6px;border-top:1px solid var(--bd);font-size:14px;vertical-align:middle}.otb tr{cursor:pointer}.otb tr:hover td{background:rgba(255,255,255,.03)}
+.otb tr.on td{background:var(--orbg)}.otb tr.on td:first-child{box-shadow:inset 3px 0 var(--or)}.otb tr.bad td{background:var(--badbg)}
+.otb td.n{font-weight:800;white-space:nowrap}.otb td.p{font-size:13px;color:var(--tx2)}
+.ck{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--tx3);font-size:13px;color:#fff;cursor:pointer;background:none;padding:0}
+.ck.y{background:#2fbf71;border-color:#2fbf71}.ck.a{cursor:default}
+.dst{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:#173a28;color:#7ee2a8}.dst.ES{background:#3b2a12;color:#ffc36b}.dst.US{background:#2a2350;color:#b9a8ff}
+.bwrap>summary,.barch>summary{cursor:pointer;color:var(--tx2);font-weight:700;padding:8px 0}
+.bchg{font-size:13px;color:var(--warn);margin:8px 0 0;line-height:1.5}.bchg b{color:var(--tx)}
+#planCard>summary{font-size:15px}#planCard .dk{gap:6px;margin-top:8px}#planCard .btn{padding:6px 10px;font-size:13px;min-height:0;box-shadow:none}#planCard .msg{margin:6px 0 0;padding:6px 10px;font-size:13px}#planCard .muted{font-size:12px}
+@media print{.top2,.colL,.colM,dialog{display:none!important}.grid3{display:block!important}.grid3>div{position:static!important;max-height:none!important;overflow:visible!important}}
+.itbl tr.pal{display:table-row;background:none;border:none;border-radius:0;padding:0;margin:0}
+#secOrder .modes{display:inline-flex;gap:0;border:1px solid var(--bd);border-radius:9px;overflow:hidden;margin:0 0 10px}#secOrder .modes .mode{border:none;border-radius:0;padding:6px 16px;font-size:14px;background:var(--card)}#secOrder .modes .mode.on{background:var(--or);color:#fff}
+#fixCard{display:none!important}#mebCopy{background:var(--card);box-shadow:none;border-color:var(--bd);color:var(--tx)}
+#board .bday>summary{font-size:14px}#board .bday>summary .tag{font-size:10.5px}
+.colR .rec .kpi b{font-size:17px}
+.lab .lday{font-size:4.6mm;font-weight:800;text-align:center;border:.5mm solid #000;border-radius:1.5mm;padding:.6mm 1mm;margin:1mm 0 1.5mm;white-space:nowrap;overflow:hidden}
+#board .bact{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}#board .bact .btn{padding:6px 10px;font-size:13px}
+@media (pointer:coarse){
+.ck{width:34px;height:34px;font-size:17px;border-radius:8px}.otb td{padding:8px 6px}.otb th.c,.otb td.c{width:44px}
+.ty button{padding:9px 8px;font-size:12.5px}.itbl input.n{width:46px}.itbl input,.itbl select{min-height:42px}.itbl .fr{width:26px;height:26px}.itbl .rm{font-size:28px;padding:4px 8px}
+.pcard .dm input{min-height:44px;width:64px}.pcard .pb .btn{padding:9px 12px;font-size:13px}.padd{min-height:96px}
+#board .bday>summary{padding:11px 10px}#board .bday>summary .btn{padding:9px 12px;font-size:13px}#board .bact .btn{padding:10px 14px}
+.oact .btn,.top2 .btn{padding:11px 14px}#secOrder .modes .mode{padding:10px 18px}.pctl .wseg button{padding:8px 12px;font-size:13px}
+.sdlg .x{font-size:36px;padding:0 6px}}
+#savedList .it{padding:5px 2px;gap:8px;min-height:0}#savedList .t1{display:flex;align-items:baseline;gap:14px;flex:1}#savedList .t1 b{font-size:15px;min-width:60px}#savedList .t1 span{font-size:14px;color:var(--tx2)}#savedList .it .btn.sm{padding:5px 10px}
+</style>
 </head>
 <body>
 <div id="login"><form id="lf">
@@ -201,66 +279,25 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 <button class="btn or" type="submit" id="lb" style="padding:12px">Zaloguj</button>
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" id="lr" style="background:none;border:none;color:#9babbf;font-size:14px;padding:0">Nie pamiętam hasła</button><button type="button" id="lmode" style="background:none;border:none;color:#f7931e;font-size:14px;font-weight:700;padding:0">Nie masz konta? Załóż konto</button></div>
 <div id="lmsg" class="muted"></div><div class="muted" style="font-size:11px;text-align:center;border-top:1px solid var(--bd);padding-top:10px">© 2026 Łukasz Grudka · Grudka Digital System (GDS)</div></form></div>
-<div class="app">
-<header class="top">
-<svg class="logo" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#f7931e" stroke-width="3.6" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l18 10v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg>
-<div><h1>Cargo Planner <em>Pro</em> <span class="gds">GDS</span></h1><p>Pakowanie mebli na palety · 3D · warstwy · masa</p></div>
-<div class="user"><button class="btn sm or" id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Zainstaluj</button><span id="who"></span><button class="iconbtn" id="logout" title="Wyloguj" aria-label="Wyloguj" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button></div>
+<div class="app wide">
+<header class="top2">
+<img class="lg" src="/cargo-logo.png" alt="GDS Cargo" width="104" height="50">
+<div class="ttl"><h1>Cargo Planner</h1><p>Pakowanie mebli na palety</p></div>
+<div class="sq"><input type="search" id="savedQ" placeholder="🔍 Szukaj zamówienia: numer, nazwa, data…" autocomplete="off"><div id="topRes" class="topres"></div><small id="topQn" hidden></small></div>
+<button class="btn" id="setBtn">⚙ Ustawienia i zasady</button><button class="btn" id="prgBtn">💻 Program i drukarki</button><a class="btn" href="/" onclick="try{sessionStorage.setItem('gds-view','cars')}catch(e){}">🚚 Auta</a>
+<div class="user"><button class="btn sm or" id="install" hidden>Zainstaluj</button><span id="who"></span><button class="iconbtn" id="logout" title="Wyloguj" aria-label="Wyloguj" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button></div>
 </header>
-<nav class="appsw" aria-label="Aplikacje"><a href="/" onclick="try{sessionStorage.setItem('gds-view','cars')}catch(e){}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 4v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Auta</a><a href="/paleta/" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M5 18v2M12 18v2M19 18v2"/><rect x="4" y="11" width="7" height="7"/><rect x="13" y="11" width="7" height="7"/><rect x="8" y="4" width="8" height="7"/></svg>Palety</a></nav>
-<details class="topq" id="topQ" open><summary>🔍 Szukaj zlecenia <small id="topQn" class="muted"></small></summary>
-<input type="search" id="savedQ" placeholder="numer, nazwa, termin (np. 1881, 30.11, ES)…" autocomplete="off" style="width:100%;min-height:48px;font-size:17px;margin:6px 0 4px">
-<div id="topRes"></div></details>
-<button class="btn" id="instBtn" style="width:100%;justify-content:center;margin:0 0 12px;min-height:48px;font-size:16px">💻 Zainstaluj program na Windows – folder zamówień, nocne liczenie, druk</button>
-<dialog id="instDlg" class="instd"><div class="ih"><b>💻 Instalacja programu na Windows</b><button class="x" id="instX" aria-label="Zamknij">×</button></div>
-<ol class="isteps">
-<li><b>Pobierz instalator</b><br><a class="btn or" id="instDl" href="https://github.com/Diablo827-debug/cargoplannerpro/releases/latest/download/CargoPlannerPro-Setup.exe" style="display:inline-flex;margin-top:6px">⬇ Pobierz CargoPlannerPro-Setup.exe</a><br><span class="muted">ok. 80 MB · plik trafi do folderu „Pobrane”</span></li>
-<li><b>Uruchom pobrany plik</b> – kliknij go w pasku pobierania przeglądarki albo w folderze „Pobrane”.</li>
-<li><b>Niebieskie okno „System Windows ochronił ten komputer”</b> – to normalne (program nie ma płatnego podpisu). Kliknij <u>Więcej informacji</u>, potem <u>Uruchom mimo to</u>.
-<div class="smart"><div class="sw1">System Windows ochronił ten komputer</div><div class="sw2">Filtr Microsoft Defender SmartScreen uniemożliwił uruchomienie nierozpoznanej aplikacji…</div><div class="sw3"><span class="lnk">Więcej informacji</span></div><div class="sw4"><span class="b1">Uruchom mimo to</span><span class="b2">Nie uruchamiaj</span></div></div></li>
-<li><b>Program instaluje się sam</b> (bez hasła administratora) i od razu się otwiera. Na pulpicie pojawi się skrót <b>Cargo Planner Pro</b>.</li>
-<li><b>Zaloguj się</b> tym samym kontem co tutaj – plany i zasady są wspólne.</li>
-<li><b>Ustaw raz</b> w panelu „💻 Folder zamówień i nocne liczenie”: wybierz folder z zamówieniami, włącz nocne liczenie (godzina, tydzień do przodu), folder na PDF, drukarki i kliknij <b>Próbny wydruk</b>.</li>
-<li>Zamknięcie okna chowa program przy zegarku (prawy dolny róg) – tak ma być, żeby liczył w nocy. Nowa wersja? Program sam pokaże link – instalujesz na starą, ustawienia zostają.</li>
-</ol></dialog>
-<p class="msg info" id="installHelp" hidden style="margin:0 0 12px">Na iPhonie/iPadzie: otwórz w Safari, stuknij <b>Udostępnij</b> → <b>Do ekranu początkowego</b>. Na komputerze: w Chrome lub Edge kliknij ikonę instalacji po prawej stronie paska adresu.</p>
-<div class="cobar" id="coBar" hidden>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7931e" stroke-width="2"><path d="M3 21V7l7-4v18M10 21h11V10l-11-3M14 13h3M14 17h3M6 10h1M6 14h1"/></svg>
-<select id="coSel" aria-label="Firma"></select>
-<button class="btn sm" id="coBtn" hidden>Administracja <span id="reqBadge" class="tag" hidden></span></button>
-</div>
-<details class="card" id="coCard" hidden><summary>Administracja firm</summary><div id="coBody"></div></details>
-<section class="card" id="coJoin" hidden style="margin:0 0 12px;padding:12px 14px">
-<p class="muted" style="margin:0"><b style="color:var(--tx)">Tryb sprawdzania</b> – możesz liczyć i drukować. Zapis planów włączy administrator po dodaniu Twojego e-maila: <b id="joinMail" style="color:var(--tx)" data-noi18n></b></p>
-<div hidden><div id="joinPending"></div><select id="joinSel"></select><button id="joinBtn"></button><p id="joinMsg"></p></div>
-</section>
-<nav class="steps" aria-label="Kroki">
-<button class="step on" data-step="1" data-go="secPal"><span class="n">1</span><span><b>Paleta</b><span>Wymiary i limity</span></span></button><i class="arrow"></i>
-<button class="step" data-step="2" data-go="secLoad"><span class="n">2</span><span><b>Meble</b><span>Excel lub ręcznie</span></span></button><i class="arrow"></i>
-<button class="step" data-step="3" data-go="secRes"><span class="n">3</span><span><b>Wynik</b><span>3D, warstwy, wydruk</span></span></button>
-</nav>
-
-<div class="grid">
-<div class="colL">
-
-<section class="card" id="secOrder">
-<h2>Zlecenie</h2>
-<div class="fl">
-<div><label class="lbl" for="ordNo">Numer zlecenia</label><input type="text" id="ordNo" placeholder="np. ZL/2026/154"></div>
-<div><label class="lbl" for="ordDate">Termin realizacji</label><input type="date" id="ordDate"></div>
-</div>
-</section>
-
-<section class="card" id="secPal">
+<dialog id="setDlg" class="sdlg"><div class="ih"><b>⚙ Ustawienia i zasady pakowania</b><button class="x" data-close>×</button></div>
+<section id="secPal">
 <h2><span class="num">1.</span> Paleta <small id="palHint"></small></h2>
 <div class="wseg" id="pSeg"><button data-p="custom" class="on">Z płyty – program dobiera wymiar</button><button data-p="std">Standardowa (EUR…)</button></div>
 <div id="customBox">
-<div class="modes" id="destSeg"><button class="mode on" data-dest="PL">Polska<span>blat 18 mm · stopery +10 cm · opak. 20 kg</span></button><button class="mode" data-dest="ES">Hiszpania<span>blat 36 mm · stopery +20 cm · opak. 30 kg</span></button><button class="mode" data-dest="US">USA<span>skrzynia HDF 2,5 cm · paleta drewniana lub paczki</span></button></div>
-<p class="lbl" style="margin:12px 0 6px">Liczba palet</p><div class="wseg" id="npSeg"><button data-np="0" class="on">Auto – najmniej palet</button><button data-np="1">1</button><button data-np="2">2</button><button data-np="3">3</button><button data-np="4">4</button></div><div id="npMsg"></div>
-<div style="margin-top:10px"><label class="lbl" for="layout">Ustawienie mebli złożonych (brył)</label><select id="layout"><option value="auto">Meble stoją normalnie (zalecane)</option><option value="up">W pionie</option><option value="side">Na boku</option><option value="flat">Na płasko</option></select></div>
-<div class="wseg" id="usSeg" hidden style="margin:10px 0 0"><button data-us="pallet" class="on">Skrzynia na palecie</button><button data-us="parcel">Paczki bez palety (do 45 kg)</button></div>
+
+
+
+
 <p class="muted" id="ruleInfo" style="margin:8px 0 0"></p>
-<details style="margin-top:10px"><summary class="muted" style="cursor:pointer;font-weight:600">Zasady palet (jak w GDS)</summary>
+<details open style="margin-top:10px"><summary class="muted" style="cursor:pointer;font-weight:600">Zasady palet (jak w GDS)</summary>
 <div class="fl" style="margin-top:10px">
 <div><label class="lbl" for="cMaxH">Maks. wysokość z paletą (cm)</label><input type="number" id="cMaxH" value="220"></div>
 <div><label class="lbl" for="cMaxKg">Maks. masa razem (kg)</label><input type="number" id="cMaxKg" value="400"></div>
@@ -271,30 +308,30 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 <div><label class="lbl" for="cTinyKg">…jeśli waży do (kg)</label><input type="number" id="cTinyKg" value="30"></div>
 <div><label class="lbl" for="cFlatP">Same formatki na palecie: na płasko, gdy razem grubsze niż (cm)</label><input type="number" id="cFlatP" value="20"></div>
 <div><label class="lbl" for="mPL">Stopery Polska (cm)</label><input type="number" id="mPL" value="10"></div>
-<div><label class="lbl" for="mES">Stopery Hiszpania (cm)</label><input type="number" id="mES" value="20"></div>
+<div><label class="lbl" for="mES">Stopery Europa (cm)</label><input type="number" id="mES" value="20"></div>
 <div><label class="lbl" for="pPL">Opakowanie Polska (kg)</label><input type="number" id="pPL" value="20"></div>
-<div><label class="lbl" for="pES">Opakowanie Hiszpania (kg)</label><input type="number" id="pES" value="30"></div>
+<div><label class="lbl" for="pES">Opakowanie Europa (kg)</label><input type="number" id="pES" value="30"></div>
 <div><label class="lbl" for="dPL">Blat palety Polska (mm)</label><input type="number" id="dPL" value="18"></div>
-<div><label class="lbl" for="dES">Blat palety Hiszpania (mm)</label><input type="number" id="dES" value="36"></div>
-<div><label class="lbl" for="lES">Mebel leżący – Hiszpania (+cm)</label><input type="number" id="lES" value="20"></div>
-<div style="grid-column:1/-1;margin-top:6px"><b style="font-size:14px">USA – skrzynia</b></div>
-<div><label class="lbl" for="usMaxH">USA: maks. wysokość skrzyni z paletą (cm)</label><input type="number" id="usMaxH" value="130"></div>
-<div><label class="lbl" for="usPalH">USA: wysokość palety drewnianej (cm)</label><input type="number" id="usPalH" value="15"></div>
-<div><label class="lbl" for="usMax">USA: maks. obrys (cm)</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="usMaxL" value="240"><span class="muted">×</span><input type="number" id="usMaxW" value="120"></div></div>
-<div><label class="lbl" for="usWall">USA: grubość ścianek, dna i wieka (cm)</label><input type="number" id="usWall" value="2.5" step="0.1"></div>
-<div><label class="lbl" for="usBundle">USA: elementów w paczce (maks.)</label><input type="number" id="usBundle" value="4"></div>
-<div><label class="lbl" for="usWrap">USA: tektura na paczce (cm z każdej strony)</label><input type="number" id="usWrap" value="0.8" step="0.1"></div>
-<div><label class="lbl" for="usPalKg">USA: masa palety drewnianej (kg/m²)</label><input type="number" id="usPalKg" value="25"></div>
-<div><label class="lbl" for="usParKg">USA: maks. waga paczki (kg)</label><input type="number" id="usParKg" value="45"></div>
-<div><label class="lbl" for="usCrateKg">USA: masa płyty skrzyni (kg/m²)</label><input type="number" id="usCrateKg" value="4" step="0.1"></div>
+<div><label class="lbl" for="dES">Blat palety Europa (mm)</label><input type="number" id="dES" value="36"></div>
+<div><label class="lbl" for="lES">Mebel leżący – Europa (+cm)</label><input type="number" id="lES" value="20"></div>
+<div style="grid-column:1/-1;margin-top:6px"><b style="font-size:14px">Świat – skrzynia</b></div>
+<div><label class="lbl" for="usMaxH">Świat: maks. wysokość skrzyni z paletą (cm)</label><input type="number" id="usMaxH" value="130"></div>
+<div><label class="lbl" for="usPalH">Świat: wysokość palety drewnianej (cm)</label><input type="number" id="usPalH" value="15"></div>
+<div><label class="lbl" for="usMax">Świat: maks. obrys (cm)</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="usMaxL" value="240"><span class="muted">×</span><input type="number" id="usMaxW" value="120"></div></div>
+<div><label class="lbl" for="usWall">Świat: grubość ścianek, dna i wieka (cm)</label><input type="number" id="usWall" value="2.5" step="0.1"></div>
+<div><label class="lbl" for="usBundle">Świat: elementów w paczce (maks.)</label><input type="number" id="usBundle" value="4"></div>
+<div><label class="lbl" for="usWrap">Świat: tektura na paczce (cm z każdej strony)</label><input type="number" id="usWrap" value="0.8" step="0.1"></div>
+<div><label class="lbl" for="usPalKg">Świat: masa palety drewnianej (kg/m²)</label><input type="number" id="usPalKg" value="25"></div>
+<div><label class="lbl" for="usParKg">Świat: maks. waga paczki (kg)</label><input type="number" id="usParKg" value="45"></div>
+<div><label class="lbl" for="usCrateKg">Świat: masa płyty skrzyni (kg/m²)</label><input type="number" id="usCrateKg" value="4" step="0.1"></div>
 <div style="grid-column:1/-1"><label class="lbl" for="braceMode">Przegroda + 2 trójkąty przy formatkach na sztorc</label><select id="braceMode"><option value="auto">Automatycznie – gdy nie ma mebla, o który mogą się oprzeć</option><option value="always">Zawsze</option><option value="never">Nigdy</option></select></div>
 <div><label class="lbl" for="brL">Przegroda (cm)</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="brL" value="100"><span class="muted">×</span><input type="number" id="brH" value="60"></div></div>
 <div><label class="lbl" for="brTL">Trójkąt mocujący (cm)</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="brTL" value="60"><span class="muted">×</span><input type="number" id="brTH" value="40"></div></div>
 <label class="tog" style="grid-column:1/-1"><input type="checkbox" id="pairW" checked>Pod załadunek auta: krótszy bok palety maks. 120 cm (dwie palety w poprzek auta)</label>
 <label class="tog" style="grid-column:1/-1"><input type="checkbox" id="gabOn" checked>Gabaryt: za długie elementy na osobnej wąskiej i długiej palecie</label>
 <div><label class="lbl" for="gabL">Gabaryt – maks. długość palety (cm)</label><input type="number" id="gabL" value="400"></div>
-<label class="tog" style="grid-column:1/-1"><input type="checkbox" id="panelUp" checked>Formatki do Polski stawiaj w pionie (na sztorc) – Hiszpania zawsze na płasko</label>
-<p class="muted" style="grid-column:1/-1;margin:0">Dopuszczalny obrys palety: Polska do 240×110 lub 140×140 cm, Hiszpania do 240×120 lub 140×140 cm. Dłuższe pojedyncze elementy jadą na osobnej palecie „gabaryt”. Podkłady 10 cm z warstw płyty 18 mm, co ok. 60 cm (min. 3).</p>
+<label class="tog" style="grid-column:1/-1"><input type="checkbox" id="panelUp" checked>Formatki do Polski stawiaj w pionie (na sztorc) – Europa zawsze na płasko</label>
+<p class="muted" style="grid-column:1/-1;margin:0">Dopuszczalny obrys palety: Polska do 240×110 lub 140×140 cm, Europa do 240×120 lub 140×140 cm. Dłuższe pojedyncze elementy jadą na osobnej palecie „gabaryt”. Podkłady 10 cm z warstw płyty 18 mm, co ok. 60 cm (min. 3).</p>
 <div class="row" style="grid-column:1/-1;gap:8px"><button class="btn or" id="rulesSave" style="flex:1;justify-content:center;min-height:48px">Zapisz zasady</button><button class="btn" id="rulesReset" style="min-height:48px">Przywróć domyślne</button></div><div id="rulesMsg" style="grid-column:1/-1"></div>
 </div></details>
 </div>
@@ -318,14 +355,20 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 <label class="tog" style="grid-column:1/-1"><input type="checkbox" id="heavy" checked>Ciężkie na dół (nie stawiaj cięższej na lżejszej paczce)</label>
 </div></details>
 </section>
-
-<section class="card" id="secLoad">
-<h2><span class="num">2.</span> Meble do spakowania <small id="itHint"></small></h2>
-<div class="wseg" id="mSeg"><button data-m="mixed" class="on">Meble / elementy</button><button data-m="uni">Jednakowe kartony</button></div>
-<div class="drop" id="drop" tabindex="0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-5px"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg> <b>Wrzuć plik zamówienia (Excel) – możesz kilka naraz</b><br><span style="font-size:12px">albo kliknij, aby wybrać · .xls, .xlsx, .csv</span><input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv" multiple hidden></div>
-<div id="impMsg"></div>
-<div id="revBox"></div>
-<details id="deskCard" class="desk">
+<div class="card" style="margin-top:12px"><p class="lbl" style="margin:0 0 6px">Tryb liczenia</p><div class="wseg" id="mSeg"><button data-m="mixed" class="on">Meble / elementy</button><button data-m="uni">Jednakowe kartony</button></div><p class="muted" style="margin:6px 0 0;font-size:13px">„Jednakowe kartony” liczy, ile tych samych kartonów zmieści się na standardowej palecie.</p></div></dialog>
+<dialog id="prgDlg" class="sdlg"><div class="ih"><b>💻 Program na Windows, folder zamówień, nocne liczenie i drukarki</b><button class="x" data-close>×</button></div>
+<button class="btn" id="instBtn" style="width:100%;justify-content:center;margin:0 0 12px;min-height:48px;font-size:16px">💻 Zainstaluj program na Windows – folder zamówień, nocne liczenie, druk</button>
+<dialog id="instDlg" class="instd"><div class="ih"><b>💻 Instalacja programu na Windows</b><button class="x" id="instX" aria-label="Zamknij">×</button></div>
+<ol class="isteps">
+<li><b>Pobierz instalator</b><br><a class="btn or" id="instDl" href="https://github.com/Diablo827-debug/cargoplannerpro/releases/latest/download/CargoPlannerPro-Setup.exe" style="display:inline-flex;margin-top:6px">⬇ Pobierz CargoPlannerPro-Setup.exe</a><br><span class="muted">ok. 80 MB · plik trafi do folderu „Pobrane”</span></li>
+<li><b>Uruchom pobrany plik</b> – kliknij go w pasku pobierania przeglądarki albo w folderze „Pobrane”.</li>
+<li><b>Niebieskie okno „System Windows ochronił ten komputer”</b> – to normalne (program nie ma płatnego podpisu). Kliknij <u>Więcej informacji</u>, potem <u>Uruchom mimo to</u>.
+<div class="smart"><div class="sw1">System Windows ochronił ten komputer</div><div class="sw2">Filtr Microsoft Defender SmartScreen uniemożliwił uruchomienie nierozpoznanej aplikacji…</div><div class="sw3"><span class="lnk">Więcej informacji</span></div><div class="sw4"><span class="b1">Uruchom mimo to</span><span class="b2">Nie uruchamiaj</span></div></div></li>
+<li><b>Program instaluje się sam</b> (bez hasła administratora) i od razu się otwiera. Na pulpicie pojawi się skrót <b>Cargo Planner Pro</b>.</li>
+<li><b>Zaloguj się</b> tym samym kontem co tutaj – plany i zasady są wspólne.</li>
+<li><b>Ustaw raz</b> w panelu „💻 Folder zamówień i nocne liczenie”: wybierz folder z zamówieniami, włącz nocne liczenie (godzina, tydzień do przodu), folder na PDF, drukarki i kliknij <b>Próbny wydruk</b>.</li>
+<li>Zamknięcie okna chowa program przy zegarku (prawy dolny róg) – tak ma być, żeby liczył w nocy. Nowa wersja? Program sam pokaże link – instalujesz na starą, ustawienia zostają.</li>
+</ol></dialog><p class="msg info" id="installHelp" hidden style="margin:0 0 12px">Na iPhonie/iPadzie: otwórz w Safari, stuknij <b>Udostępnij</b> → <b>Do ekranu początkowego</b>. Na komputerze: w Chrome lub Edge kliknij ikonę instalacji po prawej stronie paska adresu.</p><details id="deskCard" class="desk" open>
 <summary><b>💻 Folder zamówień i nocne liczenie</b> <small id="deskSum" class="muted"></small></summary>
 <div id="deskWeb" class="muted" style="font-size:15px;margin-top:8px">To działa w programie na Windows: sam pilnuje folderu z zamówieniami na dysku i w nocy liczy palety na kolejne dni.<br><a class="btn or" id="deskDl" href="https://github.com/Diablo827-debug/cargoplannerpro/releases/latest/download/CargoPlannerPro-Setup.exe" style="display:inline-flex;margin-top:8px">⬇ Pobierz Cargo Planner na Windows</a></div>
 <div id="deskApp" hidden>
@@ -334,6 +377,7 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 <div class="dk" style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px"><label class="ball"><input type="checkbox" id="dkOn"> <b>Nocne liczenie</b></label>
 <span>o godz.</span><input type="time" id="dkTime" value="20:00" style="width:120px"><span>liczyć i drukować na</span><select id="dkDays" style="min-height:44px;font-size:16px"><option value="1">1 dzień (jutro)</option><option value="2">2 dni</option><option value="3">3 dni</option><option value="5">5 dni</option><option value="7" selected>tydzień</option><option value="14">2 tygodnie</option></select><span>do przodu</span></div>
 <div class="dk"><span>Gotowe PDF zapisuj do</span><code id="dkPdf">— nie zapisuj PDF —</code><button class="btn" id="dkPickPdf">Wybierz folder</button></div>
+<div class="dk"><label class="ball"><input type="checkbox" id="dkLive"> <b>Rozpisuj od razu nowe zamówienia z folderu</b> <small class="muted">(liczy i zapisuje w ciągu minuty od pojawienia się pliku, bez druku)</small></label></div><div id="dkLiveMsg" class="muted" style="font-size:13px"></div>
 <div class="dk"><label class="ball"><input type="checkbox" id="dkPrint"> <b>Drukuj sam po policzeniu</b></label></div>
 <div class="dk" id="dkPrRow"><span>Etykiety (termiczna 150×100)</span><select id="dkPrL" style="min-height:44px;flex:1;min-width:180px"></select></div>
 <div class="dk" id="dkPrRow2b"><label class="ball"><input type="checkbox" id="dkA4"> Drukuj też ułożenie palet na A4</label></div><div class="dk" id="dkPrRow2"><span>Ułożenie palet (A4)</span><select id="dkPrA" style="min-height:44px;flex:1;min-width:180px"></select></div>
@@ -341,24 +385,74 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 <div class="dk"><label class="ball"><input type="checkbox" id="dkAuto"> Uruchamiaj program razem z Windows</label><button class="btn or" id="dkNow">▶ Policz teraz (jak w nocy)</button></div>
 <p class="muted" style="font-size:13px;margin:6px 0 0">Nocne liczenie bierze zamówienia z folderu z terminem na kolejne dni (z pliku Excel), sam ustawia kraj z adresu dostawy, liczy palety, zapisuje je w „Moje plany” i robi PDF etykiet: zestawienie + do cięcia + naklejki. Komputer musi być włączony, a program działać przy zegarku. Kalendarz wydań z mebway.app dojdzie po podłączeniu ich API.</p>
 <div id="dkLast"></div>
-</div></details>
-<details id="planCard" class="desk">
-<summary><b>📅 Plan wydań z Mebway (PDF)</b> <small id="planSum" class="muted"></small></summary>
-<div class="dk"><label class="btn or" style="cursor:pointer">📄 Wczytaj PDF planu wydań<input type="file" id="planFile" accept=".pdf,application/pdf" hidden></label><span class="muted" style="font-size:13px">z mebway.app → „Plan wydań” → PDF</span></div>
+</div></details></dialog>
+<div class="grid3">
+<div class="colL">
+<div class="cobar" id="coBar" hidden>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7931e" stroke-width="2"><path d="M3 21V7l7-4v18M10 21h11V10l-11-3M14 13h3M14 17h3M6 10h1M6 14h1"/></svg>
+<select id="coSel" aria-label="Firma"></select>
+<button class="btn sm" id="coBtn" hidden>Administracja <span id="reqBadge" class="tag" hidden></span></button>
+</div>
+<details class="card" id="coCard" hidden><summary>Administracja firm</summary><div id="coBody"></div></details>
+<section class="card" id="coJoin" hidden style="margin:0 0 12px;padding:12px 14px">
+<p class="muted" style="margin:0"><b style="color:var(--tx)">Tryb sprawdzania</b> – możesz liczyć i drukować. Zapis planów włączy administrator po dodaniu Twojego e-maila: <b id="joinMail" style="color:var(--tx)" data-noi18n></b></p>
+<div hidden><div id="joinPending"></div><select id="joinSel"></select><button id="joinBtn"></button><p id="joinMsg"></p></div>
+</section>
+<details id="planCard" class="card desk">
+<summary><b>📅 Harmonogram wydań</b> <small id="planSum" class="muted"></small></summary>
+<div class="dk"><label class="btn or" style="cursor:pointer">📄 Wczytaj PDF planu wydań<input type="file" id="planFile" accept=".pdf,application/pdf" multiple hidden></label><span class="muted" style="font-size:13px">z mebway.app → „Plan wydań” → PDF</span></div>
 <div id="planMsg"></div><div id="planView"></div>
 </details>
-<div id="batchBox"></div>
-<div id="items"></div>
-<button class="add" id="addItem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Dodaj element</button>
-<p class="muted" id="uniInfo" hidden style="margin:10px 0 0">Zostaw ilość pustą, a program policzy, ile kartonów zmieści się na jednej palecie.</p>
+<section class="card" id="boardCard"><h2>Zamówienia <small class="muted" style="font-weight:500;font-size:12px">R rozpisane · D wydrukowane · W wydane</small></h2>
+<div id="board"></div>
+<div class="drop" id="drop" tabindex="0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-5px"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg> <b>Wrzuć plik zamówienia (Excel) – możesz kilka naraz</b><br><span style="font-size:12px">albo kliknij, aby wybrać · .xls, .xlsx, .csv</span><input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv" multiple hidden></div><div id="impMsg"></div>
+<div id="revBox"></div>
+<details class="bwrap" id="batchWrap"><summary>Wczytane pliki – liczenie i druk zbiorczy <small id="bwN"></small></summary><div id="batchBox"></div></details>
 </section>
-
-<div>
+<details class="card saved noprint" id="secSaved">
+<summary>Wszystkie zapisane plany <small id="savedHint">ładowanie…</small></summary>
+<div id="savedList"></div>
+</details>
+</div>
+<div class="colM">
+<section class="card" id="secOrder"><div class="oh"><input type="text" id="ordNo" placeholder="Numer zamówienia" class="ordno"><input type="date" id="ordDate"><span id="ordSaved" class="muted"></span></div>
+<div class="modes" id="destSeg"><button class="mode on" data-dest="PL">Polska<span>blat 18 mm · stopery +10 cm · opak. 20 kg</span></button><button class="mode" data-dest="ES">Europa<span>blat 36 mm · stopery +20 cm · opak. 30 kg</span></button><button class="mode" data-dest="US">Świat<span>skrzynia HDF 2,5 cm · paleta drewniana lub paczki</span></button></div><div class="wseg" id="usSeg" hidden style="margin:10px 0 0"><button data-us="pallet" class="on">Skrzynia na palecie</button><button data-us="parcel">Paczki bez palety (do 45 kg)</button></div>
+<div class="oact"><button class="btn or" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Zapisz (nadpisze stare)</button><button class="btn" id="sumPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Drukuj zamówienie</button><button class="btn" id="palPrint">🖨 Drukuj tę paletę</button><button class="btn or" id="mebCopy" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>Mebway</button></div>
+<div id="saveMsg" style="margin-top:8px"></div><div id="mebBox" hidden></div></section>
+<section class="card" id="secLoad"><h2>Meble <small id="itHint"></small><button class="btn sm" id="addItem2" style="margin-left:8px">＋ Dodaj element</button></h2>
+<div id="items"></div>
+<button class="add" id="addItem" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Dodaj element</button>
+<p class="muted" id="uniInfo" hidden style="margin:10px 0 0">Zostaw ilość pustą, a program policzy, ile kartonów zmieści się na jednej palecie.</p><p class="muted" id="memInfo" style="margin:6px 0 0;font-size:12px" hidden>★ wymiar lub ustawienie zapamiętane z Twojej wcześniejszej poprawki – wstawione samo</p></section>
+<section class="card" id="palCard"><h2>Palety <small id="palCnt"></small><span style="flex:1"></span><span class="pctl"><span class="lbl">Liczba:</span><div class="wseg" id="npSeg"><button data-np="0" class="on">Auto – najmniej palet</button><button data-np="1">1</button><button data-np="2">2</button><button data-np="3">3</button><button data-np="4">4</button></div><div id="npMsg"></div></span></h2>
+<div class="pctl2"><div class="lyt"><label class="lbl" for="layout">Ustawienie mebli złożonych (brył)</label><select id="layout"><option value="auto">Meble stoją normalnie (zalecane)</option><option value="up">W pionie</option><option value="side">Na boku</option><option value="flat">Na płasko</option></select></div></div>
+<div id="palStrip"></div>
+<div class="gobox">
 <button class="btn or big" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg><span id="goTxt">Ułóż na palecie</span></button>
 <div class="prog" id="prog" hidden><i></i></div>
 <div id="msgs" style="margin-top:10px"></div>
 </div>
+</section>
+<details class="card noprint" id="moreCard"><summary>Więcej: nazwa planu, PDF, obraz, opis, auto, Mebway – zakładka</summary>
+<div class="actions">
+<input type="text" id="planName" class="grow" placeholder="Nazwa planu (domyślnie numer zlecenia)">
 
+</div>
+<div class="actions" style="margin-top:8px">
+<button class="btn" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>PDF / Drukuj</button>
+<button class="btn" id="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Obraz (PNG)</button>
+<button class="btn" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Kopiuj opis</button>
+
+<button class="btn" id="newPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nowy plan</button>
+<button class="btn or" id="toCar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 4v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Załaduj na auto</button>
+</div>
+
+
+<details class="mebhelp" style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-weight:600">Mebway – jak wpisać palety jednym kliknięciem</summary>
+<ol style="margin:8px 0 0 18px;line-height:1.6;font-size:15px"><li>Jednorazowo na komputerze: <b>przeciągnij</b> ten przycisk na pasek zakładek przeglądarki → <a class="btn or" id="mebBm" href="#" onclick="return false" style="display:inline-flex;margin:4px 0">⇢ Wypełnij Mebway</a><br><span class="muted" style="font-size:13px">Nie widać paska zakładek? Ctrl+Shift+B.</span></li>
+<li><b>Na telefonie (Chrome):</b> kliknij <button class="btn" id="mebBmCopy" style="display:inline-flex;margin:4px 0">Kopiuj kod zakładki</button> → w Chrome dodaj dowolną stronę do zakładek (gwiazdka) → edytuj zakładkę: nazwa <b>Wypełnij Mebway</b>, w polu adresu <b>wklej</b> skopiowany kod → zapisz.<br><span class="muted" style="font-size:13px">Użycie na telefonie: w mebway.app dotknij paska adresu, wpisz „Wypełnij” i wybierz zakładkę z gwiazdką z podpowiedzi.</span><div id="mebBmMsg"></div></li>
+<li>Tu w Cargo kliknij „Kopiuj dla Mebway”.</li><li>W mebway.app otwórz zamówienie, dodaj tyle paczek, ile palet (typ „Paleta”), i kliknij zakładkę „Wypełnij Mebway”. Wymiary i wagi wpiszą się same – sprawdź i zapisz w Mebway.</li></ol></details>
+
+<textarea id="copyBox"<textarea id="copyBox" hidden style="width:100%;min-height:130px;margin-top:8px;font:13px/1.4 ui-monospace,monospace;background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:8px"></textarea></details>
 </div>
 <div class="colR">
 <section id="secRes">
@@ -366,7 +460,7 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 <div id="resBox" hidden style="display:flex;flex-direction:column;gap:14px">
 <div class="printonly" id="printHead"></div>
 <div class="rec" id="recCard"></div>
-<details class="card noprint" id="fixCard" hidden><summary>Popraw wymiar i ustawienie <small id="fixHint"></small></summary>
+<details class="card noprint" id="fixCard" hidden data-keep="1"><summary>Popraw wymiar i ustawienie <small id="fixHint"></small></summary>
 <p class="muted" style="margin:8px 0">Wpisz własny wymiar, jeśli wynik Ci nie pasuje. Waga, wykaz dla piły i etykiety przeliczą się same.</p>
 <div class="f4"><div><label class="lbl" for="fixL">Długość (cm)</label><input type="number" id="fixL" inputmode="numeric"></div><div><label class="lbl" for="fixW">Szerokość (cm)</label><input type="number" id="fixW" inputmode="numeric"></div><div><label class="lbl" for="fixT">Wys. z paletą (cm)</label><input type="number" id="fixT" inputmode="numeric"></div></div>
 <div class="row" style="margin-top:8px"><button class="btn or" id="fixApply">Przelicz – ułóż meble na ten wymiar</button><button class="btn" id="fixKeep">Zmień tylko wymiar</button><button class="btn" id="fixReset">Przywróć wyliczony</button><button class="btn" id="palDel">Usuń tę paletę</button><button class="btn" id="palAdd">➕ Dodaj paletę</button></div>
@@ -385,35 +479,9 @@ body.lrot .lab:not(.labv)>.rotw{position:absolute;left:0;top:0;width:143mm;heigh
 <details class="card" id="sawCard" hidden><summary>Wykaz dla piły – palety do wycięcia <small id="sawHint"></small></summary><div id="saw"></div></details>
 <details class="card" id="orderCard"><summary>Kolejność układania <small id="orderHint"></small></summary><div class="order" id="order"></div></details>
 <div class="printonly"><div style="display:flex;gap:30px;margin-top:22px;font-size:12px;color:#555"><div style="flex:1;border-top:1px solid #999;padding-top:4px">Ułożył (data, podpis)</div><div style="flex:1;border-top:1px solid #999;padding-top:4px">Sprawdził (podpis)</div></div></div>
-<div class="card noprint">
-<h2>Gotowy plan</h2>
-<div class="actions">
-<input type="text" id="planName" class="grow" placeholder="Nazwa planu (domyślnie numer zlecenia)">
-<button class="btn or" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Zapisz plan</button>
-</div>
-<div class="actions" style="margin-top:8px">
-<button class="btn" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>PDF / Drukuj</button>
-<button class="btn" id="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Obraz (PNG)</button>
-<button class="btn" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Kopiuj opis</button>
-<button class="btn" id="sumPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Drukuj etykiety tego zamówienia</button>
-<button class="btn" id="newPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nowy plan</button>
-<button class="btn or" id="toCar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 4v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Załaduj na auto</button>
-</div>
-<button class="btn or" id="mebCopy" style="width:100%;margin-top:8px;min-height:50px;justify-content:center;font-size:17px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>Kopiuj dla Mebway</button>
-<div id="mebBox" hidden></div>
-<details class="mebhelp" style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-weight:600">Mebway – jak wpisać palety jednym kliknięciem</summary>
-<ol style="margin:8px 0 0 18px;line-height:1.6;font-size:15px"><li>Jednorazowo na komputerze: <b>przeciągnij</b> ten przycisk na pasek zakładek przeglądarki → <a class="btn or" id="mebBm" href="#" onclick="return false" style="display:inline-flex;margin:4px 0">⇢ Wypełnij Mebway</a><br><span class="muted" style="font-size:13px">Nie widać paska zakładek? Ctrl+Shift+B.</span></li>
-<li><b>Na telefonie (Chrome):</b> kliknij <button class="btn" id="mebBmCopy" style="display:inline-flex;margin:4px 0">Kopiuj kod zakładki</button> → w Chrome dodaj dowolną stronę do zakładek (gwiazdka) → edytuj zakładkę: nazwa <b>Wypełnij Mebway</b>, w polu adresu <b>wklej</b> skopiowany kod → zapisz.<br><span class="muted" style="font-size:13px">Użycie na telefonie: w mebway.app dotknij paska adresu, wpisz „Wypełnij” i wybierz zakładkę z gwiazdką z podpowiedzi.</span><div id="mebBmMsg"></div></li>
-<li>Tu w Cargo kliknij „Kopiuj dla Mebway”.</li><li>W mebway.app otwórz zamówienie, dodaj tyle paczek, ile palet (typ „Paleta”), i kliknij zakładkę „Wypełnij Mebway”. Wymiary i wagi wpiszą się same – sprawdź i zapisz w Mebway.</li></ol></details>
-<div id="saveMsg" style="margin-top:8px"></div>
-<textarea id="copyBox" hidden style="width:100%;min-height:130px;margin-top:8px;font:13px/1.4 ui-monospace,monospace;background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:8px"></textarea>
-</div>
+
 </div>
 </section>
-<details class="card saved noprint" id="secSaved">
-<summary>Moje plany <small id="savedHint">ładowanie…</small></summary>
-<div id="savedList"></div>
-</details>
 </div>
 </div>
 </div>
@@ -754,7 +822,7 @@ $('rulesSave').onclick=()=>{const o={};RULE_IDS.forEach(id=>{const el=$(id);if(e
 $('rulesReset').onclick=()=>{RULE_IDS.forEach(id=>{const el=$(id);if(el&&RULE_DEF[id]!=null){if(el.type==='checkbox')el.checked=!!RULE_DEF[id];else el.value=RULE_DEF[id];el.dispatchEvent(new Event('change'))}});try{localStorage.removeItem('gds-rules')}catch(e){}$('rulesMsg').innerHTML='<p class="msg info">Przywrócono zasady domyślne.</p>'}}
 function custCfg(){const v=id=>+$(id).value;if(dest==='US'){const t=+$('usWall').value||2.5;const par=usKind==='parcel';return{dest,layout:'flat',maxH:v('usMaxH')||130,maxKg:par?(v('usParKg')||45):(v('cMaxKg')||400),palH:par?0:(v('usPalH')||15),minL:1,minW:1,boardKgM2:boardKg(),boardMm:18,support:Math.min(1,Math.max(.5,(v('sup')||75)/100)),heavyDown:$('heavy').checked,panelUp:false,us:{bundle:Math.max(1,Math.round(v('usBundle')||4)),wrap:Math.max(0,+$('usWrap').value||0),parcel:usKind==='parcel'},destOverride:{wall:t,margin:2*t,shapes:[[v('usMaxL')||240,v('usMaxW')||120]],palKgM2:par?0:(v('usPalKg')||25),parcel:par,crateKgM2:+$('usCrateKg').value||4}}}return{dest,layout:$('layout').value,maxH:v('cMaxH')||220,maxKg:v('cMaxKg')||400,palH:v('cPalH')||15,minL:v('cMinL')||80,minW:v('cMinW')||80,flatPanelsCm:$('cFlatP').value===''?20:+$('cFlatP').value,tinyKg:dest!=='PL'?0:($('cTinyKg').value===''?30:+$('cTinyKg').value),tinyL:+$('cTinyL').value||60,tinyW:+$('cTinyW').value||50,minSmall:dest!=='PL'?0:$('cMinS').value===''?60:+$('cMinS').value,boardKgM2:boardKg(),boardMm:18,support:Math.min(1,Math.max(.5,(v('sup')||75)/100)),heavyDown:$('heavy').checked,panelUp:$('panelUp').checked,pairW:$('pairW').checked,brace:{mode:$('braceMode').value,l:v('brL')||100,h:v('brH')||60,tl:v('brTL')||60,th:v('brTH')||40},
 destOverride:dest==='ES'?{margin:v('mES'),pack:v('pES'),deck:v('dES')||36,lieAdd:v('lES')}:{margin:v('mPL'),pack:v('pPL'),deck:v('dPL')||18}}}
-function palHint(){if(palMode==='custom'){const c=custCfg();$('palHint').textContent=`${dest==='ES'?'Hiszpania':dest==='US'?'USA':'Polska'} · do ${c.maxH} cm · ${fmt(c.maxKg)} kg`;if(dest==='US'){$('ruleInfo').textContent=c.us.parcel?`USA – paczki: ta sama skrzynia z płyty ${c.destOverride.wall} cm, bez palety, maks. ${c.maxKg} kg na paczkę, obrys co do 1 cm. Elementy w paczkach po maks. ${c.us.bundle} szt. (tektura +${c.us.wrap} cm).`:`USA: elementy w paczkach po maks. ${c.us.bundle} szt. (tektura +${c.us.wrap} cm), układane na płasko. Skrzynia z płyty ${c.destOverride.wall} cm, paleta drewniana na wymiar – obrys = ładunek + ścianki, co do 1 cm, maks. ${c.destOverride.shapes[0][0]}×${c.destOverride.shapes[0][1]} cm, wysokość z paletą do ${c.maxH} cm, masa do ${c.maxKg} kg.`;return}
+function palHint(){if(palMode==='custom'){const c=custCfg();$('palHint').textContent=`${dest==='ES'?'Europa':dest==='US'?'Świat':'Polska'} · do ${c.maxH} cm · ${fmt(c.maxKg)} kg`;if(dest==='US'){$('ruleInfo').textContent=c.us.parcel?`Świat – paczki: ta sama skrzynia z płyty ${c.destOverride.wall} cm, bez palety, maks. ${c.maxKg} kg na paczkę, obrys co do 1 cm. Elementy w paczkach po maks. ${c.us.bundle} szt. (tektura +${c.us.wrap} cm).`:`Świat: elementy w paczkach po maks. ${c.us.bundle} szt. (tektura +${c.us.wrap} cm), układane na płasko. Skrzynia z płyty ${c.destOverride.wall} cm, paleta drewniana na wymiar – obrys = ładunek + ścianki, co do 1 cm, maks. ${c.destOverride.shapes[0][0]}×${c.destOverride.shapes[0][1]} cm, wysokość z paletą do ${c.maxH} cm, masa do ${c.maxKg} kg.`;return}
 $('ruleInfo').textContent=`Program dobierze najmniejszą paletę: obrys ${dest==='ES'?'250×120':'250×100'} lub 140×140 cm, wysokość z paletą do ${c.maxH} cm, masa razem z paletą i opakowaniem do ${c.maxKg} kg. Gdy coś się nie mieści – kolejna paleta.`}
 else{const p=palParams();$('palHint').textContent=`${p.L}×${p.W} · do ${p.maxH} cm · ${fmt(p.maxKgT)} kg`}}
 function setPalMode(m){palMode=m;document.querySelectorAll('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===m));$('customBox').hidden=m!=='custom';$('stdBox').hidden=m==='custom';if(m==='custom'&&mode==='uni')setMode('mixed');palHint();renderItems()}
@@ -782,17 +850,32 @@ ${isUni?'':`<div class="wseg" style="margin:0 0 8px"><button data-type="flat" cl
 <div class="f2" style="margin-top:6px"><label class="tog"><input type="checkbox" data-k="fragile" ${it.fragile?'checked':''}>Delikatna – nic na niej</label>${!flat&&palMode==='std'?`<label class="tog"><input type="checkbox" data-k="side" ${it.side?'checked':''}>Może leżeć na boku</label>`:''}</div>
 ${!isUni&&palMode==='custom'?`<div class="wseg pseg" style="margin:8px 0 0"><span class="lbl" style="margin:0 4px 0 0">Pakowanie:</span>${(flat?[['auto','Optymalnie'],['upright','Na sztorc'],['edge','Na boku'],['flat','Płasko']]:[['auto','Stoi'],['side','Na boku'],['flat','Płasko']]).map(([k,t])=>`<button data-pose="${k}" class="${(it.pose||'auto')===k?'on':''}">${t}</button>`).join('')}</div>`:''}
 ${it.note?`<p class="msg warn" style="margin:8px 0 0;font-size:12px">${esc(it.note)}</p>`:''}</div></div>`}
-function renderItems(){if(mode==='uni'){$('items').innerHTML=itemCard(uni,0,true);$('addItem').hidden=true;$('uniInfo').hidden=false}
-else{$('items').innerHTML=items.map((it,i)=>itemCard(it,i,false)).join('')||'<p class="muted" style="margin:0 0 10px">Dodaj pierwszą paczkę.</p>';$('addItem').hidden=false;$('uniInfo').hidden=true}hint()}
+function itemRow(it,i){const flat=isFlat(it),kit=!flat&&!!it.kit,c=COLORS[i%COLORS.length];const cur=it.pose||'auto';
+const opts=flat?[['auto','optymalnie'],['upright','na sztorc'],['edge','na boku'],['flat','płasko']]:[['auto','stoi'],['side','na boku'],['flat','płasko']];
+const ph=flat?['dł.','szer.','grub.']:['szer.','głęb.','wys.'];
+return`<tr class="pal${it.mem?' mem':''}" data-i="${i}"><td style="width:10px"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c[0]}"></span></td>
+<td class="nm"><input data-k="n" value="${esc(it.n)}" placeholder="nazwa mebla"></td>
+<td><span class="ty"><button data-type="solid" class="${!flat&&!kit?'on':''}">złożony</button><button data-kit="1" class="${kit?'on':''}">niezłożony</button><button data-type="flat" class="${flat?'on':''}">formatka</button></span></td>
+<td><input class="n" type="number" min="0.1" step="any" data-k="l" value="${it.l}" placeholder="${ph[0]}"></td><td><input class="n" type="number" min="0.1" step="any" data-k="w" value="${it.w}" placeholder="${ph[1]}"></td><td><input class="n" type="number" min="0.1" step="any" data-k="h" value="${it.h}" placeholder="${ph[2]}"></td>
+<td><input class="n" type="number" min="0" step="any" data-k="kg" value="${it.kg}" placeholder="${kgPh(it)}"></td><td><input class="n" type="number" min="1" data-k="q" value="${it.q}" style="width:48px"></td>
+<td>${palMode==='custom'?`<select data-pk="1" title="Ułożenie na palecie">${opts.map(([k,t])=>`<option value="${k}"${k===cur?' selected':''}>${t}</option>`).join('')}</select>`:''}</td>
+<td style="text-align:center"><input type="checkbox" class="fr" data-k="fragile" title="Delikatna – nic na niej"${it.fragile?' checked':''}></td>
+<td>${it.mem?'<span class="star" title="Wymiar/ustawienie zapamiętane z Twojej poprawki">★</span>':''}</td><td><button class="rm" data-rm="${i}" title="Usuń element">×</button></td></tr>${it.note?`<tr class="note"><td></td><td colspan="11">${esc(it.note)}</td></tr>`:''}`}
+function renderItems(){if(mode==='uni'){$('items').innerHTML=itemCard(uni,0,true);$('addItem2').hidden=true;$('uniInfo').hidden=false}
+else{$('items').innerHTML=items.length?`<div style="overflow-x:auto"><table class="itbl"><tr><th></th><th>Nazwa</th><th>Rodzaj</th><th>Szer.</th><th>Gł.</th><th>Wys.</th><th>kg/szt</th><th>Szt.</th><th>Ułożenie</th><th title="Delikatna">Del.</th><th></th><th></th></tr>${items.map((it,i)=>itemRow(it,i)).join('')}</table></div>`:'<p class="muted" style="margin:0 0 10px">Dodaj pierwszy mebel albo kliknij zamówienie na liście.</p>';$('addItem2').hidden=false;$('uniInfo').hidden=true}
+{const m=$('memInfo');if(m)m.hidden=!items.some(x=>x.mem)}hint()}
 function hint(){if(mode==='uni'){$('itHint').textContent=uni.q?uni.q+' szt.':'ile się zmieści';return}const n=items.reduce((a,b)=>a+(+b.q||0),0),kg=items.reduce((a,b)=>a+(+b.q||0)*kgOf(b),0);$('itHint').textContent=n+' szt. · '+fmt(kg)+' kg'}
 const itemOf=row=>row.dataset.i==='u'?uni:items[+row.dataset.i];
 $('items').addEventListener('input',e=>{const row=e.target.closest('.pal');if(!row)return;const it=itemOf(row),k=e.target.dataset.k;if(!k)return;
 if(k==='fragile'||k==='side')it[k]=e.target.checked;else if(k==='n')it.n=e.target.value;else it[k]=e.target.value===''?'':+e.target.value;if(['l','w','h'].includes(k)){const inp=row.querySelector('[data-k=kg]');if(inp)inp.placeholder=kgPh(it)}hint();setStep(2)});
 $('items').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){items.splice(+rm.dataset.rm,1);renderItems();return}
 const ps=e.target.closest('[data-pose]');if(ps){const it=itemOf(ps.closest('.pal'));it.pose=ps.dataset.pose==='auto'?'':ps.dataset.pose;renderItems();setStep(2);return}
-const tp=e.target.closest('[data-type]');if(tp){const it=itemOf(tp.closest('.pal'));if(it.t!==tp.dataset.type){it.t=tp.dataset.type;it.pose='';if(it.t==='flat'&&(!(+it.h>0)||+it.h>5))it.h=1.8;if(it.t==='solid'&&+it.h<=5)it.h='';renderItems()}return}
+const kt=e.target.closest('[data-kit]');if(kt){const it=itemOf(kt.closest('.pal'));if(!it.kit||it.t!=='solid'){if(isFlat(it)&&+it.h<=5)it.h='';it.t='solid';it.kit=true;it.pose=it.pose||'flat';memRec(it);renderItems()}return}
+const tp=e.target.closest('[data-type]');if(tp){const it=itemOf(tp.closest('.pal'));if(it.t!==tp.dataset.type||it.kit){const was=it.t;it.t=tp.dataset.type;it.kit=false;if(was!==it.t){it.pose='';if(it.t==='flat'&&(!(+it.h>0)||+it.h>5))it.h=1.8;if(it.t==='solid'&&+it.h<=5)it.h=''}memRec(it);renderItems()}return}
 const d=e.target.closest('[data-d]');if(d){const row=d.closest('.pal');const it=itemOf(row);it.q=Math.max(1,(+it.q||0)+(+d.dataset.d));row.querySelector('[data-k=q]').value=it.q;hint()}});
 $('addItem').onclick=()=>{items.push(emptyItem());renderItems();const rows=$('items').querySelectorAll('.pal');const row=rows[rows.length-1];if(row){row.scrollIntoView({block:'nearest'});row.querySelector('[data-k=l]').focus()}};
+$('addItem2').onclick=()=>{items.push(emptyItem());renderItems();const rows=$('items').querySelectorAll('tr.pal');const row=rows[rows.length-1];if(row){row.scrollIntoView({block:'nearest'});row.querySelector('[data-k=n]').focus()}};
+$('items').addEventListener('change',e=>{const row=e.target.closest('tr.pal');if(!row)return;const it=itemOf(row);if(e.target.dataset.pk){it.pose=e.target.value==='auto'?'':e.target.value;memRec(it);setStep(2);return}if(['l','w','h','kg'].includes(e.target.dataset.k))memRec(it)});
 function setMode(m){mode=m;if(m==='uni'&&palMode==='custom'){palMode='std';document.querySelectorAll('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==='std'));$('customBox').hidden=true;$('stdBox').hidden=false;palHint()}document.querySelectorAll('#mSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('goTxt').textContent=m==='uni'?'Policz kartony na palecie':'Ułóż na palecie';renderItems()}
 document.querySelectorAll('#mSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 
@@ -843,26 +926,38 @@ if(deskT.test(txt)&&!/_(KR|KD|SB|SU|NW|RG|SZ)_/i.test(code)&&!/^(kontener|komod|
  F=(n,a,b,k,th,last)=>it({desk:!!last,fixT:1,base,n:base+' – '+n,t:'flat',l:r1(Math.max(a,b)),w:r1(Math.min(a,b)),h:th,q:qq*k,note:n==='blat'?nt:''});
  const hb=Math.min(!(l2>0)&&h2>0&&h2<h?h2:36,Math.max(5,h-T-2));
  /* biurka z kontenerami zamiast nóg: MARON, FELIX, ELTON, JASPER, RONALD, SIMON – 2 kontenery; NATAL, LUCAS, ORSON, KRIS, PORTER – 1 kontener */
- const nK=/\b(maron|felix|elton|jasper|ronald|simon)\b/i.test(txt+' '+base)?2:/\b(natal|lucas|orson|kris|porter)\b/i.test(txt+' '+base)?1:0;
+ const nK=/\b(maron|felix|elton|jasper|ronald|simon|maestro)\b/i.test(txt+' '+base)?2:/\b(natal|lucas|orson|kris|porter)\b/i.test(txt+' '+base)?1:0;
+ /* kontener 20–40 kg zależnie od wielkości (ok. 30 kg przy 40×60×72) */const kKg=(kl,kd,kh)=>Math.max(20,Math.min(40,Math.round(kl*kd*kh/172800*30)));
+ /* MAESTRO: blat skręcony z dwoma wieńcami 18 mm odsuniętymi 13 cm – jedna sztywna bryła ok. 18 cm, lekka; + 2 kontenery jak w Maronie */
+ if(/\bmaestro\b/i.test(txt+' '+base)){/* blat z wieńcami stoi na boku, a 2 kontenery stoją przy nim i podpierają go, żeby się nie przewrócił → liczymy jako jeden zestaw */
+  const BL=r1(Math.max(l,w)),BD=r1(Math.min(l,w)),kd=w2>0?w2:Math.max(30,w-10),kh=h2>0&&h2<h?h2:Math.max(5,h-T-13),kk=kKg(40,kd,kh),bk=+kg>0?+kg:Math.round(BL*BD*4.6*0.0006);
+  /* kontenery przy blacie układamy węższym bokiem (np. 200×90 → paleta ok. 210×90, wys. ok. 110) */const ka=Math.min(kd,kh),kb=Math.max(kd,kh);it({desk:true,base,n:base+' – zestaw: blat z wieńcami na boku + 2 kontenery',t:'solid',l:Math.max(BL,80),w:r1(18+ka),h:r1(Math.max(BD,kb)),kg:bk+2*kk,fixT:1,q:qq,note:`Blat ${BL}×${BD} z wieńcami (ok. 18 cm) stoi na boku, obok 2 kontenery 40×${r1(kd)}×${r1(kh)} (~${kk} kg) jako podpora. Popraw wymiary/wagę, jeśli inne.`});continue}
  F('blat',l,w,1,T);if(2-nK>0)F('bok',w-0.4,Math.max(1,h-T),2-nK,LT);F('blenda',Math.max(5,l-2*LT-1),hb,1,1.8,!(l2>0)&&!nK);
- if(nK){/* kontener: wysokość jak noga, szer. ok. 40 cm; kontenery stawiamy jeden na drugim */const kl=l2>0&&l2<=80?l2:40,kd=w2>0?w2:Math.max(30,w-10),kh=h2>0&&h2<h?h2:Math.max(5,h-T);it({desk:true,base,n:base+' – kontener',t:'solid',l:kl,w:kd,h:kh,fixT:1,q:qq*nK,kont:true});continue}
+ if(nK){/* kontener: wysokość jak noga, szer. ok. 40 cm; kontenery stawiamy jeden na drugim */const kl=l2>0&&l2<=80?l2:40,kd=w2>0?w2:Math.max(30,w-10),kh=h2>0&&h2<h?h2:Math.max(5,h-T);it({desk:true,base,n:base+' – kontener',t:'solid',l:kl,w:kd,h:kh,kg:kKg(kl,kd,kh),fixT:1,q:qq*nK,kont:true});continue}
  if(l2>0){const d2=w2>0?w2:Math.max(30,w-10),hh=h2>0&&h2<h?h2:Math.max(5,h-T);/* komoda biurka (Magnus) do 200 cm szer. → zawsze na boku, jak najwyżej w pionie */it({desk:true,base,n:base+' – '+(w2>0||h2>0?'komoda':'kontener'),t:'solid',l:l2,w:d2,h:hh,fixT:1,...((w2>0||h2>0)&&l2<=200?{magSide:true}:{})})}
  continue}
 it({n:nm,t:h<=5?'flat':'solid',l,w,h,kg});if(l2>0&&w2>0&&h2>0)it({n:nm+' – moduł 2',t:'solid',l:l2,w:w2,h:h2})}
 if(out.length)return{sheet:sh.name,rows:out,meta:sheetMeta(sh)}}return null}
 function loadSheetJS(){return new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>rej(new Error('Brak biblioteki .xls'));document.head.appendChild(s)})}
 async function readXls(buf){const X=await loadSheetJS();const wb=X.read(new Uint8Array(buf),{type:'array'});return wb.SheetNames.map(n=>({name:n,rows:X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}))}
-/* kraj z „ADRES DOSTAWY” (ostatnia linia adresu: Poland / Spain / USA…) */
+/* kraj z „ADRES DOSTAWY” (ostatnia linia adresu: Poland / Spain / Świat…) */
 function countryOf(rows){if(!rows)return'';let addr='';for(let i=0;i<Math.min(rows.length,25)&&!addr;i++){const r=rows[i]||[];for(let c=0;c<r.length;c++){if(/adres\s+dostawy/i.test(String(r[c]))){const nx=(rows[i+1]||[])[c];addr=String(nx||r[c+1]||'');break}}}
 if(!addr)return'';const last=addr.trim().split(/\n|,/).pop().trim()+' '+addr;if(/\b(spain|espa[ñn]a|hiszpania)\b/i.test(last))return'ES';if(/\b(usa|united states|stany zjednoczone)\b/i.test(last))return'US';if(/\b(poland|polska)\b/i.test(last))return'PL';
-/* inny kraj (Niemcy, Francja, Anglia…) → pakujemy jak Hiszpania */{const lastLine=addr.trim().split(/\n/).pop().trim(),tok=(lastLine.split(',').pop()||'').trim();if(lastLine.includes(',')&&/^[A-Za-zÀ-ž .'-]{3,}$/.test(tok)&&!/\d/.test(tok)&&!/^(pl|polska|poland)$/i.test(tok)&&/^(germany|deutschland|niemcy|france|francja|italy|italia|włochy|netherlands|holandia|nederland|belgium|belgia|austria|czech|czechy|czechia|slovakia|słowacja|united kingdom|uk|england|anglia|ireland|irlandia|portugal|portugalia|sweden|szwecja|norway|norwegia|denmark|dania|finland|finlandia|switzerland|szwajcaria|lithuania|litwa|latvia|łotwa|estonia|hungary|węgry|romania|rumunia|bulgaria|bułgaria|greece|grecja|croatia|chorwacja|slovenia|słowenia|luxembourg|luksemburg|ukraine|ukraina)$/i.test(tok))return'ES'}
-/* bez nazwy kraju: rozpoznaj Hiszpanię po słowach i prowincjach */if(/\b(pol[ií]gono|calle|carrer|avenida|avda|plaza|pza|c\/|nave|bajo|piso)\b|\b(a coru[ñn]a|[áa]lava|albacete|alicante|almer[íi]a|asturias|[áa]vila|badajoz|baleares|barcelona|burgos|c[áa]ceres|c[áa]diz|cantabria|castell[óo]n|ciudad real|c[óo]rdoba|cuenca|girona|granada|guadalajara|guip[úu]zcoa|huelva|huesca|ja[ée]n|le[óo]n|lleida|lugo|madrid|m[áa]laga|murcia|navarra|ourense|palencia|las palmas|pontevedra|la rioja|salamanca|segovia|sevilla|soria|tarragona|tenerife|teruel|toledo|valencia|valladolid|vizcaya|bizkaia|zamora|zaragoza|ceuta|melilla)\b/i.test(addr))return'ES';return''}
+/* inny kraj w Europie (Niemcy, Francja, Anglia…) → Europa; poza Europą (Afryka, Azja, Ameryka…) → Świat */{const lastLine=addr.trim().split(/\n/).pop().trim(),tok=(lastLine.split(',').pop()||'').trim();if(lastLine.includes(',')&&/^[A-Za-zÀ-ž .'-]{2,}$/.test(tok)&&!/\d/.test(tok)&&/^(canada|kanada|mexico|meksyk|australia|new zealand|nowa zelandia|south africa|rpa|republika południowej afryki|morocco|maroko|egypt|egipt|nigeria|kenya|kenia|algeria|tunisia|tunezja|ghana|senegal|ivory coast|wybrzeże kości słoniowej|cameroon|kamerun|ethiopia|etiopia|tanzania|uganda|angola|israel|izrael|united arab emirates|uae|zea|emiraty|saudi arabia|arabia saudyjska|qatar|katar|kuwait|kuwejt|china|chiny|japan|japonia|korea|south korea|india|indie|singapore|singapur|thailand|tajlandia|vietnam|wietnam|brazil|brazylia|argentina|argentyna|chile|colombia|kolumbia|peru)$/i.test(tok))return'US';
+if(lastLine.includes(',')&&/^[A-Za-zÀ-ž .'-]{3,}$/.test(tok)&&!/\d/.test(tok)&&!/^(pl|polska|poland)$/i.test(tok)&&/^(turkey|turcja|türkiye|serbia|bosnia|bośnia|montenegro|czarnogóra|albania|north macedonia|macedonia|moldova|mołdawia|iceland|islandia|malta|cyprus|cypr|spain|españa|germany|deutschland|niemcy|france|francja|italy|italia|włochy|netherlands|holandia|nederland|belgium|belgia|austria|czech|czechy|czechia|slovakia|słowacja|united kingdom|uk|england|anglia|ireland|irlandia|portugal|portugalia|sweden|szwecja|norway|norwegia|denmark|dania|finland|finlandia|switzerland|szwajcaria|lithuania|litwa|latvia|łotwa|estonia|hungary|węgry|romania|rumunia|bulgaria|bułgaria|greece|grecja|croatia|chorwacja|slovenia|słowenia|luxembourg|luksemburg|ukraine|ukraina)$/i.test(tok))return'ES'}
+/* bez nazwy kraju: rozpoznaj Europę po słowach i prowincjach */if(/\b(pol[ií]gono|calle|carrer|avenida|avda|plaza|pza|c\/|nave|bajo|piso)\b|\b(a coru[ñn]a|[áa]lava|albacete|alicante|almer[íi]a|asturias|[áa]vila|badajoz|baleares|barcelona|burgos|c[áa]ceres|c[áa]diz|cantabria|castell[óo]n|ciudad real|c[óo]rdoba|cuenca|girona|granada|guadalajara|guip[úu]zcoa|huelva|huesca|ja[ée]n|le[óo]n|lleida|lugo|madrid|m[áa]laga|murcia|navarra|ourense|palencia|las palmas|pontevedra|la rioja|salamanca|segovia|sevilla|soria|tarragona|tenerife|teruel|toledo|valencia|valladolid|vizcaya|bizkaia|zamora|zaragoza|ceuta|melilla)\b/i.test(addr))return'ES';/* polski kod pocztowy 00-000 → Polska */if(/(^|\D)\d{2}-\d{3}(\D|$)/.test(addr))return'PL';return''}
+/* kod kraju do znaczka (DE, FR, ES, US, MA…) z adresu dostawy */
+const CCN={PL:'Polska',ES:'Hiszpania',DE:'Niemcy',FR:'Francja',IT:'Włochy',NL:'Holandia',BE:'Belgia',AT:'Austria',CZ:'Czechy',SK:'Słowacja',GB:'Wielka Brytania',IE:'Irlandia',PT:'Portugalia',SE:'Szwecja',NO:'Norwegia',DK:'Dania',FI:'Finlandia',CH:'Szwajcaria',LT:'Litwa',LV:'Łotwa',EE:'Estonia',HU:'Węgry',RO:'Rumunia',BG:'Bułgaria',GR:'Grecja',HR:'Chorwacja',SI:'Słowenia',LU:'Luksemburg',UA:'Ukraina',TR:'Turcja',RS:'Serbia',BA:'Bośnia',ME:'Czarnogóra',AL:'Albania',MK:'Macedonia',MD:'Mołdawia',IS:'Islandia',MT:'Malta',CY:'Cypr',US:'USA',CA:'Kanada',MX:'Meksyk',AU:'Australia',NZ:'Nowa Zelandia',ZA:'RPA',MA:'Maroko',EG:'Egipt',NG:'Nigeria',KE:'Kenia',DZ:'Algieria',TN:'Tunezja',GH:'Ghana',SN:'Senegal',CI:'Wybrzeże Kości Słoniowej',CM:'Kamerun',ET:'Etiopia',TZ:'Tanzania',UG:'Uganda',AO:'Angola',IL:'Izrael',AE:'Emiraty',SA:'Arabia Saudyjska',QA:'Katar',KW:'Kuwejt',CN:'Chiny',JP:'Japonia',KR:'Korea',IN:'Indie',SG:'Singapur',TH:'Tajlandia',VN:'Wietnam',BR:'Brazylia',AR:'Argentyna',CL:'Chile',CO:'Kolumbia',PE:'Peru'};
+const CCW={poland:'PL',polska:'PL',spain:'ES','españa':'ES',espana:'ES',hiszpania:'ES',germany:'DE',deutschland:'DE',niemcy:'DE',france:'FR',francja:'FR',italy:'IT',italia:'IT','włochy':'IT',netherlands:'NL',holandia:'NL',nederland:'NL',belgium:'BE',belgia:'BE',austria:'AT','österreich':'AT',czech:'CZ',czechy:'CZ',czechia:'CZ','czech republic':'CZ',slovakia:'SK','słowacja':'SK','united kingdom':'GB',uk:'GB',england:'GB',anglia:'GB','great britain':'GB',scotland:'GB',wales:'GB',ireland:'IE',irlandia:'IE',portugal:'PT',portugalia:'PT',sweden:'SE',szwecja:'SE',norway:'NO',norwegia:'NO',denmark:'DK',dania:'DK',finland:'FI',finlandia:'FI',switzerland:'CH',szwajcaria:'CH',lithuania:'LT',litwa:'LT',latvia:'LV','łotwa':'LV',estonia:'EE',hungary:'HU','węgry':'HU',romania:'RO',rumunia:'RO',bulgaria:'BG','bułgaria':'BG',greece:'GR',grecja:'GR',croatia:'HR',chorwacja:'HR',slovenia:'SI','słowenia':'SI',luxembourg:'LU',luksemburg:'LU',ukraine:'UA',ukraina:'UA',turkey:'TR',turcja:'TR','türkiye':'TR',serbia:'RS',bosnia:'BA','bośnia':'BA',montenegro:'ME','czarnogóra':'ME',albania:'AL','north macedonia':'MK',macedonia:'MK',moldova:'MD','mołdawia':'MD',iceland:'IS',islandia:'IS',malta:'MT',cyprus:'CY',cypr:'CY',usa:'US','united states':'US','united states of america':'US','stany zjednoczone':'US',canada:'CA',kanada:'CA',mexico:'MX',meksyk:'MX',australia:'AU','new zealand':'NZ','nowa zelandia':'NZ','south africa':'ZA',rpa:'ZA',morocco:'MA',maroko:'MA',egypt:'EG',egipt:'EG',nigeria:'NG',kenya:'KE',kenia:'KE',algeria:'DZ',tunisia:'TN',tunezja:'TN',ghana:'GH',senegal:'SN','ivory coast':'CI',cameroon:'CM',kamerun:'CM',ethiopia:'ET',etiopia:'ET',tanzania:'TZ',uganda:'UG',angola:'AO',israel:'IL',izrael:'IL','united arab emirates':'AE',uae:'AE',emiraty:'AE','saudi arabia':'SA','arabia saudyjska':'SA',qatar:'QA',katar:'QA',kuwait:'KW',kuwejt:'KW',china:'CN',chiny:'CN',japan:'JP',japonia:'JP',korea:'KR','south korea':'KR',india:'IN',indie:'IN',singapore:'SG',singapur:'SG',thailand:'TH',tajlandia:'TH',vietnam:'VN',wietnam:'VN',brazil:'BR',brazylia:'BR',argentina:'AR',argentyna:'AR',chile:'CL',colombia:'CO',kolumbia:'CO',peru:'PE'};
+function ccFromRows(rows){if(!rows)return'';let addr='';for(let i=0;i<Math.min(rows.length,25)&&!addr;i++){const r=rows[i]||[];for(let c=0;c<r.length;c++){if(/adres\s+dostawy/i.test(String(r[c]))){const nx=(rows[i+1]||[])[c];addr=String(nx||r[c+1]||'');break}}}if(!addr)return'';
+const parts=addr.toLowerCase().split(/\n|,/).map(x=>x.replace(/[0-9]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);for(let i=parts.length-1;i>=0;i--){if(CCW[parts[i]])return CCW[parts[i]]}
+const g=countryOf(rows);if(g==='PL'||g==='US')return g;if(g==='ES'&&/\b(pol[ií]gono|calle|carrer|avenida|avda|plaza|madrid|barcelona|valencia|sevilla|m[áa]laga|murcia|alicante|zaragoza)\b/i.test(addr))return'ES';return''}
 async function parseFile(f){let sheets;if(/\.csv$/i.test(f.name))sheets=readCsv(await f.text());else if(/\.xls$/i.test(f.name))sheets=await readXls(await f.arrayBuffer());else{const buf=await f.arrayBuffer();try{sheets=await readXlsx(buf)}catch(e){sheets=await readXls(buf)}}
 const pr=n=>/^zam/i.test(n)?3:/pacz|pack/i.test(n)?2:/rozkr|optym/i.test(n)?0:1;const ranked=[...sheets].sort((a,b)=>pr(b.name)-pr(a.name));let got=null;for(const sh of ranked){got=mapSheet(sh);if(got&&got.rows.length)break}
 if(!got||!got.rows.length)return null;
 const dims=got.rows.flatMap(r=>[r.l,r.w,r.h]).sort((a,b)=>a-b);const med=dims[Math.floor(dims.length/2)];const mm=med>300;
 const conv=got.rows.map(r=>mm?{...r,l:r1(r.l/10),w:r1(r.w/10),h:r.fixT?r.h:r1(r.h/10)}:r);const mt=got.meta||{};{const fm=f.name.match(/MEBWAY[^0-9]*(\d+)(?!.*\d)/i);if(fm)mt.ord=fm[1];else if(!mt.ord)mt.ord=f.name.replace(/\.[^.]+$/,'')} /* numer zamówienia = numer Mebway, zawsze ostatni w nazwie pliku */
-{const zs=sheets.find(x=>/^zam/i.test(x.name))||sheets[0];mt.dest=mt.dest||countryOf(zs&&zs.rows)}
+{const zs=sheets.find(x=>/^zam/i.test(x.name))||sheets[0];mt.dest=mt.dest||countryOf(zs&&zs.rows);mt.cc=mt.cc||ccFromRows(zs&&zs.rows)}
 return{items:conv,meta:mt,sheet:got.sheet,mm,file:f.name}}
 async function importFile(f){if(batch.length){importMany([f]);return}const box=$('impMsg');box.innerHTML='<p class="msg info">Wczytuję plik…</p>';$('batchBox').innerHTML='';batch=[];
 try{const g=await parseFile(f);if(!g){box.innerHTML='<p class="msg err">Nie znalazłem w pliku kolumn z wymiarami (długość, szerokość, wysokość). Podeślij przykładowy plik – dopasuję import do Waszego formatu.</p>';return}
@@ -884,9 +979,9 @@ function sortCmp(a,b){return sortBy==='due'?dueCmp(a.due,b.due)||ordCmp(a.ord,b.
 function sortSeg(id){return`<div class="sortseg" role="group" aria-label="Sortowanie"><span>Sortuj:</span><button class="btn sm${sortBy==='ord'?' or':''}" data-sort="ord" id="${id}O">Numer ↑</button><button class="btn sm${sortBy==='due'?' or':''}" data-sort="due" id="${id}D">Termin ↑</button></div>`}
 function bindSort(root){root.querySelectorAll('[data-sort]').forEach(b=>b.onclick=e=>{e.preventDefault();sortBy=b.dataset.sort;try{localStorage.setItem('gds-sort',sortBy)}catch(x){}renderBatch();renderSaved()})}
 async function importMany(fs){const box=$('impMsg');box.innerHTML=`<p class="msg info">Wczytuję ${fs.length} plików…</p>`;const had=batch.length,bad=[];let nNew=0,nUpd=0,first=null;
-for(const f of fs){try{const g=await parseFile(f);if(!g){bad.push(f.name);continue}const ord=String(g.meta.ord||g.file),old=batch.find(b=>String(b.ord)===ord);
-/* to samo zamówienie wczytane drugi raz = aktualizacja, bez duplikatu */if(old){Object.assign(old,{due:g.meta.due||old.due,items:g.items,file:g.file,st:'',cls:'',res:null,saved:false});nUpd++;first=first||old}
-else{const nb={ord,due:g.meta.due||'',items:g.items,file:g.file,st:'',sel:true,dest:g.meta.dest||(dest==='US'?'US':dest),destAuto:!!g.meta.dest};batch.push(nb);nNew++;first=first||nb}}catch(e){console.error(e);bad.push(f.name)}}
+for(const f of fs){try{const g=await parseFile(f);if(!g){bad.push(f.name);continue}memApply(g.items);const ord=String(g.meta.ord||g.file),old=batch.find(b=>String(b.ord)===ord);
+/* to samo zamówienie wczytane drugi raz = aktualizacja, bez duplikatu */if(old){Object.assign(old,{due:g.meta.due||old.due,items:g.items,file:g.file,st:'',cls:'',res:null,saved:false});if(g.meta.dest){old.da=g.meta.dest;old.dest=g.meta.dest}if(g.meta.cc)old.cc=g.meta.ccnUpd++;first=first||old}
+else{const nb={ord,due:g.meta.due||'',items:g.items,file:g.file,st:'',sel:true,cc:g.meta.cc||'',da:g.meta.dest||'',dest:g.meta.dest||(dest==='US'?'US':dest),destAuto:!!g.meta.dest};batch.push(nb);nNew++;first=first||nb}}catch(e){console.error(e);bad.push(f.name)}}
 batch.sort(sortCmp);
 box.innerHTML=`<p class="msg info">${had?`Dodano <b style="color:var(--tx)">${nNew}</b>${nUpd?`, zaktualizowano ${nUpd}`:''} – razem na liście ${batch.length} zamówień.`:`Wczytano <b style="color:var(--tx)">${batch.length}</b> zamówień.`} Ustaw przy każdym PL albo ES.${bad.length?` <b style="color:var(--bad)">Nie odczytano: ${bad.map(esc).join(', ')}</b>.`:''} Kliknij zamówienie, aby je obejrzeć, albo policz i zapisz wszystkie naraz.</p>`;
 if(batch.length){const oi=batch.findIndex(b=>b.on);openBatch(had&&oi>=0?oi:Math.max(0,batch.indexOf(first)))}renderBatch()}
@@ -934,7 +1029,7 @@ finally{mode=keep.mode;uni=keep.uni;items=keep.items;poseOv=keep.poseOv;result=k
 if(!out.children.length){sm.innerHTML='<p class="msg err">Brak palet do druku.</p>';return}runBPrint()}
 async function ensureRes(b){if(b.res)return b.res;const i=batch.indexOf(b);openBatch(i);result=null;quiet=true;try{await calculate()}finally{quiet=false}b.res=result;return result}
 /* ---------- PAMIĘĆ WYDRUKÓW: raz wydrukowane zamówienie nie drukuje się drugi raz (nawet gdy zmieni dzień w kalendarzu) ---------- */
-const prGet=()=>{try{return JSON.parse(localStorage.getItem('gds-printed')||'{}')}catch(e){return{}}},prPut=v=>{try{localStorage.setItem('gds-printed',JSON.stringify(v))}catch(e){}};
+const prLoc=()=>{try{return JSON.parse(localStorage.getItem('gds-printed')||'{}')}catch(e){return{}}};const prGet=()=>{const L=prLoc(),R=(typeof META!=='undefined'&&META.prn)||{};const o={...L};Object.keys(R).forEach(k=>{const v=R[k];if(v===null){if(o[k]&&(!o[k].at||o[k].at<=(R['~'+k]||0)))delete o[k];return}if(!o[k]||(v.at||0)>(o[k].at||0))o[k]=v});Object.keys(o).forEach(k=>{if(k[0]==='~')delete o[k]});return o},prPut=v=>{const old=prGet();try{localStorage.setItem('gds-printed',JSON.stringify(v))}catch(e){}if(typeof metaRef==='function'){const r=metaRef('_status');if(r&&r.set){const ch={};Object.keys(v).forEach(k=>{if(!old[k]||old[k].at!==v[k].at)ch[k]=v[k]});Object.keys(old).forEach(k=>{if(!v[k]){ch[k]=null;ch['~'+k]=Date.now()}});if(Object.keys(ch).length)r.set({prn:ch},{merge:true}).catch(()=>{})}}};
 const palSig=r=>((r&&r.pallets)||[]).map(p=>p.L+'x'+p.W).join(',');
 /* automat: z zaznaczonych zostaw tylko niedrukowane; zmienione po wydruku → do sprawdzenia */
 function autoFilter(){const P=prGet(),ch=[];batch.forEach(b=>{if(!b.sel)return;const p=P[String(b.ord)];if(!p)return;if(b.res&&p.sig&&palSig(b.res)!==p.sig)ch.push(b);b.sel=false});if(ch.length)revAdd(ch,'zmiana palet po wydruku');renderBatch();return batch.filter(b=>b.sel)}
@@ -948,16 +1043,20 @@ const keep={result,curPal,on:batch.findIndex(b=>b.on)};const rows=[];
 for(const b of sel){const r=fromList?b.res:await ensureRes(b);if(!r||!r.custom)continue;const PP=r.pallets.filter(p=>(p.placed||[]).length);PP.forEach((p,k)=>rows.push({b,r,p,k,n:PP.length}))}
 renderBatch();if(keep.on>=0)openBatch(keep.on);result=keep.result;curPal=keep.curPal;if(result)showResult();
 if(!rows.length){sm.innerHTML='<p class="msg err">Brak palet z płyty do wydruku.</p>';return}
-const today=new Date().toLocaleDateString('pl-PL'),D={PL:'POLSKA',ES:'HISZPANIA',US:'USA'};const isPar=x=>x.r.cfg&&x.r.cfg.parcel;
-const grp={};rows.forEach(x=>{const d=x.r.dest||'PL',key=d+'|'+x.p.L+'|'+x.p.W;(grp[key]=grp[key]||{d,L:x.p.L,W:x.p.W,deck:x.p.deck,c:0,o:new Set()}).c++;grp[key].o.add(x.b.ord)});
-const G=Object.values(grp).sort((a,b)=>a.d.localeCompare(b.d)||b.L-a.L||b.W-a.W);const pages=[];
-const EXTRA=(()=>{const ex={};rows.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);return E.length?`<div class="lex">${E.map(([k,q])=>`<span>${k} cm – <b>${q}</b> szt.</span>`).join('')}</div>`:''})();
-{const seen=new Map();rows.forEach(x=>{if(!seen.has(x.r))seen.set(x.r,{ord:String(x.b.ord||'—'),due:x.b.due||'',r:x.r})});pages.push(sumPages([...seen.values()]))}
-const CAP=14,PG=[];for(let i=0;i<G.length;i+=CAP*2)PG.push(G.slice(i,i+CAP*2));
+if(opt.pi!=null){const keepR=rows.filter(x=>x.r.pallets.indexOf(x.p)===opt.pi);rows.length=0;rows.push(...keepR);if(!rows.length){sm.innerHTML='<p class="msg err">Ta paleta jest pusta.</p>';return}}
+const today=new Date().toLocaleDateString('pl-PL'),D={PL:'POLSKA',ES:'EUROPA',US:'ŚWIAT'};const isPar=x=>x.r.cfg&&x.r.cfg.parcel;
+const pages=[];if(opt.pi==null&&!opt.cutOnly){const seen=new Map();rows.forEach(x=>{if(!seen.has(x.r))seen.set(x.r,{ord:String(x.b.ord||'—'),due:x.b.due||'',r:x.r})});pages.push(sumPages([...seen.values()]))}
 const tbl=(part,fs,rh)=>`<table class="lt" style="font-size:${fs}mm"><tr><th>Wymiar</th><th>Blat</th><th>Szt.</th></tr>${part.map(g=>`<tr style="height:${rh}mm"><td><b>${g.L} × ${g.W}</b>${g.L>240?' <small>gab.</small>':''}</td><td>${g.d==='US'?'skrz.':g.deck+' mm'}</td><td><b>${g.c}</b></td></tr>`).join('')}</table>`;
-PG.forEach((GG,pi)=>{const cols=GG.length>CAP?2:1,per=Math.ceil(GG.length/cols),rh=cols>1?7:Math.min(10,100/Math.max(per,1)),fs=rh*.66;
-pages.push(`<div class="lab labv"><div class="lh"><b>PALETY NA DZIŚ</b><span>${today}${PG.length>1?' · '+(pi+1)+'/'+PG.length:''}</span></div><div class="lcols">${Array.from({length:cols},(_,c)=>tbl(GG.slice(c*per,(c+1)*per),fs,rh)).join('')}</div>${pi===PG.length-1?EXTRA:''}</div>`)});
-rows.forEach(x=>{const d=x.r.dest||'PL';pages.push(`<div class="lab"><div class="lh"><b>${x.p.L} × ${x.p.W} cm</b><span>${x.b.due?'termin '+esc(/^\d{4}-\d\d-\d\d$/.test(x.b.due)?new Date(x.b.due+'T00:00').toLocaleDateString('pl-PL'):x.b.due):''}</span></div><div class="lbig" style="font-size:${Math.round((String(x.b.ord).length>8?Math.max(9,Math.round(150/String(x.b.ord).length)):24)*(x.p.gab?.78:1))}mm">${esc(x.b.ord)}</div>${x.p.gab?'<div class="lmid"><b>GABARYT</b></div>':''}<div class="lmid">${d==='US'?(isPar(x)?'paczka':'skrzynia'):'blat '+x.p.deck+' mm'} · ${isPar(x)?'paczka':'paleta'} ${x.k+1}/${x.n}</div><div class="lf">wys. z paletą ${x.p.tot} cm · ok. ${Math.round(x.p.gross)} kg · ${x.p.placed.length} el.</div></div>`)});
+/* palety do wycięcia – osobno na każdy dzień wysyłki: „NA PONIEDZIAŁEK 1.12.2026” */
+const byDay={};rows.forEach(x=>{const k=String(x.b.due||'');(byDay[k]=byDay[k]||[]).push(x)});
+if(opt.pi==null)Object.keys(byDay).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b)).forEach(dk=>{const RR=byDay[dk];const iso=/^\d{4}-\d\d-\d\d$/.test(dk);const dayName=iso?dowOf(dk).toUpperCase():'';const dayDate=iso?new Date(dk+'T00:00').toLocaleDateString('pl-PL'):dk;
+const grp={};RR.forEach(x=>{const d=x.r.dest||'PL',key=d+'|'+x.p.L+'|'+x.p.W;(grp[key]=grp[key]||{d,L:x.p.L,W:x.p.W,deck:x.p.deck,c:0,o:new Set()}).c++;grp[key].o.add(x.b.ord)});
+const G=Object.values(grp).sort((a,b)=>a.d.localeCompare(b.d)||b.L-a.L||b.W-a.W);
+const ex={};RR.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);const EXTRA=E.length?`<div class="lex">${E.map(([k,q])=>`<span>${k} cm – <b>${q}</b> szt.</span>`).join('')}</div>`:'';
+const CAP=14,PG=[];for(let i=0;i<G.length;i+=CAP*2)PG.push(G.slice(i,i+CAP*2));
+PG.forEach((GG,pi)=>{const cols=GG.length>CAP?2:1,per=Math.ceil(GG.length/cols),rh=cols>1?7:Math.min(10,92/Math.max(per,1)),fs=rh*.66;
+pages.push(`<div class="lab labv"><div class="lh"><b>PALETY DO WYCIĘCIA</b><span>${PG.length>1?(pi+1)+'/'+PG.length:''}</span></div>${dk?`<div class="lday">${dayName?dayName+' ':''}${esc(dayDate)}</div>`:''}<div class="lcols">${Array.from({length:cols},(_,c)=>tbl(GG.slice(c*per,(c+1)*per),fs,rh)).join('')}</div>${pi===PG.length-1?EXTRA:''}</div>`)})});
+if(!opt.cutOnly)rows.forEach(x=>{const d=x.r.dest||'PL';pages.push(`<div class="lab"><div class="lh"><b>${x.p.L} × ${x.p.W} cm</b><span>${x.b.due?'termin '+esc(/^\d{4}-\d\d-\d\d$/.test(x.b.due)?new Date(x.b.due+'T00:00').toLocaleDateString('pl-PL'):x.b.due):''}</span></div><div class="lbig" style="font-size:${Math.round((String(x.b.ord).length>8?Math.max(9,Math.round(150/String(x.b.ord).length)):24)*(x.p.gab?.78:1))}mm">${esc(x.b.ord)}</div>${x.p.gab?'<div class="lmid"><b>GABARYT</b></div>':''}<div class="lmid">${d==='US'?(isPar(x)?'paczka':'skrzynia'):'blat '+x.p.deck+' mm'} · ${isPar(x)?'paczka':'paleta'} ${x.k+1}/${x.n}</div><div class="lf">wys. z paletą ${x.p.tot} cm · ok. ${Math.round(x.p.gross)} kg · ${x.p.placed.length} el.</div></div>`)});
 const out=$('bPrint');out.innerHTML=pages.join('');document.body.classList.add('bprint','lprint');
 const printedEnts=[...new Map(rows.map(x=>[x.r,{ord:x.b.ord,due:x.b.due,res:x.r}])).values()];
 const done=()=>{document.body.classList.remove('bprint','lprint');out.innerHTML='';removeEventListener('afterprint',done);if(!opt.noMark)prMark(printedEnts);try{planRender()}catch(e){}};addEventListener('afterprint',done);
@@ -1243,8 +1342,8 @@ const fs=Math.max(10,Math.min(16,Math.min(w,h)/3));s+=`<text x="${x+w/2}" y="${y
 return s+'</svg>'}
 
 /* ---------- WYNIK ---------- */
-function sawHtml(r){if(!r.custom)return'';if(r.dest==='US')return`<div style="margin:0 0 8px"><b>SKRZYNIE – USA (płyta HDF + plaster miodu ${(r.pallets[0].cut[1]||{}).t/10||2} cm)</b>${r.pallets.map((p,i)=>`<div style="border-top:1px solid var(--bd);padding:7px 0"><div style="font-size:15px">Skrzynia ${i+1}: <b>${p.L} × ${p.W} cm</b> · wys. z paletą ${p.tot} cm</div>${p.cut.map(c=>`<div class="muted">${c.n}: <b style="color:var(--tx)">${r1(c.l)} × ${r1(c.w)}</b> cm${c.q>1?' × '+c.q:''}</div>`).join('')}</div>`).join('')}</div>`;const groups={};r.pallets.forEach((p,i)=>{const k=p.deck>=30?'GRUBE':'CIENKIE';(groups[k]=groups[k]||[]).push({p,i})});
-return Object.entries(groups).map(([k,arr])=>`<div style="margin:0 0 8px"><b>${k} – ${k==='GRUBE'?'HISZPANIA':'POLSKA'} (blat ${arr[0].p.deck} mm)</b>${arr.map(({p,i})=>{const bear=p.cut.find(c=>/Podkład/.test(c.n))||{};return`<div style="border-top:1px solid var(--bd);padding:7px 0"><div style="font-size:15px">Paleta ${i+1}: <b>${p.L} × ${p.W} cm</b>${p.gab?' · <b style="color:var(--warn)">gabaryt</b>':''}</div><div class="muted">blat ${p.L}×${p.W}×${p.deck/10} cm · podkłady ${bear.q||0} szt. ${bear.l||''}×${bear.w||''}×${(bear.t||18)/10} cm</div>${p.cut.filter(c=>/Przegroda|Trójkąt/.test(c.n)).map(c=>`<div class="muted">${c.n}: <b style="color:var(--tx)">${c.l} × ${c.w}</b> cm${c.q>1?' × '+c.q:''}${c.tri?' (trójkąt)':''}</div>`).join('')}</div></div>`}).join('')}</div>`).join('')}
+function sawHtml(r){if(!r.custom)return'';if(r.dest==='US')return`<div style="margin:0 0 8px"><b>SKRZYNIE – ŚWIAT (płyta HDF + plaster miodu ${(r.pallets[0].cut[1]||{}).t/10||2} cm)</b>${r.pallets.map((p,i)=>`<div style="border-top:1px solid var(--bd);padding:7px 0"><div style="font-size:15px">Skrzynia ${i+1}: <b>${p.L} × ${p.W} cm</b> · wys. z paletą ${p.tot} cm</div>${p.cut.map(c=>`<div class="muted">${c.n}: <b style="color:var(--tx)">${r1(c.l)} × ${r1(c.w)}</b> cm${c.q>1?' × '+c.q:''}</div>`).join('')}</div>`).join('')}</div>`;const groups={};r.pallets.forEach((p,i)=>{const k=p.deck>=30?'GRUBE':'CIENKIE';(groups[k]=groups[k]||[]).push({p,i})});
+return Object.entries(groups).map(([k,arr])=>`<div style="margin:0 0 8px"><b>${k} – ${k==='GRUBE'?'EUROPA':'POLSKA'} (blat ${arr[0].p.deck} mm)</b>${arr.map(({p,i})=>{const bear=p.cut.find(c=>/Podkład/.test(c.n))||{};return`<div style="border-top:1px solid var(--bd);padding:7px 0"><div style="font-size:15px">Paleta ${i+1}: <b>${p.L} × ${p.W} cm</b>${p.gab?' · <b style="color:var(--warn)">gabaryt</b>':''}</div><div class="muted">blat ${p.L}×${p.W}×${p.deck/10} cm · podkłady ${bear.q||0} szt. ${bear.l||''}×${bear.w||''}×${(bear.t||18)/10} cm</div>${p.cut.filter(c=>/Przegroda|Trójkąt/.test(c.n)).map(c=>`<div class="muted">${c.n}: <b style="color:var(--tx)">${c.l} × ${c.w}</b> cm${c.q>1?' × '+c.q:''}${c.tri?' (trójkąt)':''}</div>`).join('')}</div></div>`}).join('')}</div>`).join('')}
 function fillFix(){const r=result,el=$('fixCard');$('npMsg').innerHTML=forceNote?`<p class="msg warn">${forceNote}</p>`:'';if(forceNote)msg(forceNote,'warn');if(!r||!r.custom){el.hidden=true;return}el.hidden=false;const p=r.pallets[curPal];$('fixL').value=p.L;$('fixW').value=p.W;$('fixT').value=p.tot;$('fixHint').textContent=p.orig?'· zmieniony ręcznie':'';$('fixMsg').innerHTML='';
 const gs=[...new Set(r.pallets.flatMap(q=>q.placed.map(b=>b.g)))].filter(g=>items[g]);
 $('fixPose').innerHTML=r.dest==='US'||!gs.length?'':`<p class="lbl" style="margin:14px 0 6px">Ustawienie elementów – zmień i przelicz</p>`+gs.map(g=>{const it=items[g],fl=isFlat(it),cur=it.pose||'auto',opts=fl?[['auto','Optymalnie'],['upright','Na sztorc'],['edge','Na boku'],['flat','Płasko']]:[['auto','Stoi'],['side','Na boku'],['flat','Płasko']];
@@ -1258,7 +1357,7 @@ const totH=r.custom?pl.tot:r1(top+P.ph);const gross=r.custom?pl.gross:pl.kg+P.pk
 const title=un?`${un} szt. nie mieści się na palecie`:np===1?(r.custom?'Wystarczy jedna paleta':'Wszystko mieści się na jednej palecie'):`Potrzebne palety: ${np}`;
 const altTxt=r.custom&&r.alt&&r.alt.length>1?`Inne ustawienia brył: ${r.alt.filter(a=>a.st!==r.st).map(a=>`${POSE[a.st]} – ${a.unplaceable?'nie mieści się':a.pallets+' pal'}`).join(', ')}.`:'';
 $('recCard').className='rec'+(un?' bad':'');
-$('recCard').innerHTML=`<div class="bar"><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5">${un?'<path d="M6 6l12 12M18 6L6 18"/>':'<path d="M5 12l5 5 9-10"/>'}</svg></span>${title}${r.custom?`<span class="why" style="font-weight:400;font-size:13px;margin-left:auto">${r.dest==='US'?(r.cfg&&r.cfg.parcel?'USA · paczki bez palety':'USA · skrzynia na palecie'):(r.dest==='ES'?'Hiszpania':'Polska')+' · bryły '+(POSE[r.st]||'')}</span>`:''}</div>
+$('recCard').innerHTML=`<div class="bar"><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5">${un?'<path d="M6 6l12 12M18 6L6 18"/>':'<path d="M5 12l5 5 9-10"/>'}</svg></span>${title}${r.custom?`<span class="why" style="font-weight:400;font-size:13px;margin-left:auto">${r.dest==='US'?(r.cfg&&r.cfg.parcel?'Świat · paczki bez palety':'Świat · skrzynia na palecie'):(r.dest==='ES'?'Europa':'Polska')+' · bryły '+(POSE[r.st]||'')}</span>`:''}</div>
 <div style="padding:14px"><div class="kpi">${r.custom?`<div><span>Paleta ${curPal+1}: wymiar</span><b>${pl.L} × ${pl.W} cm${pl.gab?' · gabaryt':''}</b></div><div><span>Wysokość z paletą</span><b>${totH} cm</b></div><div><span>Masa razem</span><b style="${gross>lim+1e-6?'color:var(--bad)':''}">${fmt(gross)} / ${fmt(lim)} kg</b></div><div><span>Palety · elementy</span><b>${np} · ${tot}</b></div>`
 :`<div><span>Palety</span><b>${np}</b></div><div><span>Elementy</span><b>${tot}${un?' / '+(tot+un):''}</b></div><div><span>Waga łącznie</span><b>${fmt(kg)} kg</b></div><div><span>Paleta ${curPal+1}: wysokość</span><b>${totH} cm</b></div>`}</div>
 ${head?`<p style="margin:10px 0 0;font-size:14px">${head}</p>`:''}
@@ -1275,13 +1374,13 @@ const ord=pl.placed.map((b,i)=>({b,i})).sort((a,b)=>numOf[a.i]-numOf[b.i]);$('or
 $('order').innerHTML=ord.map(({b,i})=>{const c=COLORS[b.g%COLORS.length];const it=r.items[b.g]||{};const lying=!r.custom&&b.c<=1&&it.h&&Math.abs(b.h-(+it.h))>1e-6;
 return`<div data-pk="${i}" style="cursor:pointer"><span class="nb" style="background:${c[1]};color:${c[0]};border:1px solid ${c[0]}">${numOf[i]}</span><span style="flex:1">${b.c>1?(b.ph?`<b>stos ${b.c} szt.</b> · `:`<b>paczka ${b.c} el.</b> · `):''}${esc(b.n)} · ${b.c>1&&b.ph?(b.pose==='upright'?(Math.abs(b.w-b.c*b.ph)<1e-3?b.l+'×'+b.h+'×'+b.ph:b.w+'×'+b.h+'×'+b.ph):b.l+'×'+b.w+'×'+b.ph):b.l+'×'+b.w+'×'+b.h} cm${b.kg?` · ${r1(b.kg)} kg`:''}${b.f?' · <b>delikatna</b>':''}${b.s&&b.pose?' · <b>'+POSE[b.pose]+'</b>':''}${!b.s&&b.pose==='upright'?' · <b>na sztorc</b>':''}${lying?' · <b>na boku</b>':''}</span><span class="muted">wys. ${r1(b.z)} cm</span></div>`}).join('');
 const dd=r.due?new Date(r.due+'T00:00').toLocaleDateString('pl-PL'):'—';
-$('printHead').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:6px"><div><div style="font-size:12px;color:#555">Cargo Planner Pro [GDS] · arkusz pakowania</div><div style="font-size:22px;font-weight:800">Zlecenie: ${esc(r.ord||'—')}</div></div><div style="text-align:right;font-size:14px">Termin: <b>${esc(dd)}</b><br>Paleta ${curPal+1} z ${np} · <b>${P.L}×${P.W} cm</b>${r.custom?' · '+(r.dest==='ES'?'Hiszpania':r.dest==='US'?'USA':'Polska'):''}</div></div>
+$('printHead').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:6px"><div><div style="font-size:12px;color:#555">Cargo Planner Pro [GDS] · arkusz pakowania</div><div style="font-size:22px;font-weight:800">Zlecenie: ${esc(r.ord||'—')}</div></div><div style="text-align:right;font-size:14px">Termin: <b>${esc(dd)}</b><br>Paleta ${curPal+1} z ${np} · <b>${P.L}×${P.W} cm</b>${r.custom?' · '+(r.dest==='ES'?'Europa':r.dest==='US'?'Świat':'Polska'):''}</div></div>
 <div style="font-size:13px;color:#333">Elementów: <b>${pl.placed.reduce((x,b)=>x+(b.c||1),0)}</b> · Wysokość z paletą: <b>${totH} cm</b> · Masa razem: <b>${fmt(gross)} kg</b>${r.custom?` (towar ${fmt(pl.kg)} + paleta ${fmt(pl.palKg)} + opak. ${fmt(pl.packKg)})`:''} · wydruk ${new Date().toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'})}</div>`}
 $('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&result){curPal=+b.dataset.p;showResult()}});
 
 /* ---------- EKSPORT ---------- */
 function summary(){if(!result)return'';const r=result;const lines=[`Zlecenie: ${r.ord||'—'}${r.due?' · termin '+new Date(r.due+'T00:00').toLocaleDateString('pl-PL'):''}`];
-if(r.custom){lines.push((r.dest==='US'?`Skrzynie na paletach drewnianych – USA`:`Palety z płyty – ${r.dest==='ES'?'Hiszpania':'Polska'}, bryły ${POSE[r.st]||''}`),`Potrzebne palety: ${r.pallets.length}`,...r.pallets.map((p,i)=>`- Paleta ${i+1}: ${p.L}×${p.W} cm, wys. ${p.tot} cm, ${fmt(p.gross)} kg (towar ${fmt(p.kg)} + paleta ${fmt(p.palKg)} + opak. ${fmt(p.packKg)}), ${p.placed.reduce((x,b)=>x+(b.c||1),0)} szt.`))}
+if(r.custom){lines.push((r.dest==='US'?`Skrzynie na paletach drewnianych – Świat`:`Palety z płyty – ${r.dest==='ES'?'Europa':'Polska'}, bryły ${POSE[r.st]||''}`),`Potrzebne palety: ${r.pallets.length}`,...r.pallets.map((p,i)=>`- Paleta ${i+1}: ${p.L}×${p.W} cm, wys. ${p.tot} cm, ${fmt(p.gross)} kg (towar ${fmt(p.kg)} + paleta ${fmt(p.palKg)} + opak. ${fmt(p.packKg)}), ${p.placed.reduce((x,b)=>x+(b.c||1),0)} szt.`))}
 else{const P=r.P;lines.push(`Paleta: ${P.L}×${P.W} cm, limit ${P.maxH} cm / ${fmt(P.maxKgT)} kg`,`Potrzebne palety: ${r.pallets.length}`,...r.pallets.map((p,i)=>`- Paleta ${i+1}: ${p.placed.reduce((x,b)=>x+(b.c||1),0)} szt., ${r1(PalletEngine.topOf(p)+P.ph)} cm, ${fmt(p.kg+P.pkg)} kg`))}
 if(r.unplaceable.length)lines.push(`Nie mieści się: ${r.unplaceable.length} poz.`);return lines.join('\n')}
 $('copy').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('saveMsg').innerHTML='<p class="msg info">Skopiowano opis planu.</p>'}catch(e){const b=$('copyBox');b.hidden=false;b.value=t;b.select();$('saveMsg').innerHTML='<p class="msg info">Zaznacz i skopiuj tekst poniżej.</p>'}};
@@ -1302,7 +1401,7 @@ function rebuildPal(p,r){const c=r.cfg,D={...PalletEngine.DEST[r.dest||'PL'],...
 if(D.us){const t=D.wall??2.5;pb=PalletEngine.crateBuild(p.L,p.W,Math.max(1,p.tot-(c.palH||0)-2*t),D,c.palH||0);p.crateKg=pb.crateKg;p.woodKg=pb.palKg}
 else{pb=PalletEngine.palletBuild(p.L,p.W,{...c,deckMm:D.deck});const old=(p.cut||[]).filter(x=>/Przegroda|Trójkąt/.test(x.n));if(old.length){const kgm2=c.boardKgM2||12.7;pb.kg+=old.reduce((a,x)=>a+x.l*x.w/(x.tri?2:1)/1e4*kgm2*x.q,0);pb.cut=[...pb.cut,...old]}}
 p.palKg=pb.kg;p.cut=pb.cut;p.gross=p.kg+pb.kg+(p.packKg||0)}
-/* komoda Magnusa: na boku tylko w Polsce; Hiszpania i reszta – stoi normalnie */
+/* komoda Magnusa: na boku tylko w Polsce; Europa i reszta – stoi normalnie */
 function itPose(it,d){d=d||dest;if(it.pose&&!(it.pose==='side'&&it.desk&&/komoda/i.test(it.n||'')))return it.pose;return(it.magSide||(it.pose==='side'&&it.desk))&&d==='PL'?'side':''}
 /* przelicz TYLKO tę paletę (meble zostają na palecie, na którą je położyłeś); wymiar dobiera się według zasad */
 function repackOne(p,r){snapOrig(p);const base=fixedBase(p,r);const c=r.cfg||custCfg();let rr=null;try{rr=PalletEngine.solveCustom(base,{...c,dest:r.dest||dest},{ms:Math.min(4000,1500+base.length*60)})}catch(e){console.error(e)}
@@ -1392,7 +1491,7 @@ if(currentPlanId&&name!==currentPlanName)currentPlanId=null;const r=result;const
 if(ordK){const same=(savedDocs||[]).filter(d=>String((d.data()||{}).ord||'').trim()===ordK).sort((a,b)=>String(b.data().updatedAt||'').localeCompare(String(a.data().updatedAt||'')));
 if(same.length){if(!currentPlanId||!same.some(d=>d.id===currentPlanId))currentPlanId=same[0].id;dupOld=same.filter(d=>d.id!==currentPlanId)}}
 const upd=!!currentPlanId;
-const body={name,poseOv,ord:r.ord||'',due:r.due||'',mode:r.mode,custom:!!r.custom,cfg:r.cfg||null,st:r.st||'',alt:r.alt||[],dest:r.dest||'',P:r.P||null,items:r.items,pattern:r.pattern,unplaceable:r.unplaceable,shelf:shelfAll(r),pallets:r.pallets.map(({alts,__shd,...q})=>q),updatedAt:now,updatedBy:myId,updatedByName:myName,createdAt:now};
+const body={name,poseOv,ord:r.ord||'',cc:(batch.find(b=>String(b.ord)===String(r.ord||$('ordNo').value||''))||{}).cc||r.cc||'',due:r.due||'',mode:r.mode,custom:!!r.custom,cfg:r.cfg||null,st:r.st||'',alt:r.alt||[],dest:r.dest||'',P:r.P||null,items:r.items,pattern:r.pattern,unplaceable:r.unplaceable,shelf:shelfAll(r),pallets:r.pallets.map(({alts,__shd,...q})=>q),updatedAt:now,updatedBy:myId,updatedByName:myName,createdAt:now};
 $('save').disabled=true;try{if(upd){const old=(savedDocs||[]).find(d=>d.id===currentPlanId);if(old&&old.data().createdAt)body.createdAt=old.data().createdAt;await db.collection(P('stacks')).doc(currentPlanId).set(body)}else{const ref=await db.collection(P('stacks')).add(body);currentPlanId=ref.id}
 for(const d of dupOld){try{await db.collection(P('stacks')).doc(d.id).delete()}catch(e){console.warn('nie usunięto kopii',e)}}
 currentPlanName=name;sm.innerHTML=`<p class="msg info">${upd?'Zaktualizowano':'Zapisano nowy'} plan „${esc(name)}”. Aby zapisać kolejny, wpisz inną nazwę.</p>`}
@@ -1412,7 +1511,7 @@ const q=($('savedQ').value||'').trim().toLowerCase();const qm=d=>{if(!q)return t
 {const tr=$('topRes'),tn=$('topQn');if(tr){tn.textContent=q?`· ${VIS.length}`:'';tr.innerHTML=q?(VIS.length?VIS.slice(0,10).map(d=>{const x=d.data()||{};return`<div class="tr"><b>${esc(x.ord||'—')}</b><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name||'')}${x.due?' · '+esc(new Date(x.due+'T00:00').toLocaleDateString('pl-PL')):''}${x.dest&&x.dest!=='PL'?' · '+esc(x.dest):''} · ${(x.pallets||[]).length} pal.</span><button class="btn or" data-topo="${d.id}">Otwórz</button></div>`}).join('')+(VIS.length>10?`<p class="muted" style="font-size:13px;margin:4px 0 0">…i ${VIS.length-10} więcej – zawęź wyszukiwanie</p>`:''):'<p class="muted" style="margin:4px 0 0">Nic nie znaleziono.</p>'):'';
 tr.querySelectorAll('[data-topo]').forEach(b=>b.onclick=()=>{const d=savedDocs.find(x=>x.id===b.dataset.topo);if(d)loadPlan(d.data(),d.id)})}}
 box.innerHTML=sortSeg('ps')+(q?`<p class="muted" style="margin:0 0 6px;font-size:14px">Znaleziono ${VIS.length} z ${savedDocs.length}</p>`:'')+(q&&!VIS.length?'<p class="muted">Brak zamówień pasujących do wyszukiwania.</p>':'')+VIS.map(d=>{const x=d.data()||{};const n=(x.pallets||[]).reduce((a,p)=>a+(p.placed||[]).reduce((q,b)=>q+(b.c||1),0),0);const dt=x.updatedAt?new Date(x.updatedAt).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'}):'';const who=String(x.updatedByName||'').split('@')[0];const due=x.due?new Date(x.due+'T00:00').toLocaleDateString('pl-PL'):'';
-return`<div class="it"><input type="checkbox" class="psel" data-psel="${esc(d.id)}"${savedSel.has(d.id)?' checked':''} aria-label="Zaznacz plan" style="width:22px;height:22px;flex:none;accent-color:var(--or)"><div class="t"><b>${esc(x.name)}</b><span>${x.ord?'zl. '+esc(x.ord)+' · ':''}${due?'termin '+esc(due)+' · ':''}${(x.pallets||[]).length} pal. · ${n} szt. · ${dt}${who?' · '+esc(who):''}</span></div><button class="btn sm" data-open="${esc(d.id)}">Otwórz</button><button class="x" data-delplan="${esc(d.id)}" aria-label="Usuń plan">×</button></div>`}).join('')+`<div style="margin-top:10px"><label class="ball"><input type="checkbox" id="pAll"${VIS.length&&VIS.every(d=>savedSel.has(d.id))?' checked':''}> Zaznacz wszystkie${q?' znalezione':''}</label>
+return`<div class="it"><input type="checkbox" class="psel" data-psel="${esc(d.id)}"${savedSel.has(d.id)?' checked':''} aria-label="Zaznacz plan" style="width:22px;height:22px;flex:none;accent-color:var(--or)"><div class="t t1" title="${esc((x.name||'')+' · '+(x.pallets||[]).length+' pal. · '+n+' szt. · zapisane '+dt+(who?' · '+who:''))}"><b>${esc(x.ord||x.name||'—')}</b><span>${due?esc(due):'bez terminu'}</span></div><button class="btn sm" data-open="${esc(d.id)}">Otwórz</button><button class="x" data-delplan="${esc(d.id)}" aria-label="Usuń plan">×</button></div>`}).join('')+`<div style="margin-top:10px"><label class="ball"><input type="checkbox" id="pAll"${VIS.length&&VIS.every(d=>savedSel.has(d.id))?' checked':''}> Zaznacz wszystkie${q?' znalezione':''}</label>
 <button class="btn" id="pPrint" style="width:100%;margin-top:6px"${savedSel.size?'':' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Drukuj ułożenie palet (${savedSel.size})</button><button class="btn or" id="pLoad" style="width:100%;margin-top:6px"${savedSel.size?'':' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 4v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Zaplanuj załadunek na auto (${savedSel.size})</button>
 <button class="btn" id="pLab" style="width:100%;margin-top:8px"${savedSel.size?'':' disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>Druk zbiorczy zaznaczonych: zestawienie + do cięcia + palety (${savedSel.size})</button></div>`;
 bindSort(box);$('pAll').onchange=e=>{VIS.forEach(d=>e.target.checked?savedSel.add(d.id):savedSel.delete(d.id));renderSaved()};
@@ -1444,8 +1543,11 @@ const status=(txt.match(/\b(Wstrzymane|Zaplanowane|W pakowaniu|Gotowe|Wydane)\b/
 let note=txt.replace(method,'').replace(status,'').replace(/^-\s*/,'').replace(/bez m²|[\d.,]+\s*m²|\d+\s*pal\.|^\s*-\s*|\s-\s/g,' ').replace(/\b[A-Z]{2}\b/,'').replace(/\s+/g,' ').trim();
 if(!day.orders.some(o=>o.ord===n.s))day.orders.push({ord:n.s,badge,pal:pal?+pal:null,m2:m2||'',status,method,note:note.slice(0,140)})})})}
 return Object.values(out).sort((a,b)=>a.date<b.date?-1:1)}
-const planAll=()=>{try{return JSON.parse(localStorage.getItem('gds-plans')||'{}')}catch(e){return{}}};
-function planStore(days){const P=planAll();days.forEach(d=>P[d.date]=d);const lim=new Date(Date.now()-21*86400000).toISOString().slice(0,10);Object.keys(P).forEach(k=>{if(k<lim)delete P[k]});try{localStorage.setItem('gds-plans',JSON.stringify(P))}catch(e){}return P}
+const planRaw=()=>{try{return JSON.parse(localStorage.getItem('gds-plans')||'{}')}catch(e){return{}}};
+/* plan z ręcznymi zmianami dat: ręczna data wygrywa, dopóki nie wczytasz nowszego planu z tym zamówieniem */
+const planAll=()=>{const P=planRaw();const OV=(typeof META!=='undefined'&&META.due)||{};const ks=Object.keys(OV);if(!ks.length)return P;
+Object.keys(P).forEach(d=>{const D=P[d];D.orders=(D.orders||[]).filter(o=>{const v=OV[o.ord];if(!v||!v.d||v.d===d||(D.at||0)>(v.at||0))return true;const T=P[v.d]=P[v.d]||{date:v.d,orders:[],at:0};if(!T.orders.some(x=>x.ord===o.ord))T.orders.push({...o,moved:d});return false})});return P};
+function planStore(days,noSync){const P=planRaw();if(!noSync)try{planDiff(P,days)}catch(e){console.warn(e)}const now=Date.now();days.forEach(d=>{if(!d.at)d.at=now;P[d.date]=d});if(!noSync&&typeof metaRef==='function'){const r=metaRef('_plans');if(r&&r.set){const o={};days.forEach(d=>o[d.date]=d);r.set({days:o},{merge:true}).catch(e=>console.warn(e))}}const lim=new Date(Date.now()-21*86400000).toISOString().slice(0,10);Object.keys(P).forEach(k=>{if(k<lim)delete P[k]});try{localStorage.setItem('gds-plans',JSON.stringify(P))}catch(e){}return P}
 const isoDay=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 const DOWS=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];const dowOf=d=>DOWS[new Date(d+'T12:00').getDay()];
 let planFiles=null;const numsOf=n=>(String(n).match(/\d{3,7}/g)||[]);
@@ -1504,15 +1606,16 @@ for(let w=0;running&&w<120;w++)await new Promise(r=>setTimeout(r,1000));const mi
 if(DK){planFiles=await DK.listFolder();const fs=[];for(const e of ent){const f=fileFor(e.ord,planFiles);if(!f){miss.push(e.ord);continue}try{const F=await dkFile(f);mt[F.name]=f.mtime;fs.push(F)}catch(x){miss.push(e.ord)}}
 batch=[];$('impMsg').innerHTML='';if(fs.length)await importMany(fs)}
 else ent.forEach(e=>{if(!batch.some(b=>String(b.ord)===e.ord))miss.push(e.ord)});
-/* dzień i kraj z planu: PL → Polska, US → USA, każdy inny kraj → jak Hiszpania */batch.forEach(b=>{const e=ent.find(x=>x.ord===String(b.ord)||numsOf(b.file||'').includes(x.ord));if(!e)return;b.due=e.date;b.plan=e;const bd=badgeDest(e.badge);if(bd&&b.dest!==bd){b.dest=bd;b.res=null}});
+/* dzień i kraj z planu: PL → Polska, US → Świat, każdy inny kraj → jak Europa */batch.forEach(b=>{const e=ent.find(x=>x.ord===String(b.ord)||numsOf(b.file||'').includes(x.ord));if(!e)return;b.due=e.date;b.plan=e;const bd=badgeDest(e.badge);/* kraj z adresu dostawy w zamówieniu ma pierwszeństwo przed znaczkiem w planie */if(bd&&!b.da&&b.dest!==bd){b.dest=bd;b.res=null}});
 attachSaved(mt);const inPlan=b=>!!b.plan&&dates.includes(b.due);
 /* licz tylko zamówienia z planu */const keepB=batch;batch=keepB.filter(inPlan);deepCalc=!!opt.deep;try{if(batch.length)await runBatch({skipDone:true})}finally{deepCalc=false}
 const canSave=!!db&&!(multi&&!cid)&&opt.save!==false;if(canSave)await saveBatch();batch=keepB;batch.forEach(b=>b.sel=inPlan(b)&&!!b.res);renderBatch();
 const done=batch.filter(b=>inPlan(b)&&b.res);const nP=done.reduce((a,b)=>a+b.res.pallets.length,0);
 msgEl.innerHTML=`<p class="msg ${miss.length?'warn':'info'}">Policzono ${done.length} zam. (${nP} palet) na ${dates.length===1?dowOf(dates[0])+' '+fmtD(dates[0]):dates.length+' dni'}.${canSave?' Zapisane w „Moje plany”.':opt.save===false?' <b>Nic nie zapisano ani nie wydrukowano</b> – przejrzyj zamówienia na liście, popraw co trzeba i kliknij „💾 Zapisz wszystkie”, a potem „🖨 Drukuj dzienne z zapisanych”.':''}${miss.length?` Brak pliku Excel dla: ${miss.join(', ')}.`:''}${ded.length?` Transport dedykowany (ręcznie): ${ded.join(', ')}.`:''}</p>`;planRender();return{n:done.length,nP,miss,canSave,ded}}
-$('planFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('planMsg').innerHTML='<p class="msg info">Czytam plan…</p>';
-try{const days=await parsePlan(await f.arrayBuffer(),f.name);if(!days.length)throw new Error('nie znalazłem dni ani numerów zamówień');planStore(days);const n=days.reduce((a,d)=>a+d.orders.length,0);
-$('planMsg').innerHTML=`<p class="msg info">Plan wczytany: ${fmtD(days[0].date)}–${fmtD(days[days.length-1].date)}, ${n} zamówień.</p>`;$('planCard').open=true;planRender()}catch(x){console.error(x);$('planMsg').innerHTML=`<p class="msg err">Nie udało się odczytać planu: ${esc(x.message||x)}</p>`}};
+$('planFile').onchange=async e=>{const FS=[...e.target.files];e.target.value='';if(!FS.length)return;$('planMsg').innerHTML='<p class="msg info">Czytam plan…</p>';const out=[];
+/* kilka planów naraz (np. 2–4 tygodnie): starszy najpierw, nowszy nadpisuje te same dni */FS.sort((a,b)=>(a.lastModified||0)-(b.lastModified||0)||a.name.localeCompare(b.name));
+for(const f of FS){try{const days=await parsePlan(await f.arrayBuffer(),f.name);if(!days.length)throw new Error('nie znalazłem dni ani numerów zamówień');planStore(days);const n=days.reduce((a,d)=>a+d.orders.length,0);out.push(`<p class="msg info">${esc(f.name)}: ${fmtD(days[0].date)}–${fmtD(days[days.length-1].date)}, ${n} zamówień${db?' – zapisane w bazie':''}.</p>`)}catch(x){console.error(x);out.push(`<p class="msg err">${esc(f.name)}: nie udało się odczytać planu – ${esc(x.message||x)}</p>`)}}
+$('planMsg').innerHTML=out.join('');$('planCard').open=true;planRender()};
 setTimeout(()=>planRender(),0);
 /* ================= PROGRAM NA WINDOWS: folder zamówień + nocne liczenie ================= */
 const DK=window.gdsDesktop||null;let dkFiles=[],dkSet={};
@@ -1520,10 +1623,10 @@ const dkGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}ca
 const dkSeen=()=>dkGet('gds-seen',{}),dkMeta=()=>dkGet('gds-meta',{});
 const dkKey=f=>f.path+'|'+Math.round(f.mtime);
 async function dkFile(f){const buf=await DK.readFile(f.path);return new File([buf],f.name,{lastModified:f.mtime})}
-async function dkMetaOf(f){const M=dkMeta(),k=dkKey(f);if(M[k])return M[k];let m={ord:'',due:'',dest:'',bad:1};try{const g=await parseFile(await dkFile(f));if(g)m={ord:String(g.meta.ord||''),due:g.meta.due||'',dest:g.meta.dest||''}}catch(e){}
+async function dkMetaOf(f){const M=dkMeta(),k=dkKey(f);if(M[k])return M[k];let m={ord:'',due:'',dest:'',bad:1};try{const g=await parseFile(await dkFile(f));if(g)m={ord:String(g.meta.ord||''),due:g.meta.due||'',da:g.meta.dest||'',dest:g.meta.dest||''}}catch(e){}
 if(m.bad)return m;/* nierozpoznanych nie zapamiętuję – spróbuję znowu (np. plik był jeszcze kopiowany) */const M2=dkMeta();M2[k]=m;const ks=Object.keys(M2);if(ks.length>3000)ks.slice(0,ks.length-3000).forEach(x=>delete M2[x]);dkPut('gds-meta',M2);return m}
 const fmtD=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?new Date(d+'T00:00').toLocaleDateString('pl-PL'):(d||'');
-const DESK_VER='1.0.3',DL_URL='https://github.com/Diablo827-debug/cargoplannerpro/releases/latest/download/CargoPlannerPro-Setup.exe';
+const DESK_VER='1.0.4',DL_URL='https://github.com/Diablo827-debug/cargoplannerpro/releases/latest/download/CargoPlannerPro-Setup.exe';
 const verLess=(a,b)=>{a=String(a||'0').split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)<(b[i]||0)}return false};
 let dkPrinters=null;const dkA4=()=>false;/* tylko etykiety – ułożenia A4 nie drukujemy */async function dkPrintersFill(){if(!DK.printers){$('dkUpd').innerHTML=`<p class="msg warn" style="margin-top:8px">Druk bez klikania wymaga nowej wersji programu. <a href="${DL_URL}">Pobierz i zainstaluj ${DESK_VER}</a> – ustawienia zostaną.</p>`;return}
 if(!dkPrinters){try{dkPrinters=await DK.printers()}catch(e){dkPrinters=[]}}const opts=v=>'<option value="">(domyślna drukarka Windows)</option>'+dkPrinters.map(p=>`<option value="${esc(p.name)}"${p.name===v?' selected':''}>${esc(p.displayName)}${p.isDefault?' ★':''}</option>`).join('');
@@ -1573,8 +1676,29 @@ catch(e){if(!(e&&e.done)){console.error(e);msg='Błąd nocnego liczenia: '+(e&&e
 try{dkSet=await DK.nightlyDone({msg})&&await DK.getSettings()||dkSet}catch(e){}$('saveMsg').innerHTML=`<p class="msg info">${esc(msg)}</p>`;dkRender()}
 if(DK){$('deskWeb').hidden=true;$('deskApp').hidden=false;
 DK.getSettings().then(async s=>{dkSet=s||{};if(!dkGet('gds-d7',false)){dkPut('gds-d7',true);dkSet=await DK.setSettings({daysAhead:7})}if(!dkSet.folder)$('deskCard').open=true;dkRender()});
-DK.onFolder(f=>{dkFiles=f||[];planFiles=dkFiles;dkRender();planRender()});DK.onNightly(o=>dkNightly(o));
+DK.onFolder(f=>{dkFiles=f||[];planFiles=dkFiles;dkRender();planRender();dkLive()});DK.onNightly(o=>dkNightly(o));
 const setS=async o=>{dkSet=await DK.setSettings(o);dkRender()};
+/* ===== na bieżąco: nowy plik w folderze → od razu policz i zapisz (bez druku) ===== */
+const liveOn=()=>{try{return localStorage.getItem('gds-live')!=='0'}catch(e){return true}};
+var liveBusy=false,lastAct=Date.now();['pointerdown','keydown','input'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},true));
+window.dkLive=async function(force){if(!DK||!liveOn()||liveBusy||running)return;const canSave=!!db&&!(multi&&!cid);if(!canSave)return;
+const S=dkSeen();if(!Object.keys(S).length)return;/* pierwszy wybór folderu: stare pliki nie są nowe */
+const savedAt={};(savedDocs||[]).forEach(d=>{const x=d.data()||{};if(x.ord)savedAt[String(x.ord)]=Math.max(savedAt[String(x.ord)]||0,x.updatedAt||0)});
+const nw=(dkFiles||[]).filter(f=>/\.(xlsx?|csv)$/i.test(f.name)&&!(S[f.path]&&S[f.path]>=Math.round(f.mtime)));if(!nw.length)return;
+/* nie przeszkadzaj, gdy właśnie coś poprawiasz – poczekaj na minutę spokoju */
+if(!force&&Date.now()-lastAct<60000){$('dkLiveMsg').textContent=`Nowe pliki: ${nw.length} – policzę, gdy przez minutę nic nie będziesz klikać.`;setTimeout(()=>dkLive(),61000-(Date.now()-lastAct));return}
+liveBusy=true;const keepOn=batch.find(b=>b.on),keepRes=result,keepPal=curPal,done=[],skip=[],bad=[];
+try{for(const f of nw){let F;try{F=await dkFile(f)}catch(e){bad.push(f.name);continue}
+ const before=new Set(batch);await importMany([F]);const b=batch.find(x=>!before.has(x)&&x.file===F.name)||batch.find(x=>x.file===F.name);if(!b){bad.push(f.name);continue}
+ if(savedAt[String(b.ord)]&&savedAt[String(b.ord)]>f.mtime&&!b.res){skip.push(b.ord);continue}
+ const pe=boardData().find(e=>e.ord===String(b.ord));if(pe&&pe.due)b.due=pe.due;if(pe&&pe.plan){const bd=badgeDest(pe.plan.badge);if(bd&&!b.da)b.dest=bd;if(skipAuto(pe.plan)){skip.push(b.ord+' (ręcznie)');continue}}
+ quiet=true;try{openBatch(batch.indexOf(b));result=null;await calculate();b.res=result;b.saved=false;if(result){b.st=result.pallets.length+' pal. · '+result.pallets.map(p=>p.L+'×'+p.W).join(', ');b.cls=result.unplaceable.length?'warn':'ok';currentPlanId=null;currentPlanName='';$('planName').value='Zlecenie '+b.ord;await savePlan();b.saved=true;done.push(b.ord);if(hasGab(b))revAdd([b])}else{b.st='✗ nie da się ułożyć';b.cls='bad';bad.push(b.ord)}}finally{quiet=false}}
+ const S2=dkSeen();nw.forEach(f=>S2[f.path]=Math.round(f.mtime));dkPut('gds-seen',S2)}
+finally{liveBusy=false;if(keepOn&&batch.includes(keepOn)){quiet=true;openBatch(batch.indexOf(keepOn));quiet=false}else if(keepRes){result=keepRes;curPal=keepPal;showResult()}renderBatch();boardRender()}
+const t=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const m=`${t} – rozpisane i zapisane: ${done.length?done.join(', '):'—'}${skip.length?' · pominięte: '+skip.join(', '):''}${bad.length?' · błąd: '+bad.join(', '):''}`;
+$('dkLiveMsg').textContent=m;if(done.length)$('saveMsg').innerHTML=`<p class="msg info">📥 Nowe zamówienia z folderu rozpisane i zapisane: ${done.join(', ')}. Nic nie drukowałem – sprawdź i drukuj dzień, kiedy chcesz.</p>`};
+if(DK){$('dkLive').checked=liveOn();$('dkLive').onchange=e=>{try{localStorage.setItem('gds-live',e.target.checked?'1':'0')}catch(x){}if(e.target.checked)dkLive(true)}}
+
 $('dkPick').onclick=async()=>{const p=await DK.pickFolder('orders');if(p){dkSet=await DK.getSettings();dkFiles=await DK.listFolder();
 /* pliki już leżące w folderze przy pierwszym wyborze nie są „nowe” – nowe są tylko te, które dojdą później */const S2=dkSeen();if(!Object.keys(S2).length){dkFiles.forEach(f=>S2[f.path]=Math.round(f.mtime));dkPut('gds-seen',S2)}dkRender()}};
 $('dkPickPdf').onclick=async()=>{const p=await DK.pickFolder('pdf');if(p){dkSet=await DK.getSettings();dkRender()}};
@@ -1588,12 +1712,131 @@ let a;if(result&&result.pallets&&result.pallets.length){/* komplet dla otwartego
 else{const cut=`<div class="lab labv"><div class="lh"><b>PALETY NA DZIŚ – TEST</b><span>${today}</span></div><table class="lt"><tr><th>Wymiar</th><th>Blat</th><th>Szt.</th></tr><tr><td><b>130 × 110</b></td><td>18 mm</td><td><b>1</b></td></tr><tr><td><b>110 × 90</b></td><td>18 mm</td><td><b>1</b></td></tr></table></div>`;
 out.innerHTML=sum+cut+lab;document.body.classList.add('bprint','lprint');a=await dkPrintTo('',()=>window.print(),'labels');document.body.classList.remove('bprint','lprint')}
 let b={ok:true};if(dkA4()){out.innerHTML=`<div class="bpage mini"><div class="mh"><b class="mo">TEST</b><span class="ms">A4 · ${today}</span></div><div class="mp">Próbny wydruk ułożenia palet</div><div class="mn">Jeśli ta strona jest biała i cała – druk A4 działa.</div></div>`;document.body.classList.add('bprint');b=await dkPrintTo('',()=>window.print(),'a4');document.body.classList.remove('bprint')}out.innerHTML='';
-m.textContent=`Etykiety: ${a&&a.ok?'wysłano':'błąd '+((a&&a.err)||'')}`+(dkA4()?` · A4: ${b&&b.ok?'wysłano':'błąd '+((b&&b.err)||'')}`:'')};$('dkPrL').onchange=e=>setS({printerLabels:e.target.value});$('dkPrA').onchange=e=>setS({printerA4:e.target.value});$('dkNow').onclick=()=>dkNightly({daysAhead:dkSet.daysAhead})}$('savedQ').addEventListener('input',()=>renderSaved());{const t=$('topQ');try{if(localStorage.getItem('gds-topq')==='0')t.open=false}catch(e){}t.addEventListener('toggle',()=>{try{localStorage.setItem('gds-topq',t.open?'1':'0')}catch(e){}})}
+m.textContent=`Etykiety: ${a&&a.ok?'wysłano':'błąd '+((a&&a.err)||'')}`+(dkA4()?` · A4: ${b&&b.ok?'wysłano':'błąd '+((b&&b.err)||'')}`:'')};$('dkPrL').onchange=e=>setS({printerLabels:e.target.value});$('dkPrA').onchange=e=>setS({printerA4:e.target.value});$('dkNow').onclick=()=>dkNightly({daysAhead:dkSet.daysAhead})}$('savedQ').addEventListener('input',()=>renderSaved());{const t=$('topQ');if(t)try{if(localStorage.getItem('gds-topq')==='0')t.open=false}catch(e){}t&&t.addEventListener('toggle',()=>{try{localStorage.setItem('gds-topq',t.open?'1':'0')}catch(e){}})}
 function selSaved(){return savedDocs.filter(d=>savedSel.has(d.id)).map(d=>{const x=d.data()||{};return{ord:x.ord||x.name||'—',due:x.due?new Date(x.due+'T00:00').toLocaleDateString('pl-PL'):'',res:{custom:!!x.custom,cfg:x.cfg||null,P:x.P||null,dest:x.dest||'',pallets:x.pallets||[]}}}).filter(x=>x.res.pallets.length)}
 function armDelete(btn,fn){if(btn.dataset.armed){fn();return}btn.dataset.armed='1';btn.textContent='Usuń?';btn.style.fontSize='13px';btn.style.color='var(--bad)';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent='×';btn.style.fontSize='';btn.style.color=''}},3000)}
 $('savedList').addEventListener('change',e=>{const c=e.target.closest('[data-psel]');if(c){c.checked?savedSel.add(c.dataset.psel):savedSel.delete(c.dataset.psel);renderSaved()}});
 $('savedList').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){const d=savedDocs.find(x=>x.id===o.dataset.open);if(d)loadPlan(d.data(),d.id);return}
 const del=e.target.closest('[data-delplan]');if(del)armDelete(del,async()=>{try{await db.collection(P('stacks')).doc(del.dataset.delplan).delete();if(currentPlanId===del.dataset.delplan){currentPlanId=null;currentPlanName=''}}catch(err){}})});
+
+/* ===================== NOWY UKŁAD: dialogi, tablica zamówień, statusy, pamięć wymiarów, pasek palet ===================== */
+$('setBtn').onclick=()=>{try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}};
+$('prgBtn').onclick=()=>{try{$('prgDlg').showModal()}catch(e){$('prgDlg').setAttribute('open','')}};
+document.querySelectorAll('dialog.sdlg [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog.sdlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+/* stan wspólny w bazie (stacks/_status i stacks/_dims – bez updatedAt, więc nie pojawiają się na liście planów) */
+let META={wyd:{},prn:{},due:{}},DIMS={},metaKey='',metaUns=[];
+try{DIMS=JSON.parse(localStorage.getItem('gds-dims')||'{}')}catch(e){}try{META.due=JSON.parse(localStorage.getItem('gds-due')||'{}')}catch(e){}try{META.wyd=JSON.parse(localStorage.getItem('gds-wyd')||'{}')}catch(e){}
+function metaRef(id){try{return db&&!(multi&&!cid)?db.collection(P('stacks')).doc(id):null}catch(e){return null}}
+function metaSub(){const k=(db?'1':'0')+'|'+(cid||'');if(k===metaKey)return;metaKey=k;metaUns.forEach(u=>{try{u()}catch(e){}});metaUns=[];const a=metaRef('_status'),b=metaRef('_dims'),c=metaRef('_plans');if(!a)return;
+if(c&&c.onSnapshot)metaUns.push(c.onSnapshot(d=>{const R=(d.data()||{}).days||{};const L=planRaw();const nw=Object.values(R).filter(x=>x&&x.date&&(!L[x.date]||(x.at||0)>(L[x.date].at||0)));if(nw.length){planStore(nw,true);planRender()}},()=>{}));
+if(a.onSnapshot)metaUns.push(a.onSnapshot(d=>{const x=d.data()||{};META.wyd=x.wyd||{};META.prn=x.prn||{};META.due=x.due||{};try{localStorage.setItem('gds-due',JSON.stringify(META.due))}catch(e){}try{localStorage.setItem('gds-wyd',JSON.stringify(META.wyd))}catch(e){}boardRender()},()=>{}));
+if(b.onSnapshot)metaUns.push(b.onSnapshot(d=>{DIMS={...DIMS,...(d.data()||{})};try{localStorage.setItem('gds-dims',JSON.stringify(DIMS))}catch(e){}},()=>{}))}
+/* pamięć ręcznych poprawek mebla: nazwa + wymiar z pliku → Twój wymiar, rodzaj i ułożenie */
+const memNorm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+function memKey(it){const o=it.o0||{};return memNorm(it.n)+'|'+[o.l,o.w,o.h].map(v=>v===''||v==null?'':+v).join('x')}
+function memApply(list){(list||[]).forEach(it=>{if(!it.o0)it.o0={l:it.l,w:it.w,h:it.h};const m=DIMS[memKey(it)];if(m){['l','w','h','kg','t','pose'].forEach(k=>{if(m[k]!=null&&m[k]!=='')it[k]=m[k]});if(m.pose==='')it.pose='';it.kit=!!m.kit;it.mem=true}})}
+function memRec(it){if(!it||!memNorm(it.n))return;if(!it.o0)it.o0={l:it.l,w:it.w,h:it.h};const v={l:it.l,w:it.w,h:it.h,kg:it.kg,t:it.t,kit:!!it.kit,pose:it.pose||'',at:Date.now()};const k=memKey(it);DIMS[k]=v;it.mem=true;
+try{localStorage.setItem('gds-dims',JSON.stringify(DIMS))}catch(e){}const r=metaRef('_dims');if(r&&r.set)r.set({[k]:v},{merge:true}).catch(()=>{});const m=$('memInfo');if(m)m.hidden=false;
+const row=[...document.querySelectorAll('#items tr.pal')].find(x=>items[+x.dataset.i]===it);if(row){row.classList.add('mem');const c=row.children[10];if(c&&!c.innerHTML)c.innerHTML='<span class="star" title="Zapamiętane">★</span>'}}
+/* zmiany harmonogramu: porównanie nowego PDF z poprzednim na te same dni */
+function planDiff(P,days){const ds=days.map(d=>d.date).sort();if(!ds.length)return;const a=ds[0],z=ds[ds.length-1];const old={},nw={};
+Object.keys(P).filter(d=>d>=a&&d<=z).forEach(d=>(P[d].orders||[]).forEach(o=>old[o.ord]=d));days.forEach(d=>(d.orders||[]).forEach(o=>nw[o.ord]=d.date));
+if(!Object.keys(old).length)return;const moved=[],added=[],removed=[];Object.keys(nw).forEach(o=>{if(!old[o])added.push([o,nw[o]]);else if(old[o]!==nw[o])moved.push([o,old[o],nw[o]])});Object.keys(old).forEach(o=>{if(!nw[o])removed.push([o,old[o]])});
+try{localStorage.setItem('gds-plandiff',JSON.stringify({at:Date.now(),a,z,moved,added,removed}))}catch(e){}}
+const pdGet=()=>{try{return JSON.parse(localStorage.getItem('gds-plandiff')||'null')}catch(e){return null}};
+const sdow=d=>['nd','pon','wt','śr','czw','pt','sob'][new Date(d+'T12:00').getDay()];
+/* ---- tablica zamówień ---- */
+let boardSel='';
+function boardData(){const M=new Map();const get=o=>{o=String(o);if(!M.has(o))M.set(o,{ord:o});return M.get(o)};const PL=planAll();
+Object.keys(PL).forEach(d=>(PL[d].orders||[]).forEach(o=>{const e=get(o.ord);if(!e.due||d>e.due){e.due=d;e.plan=o}}));
+batch.forEach(b=>{const e=get(b.ord);e.b=b;if(!e.due)e.due=b.due||'';e.dest=b.dest||'PL';if(b.cc)e.cc=b.cc});
+const nwst={};(savedDocs||[]).forEach(d=>{const x=d.data()||{};if(!x.ord)return;const k=String(x.ord);if(!nwst[k]||String(x.updatedAt||'')>String(nwst[k].data().updatedAt||''))nwst[k]=d});
+Object.entries(nwst).forEach(([k,d])=>{const e=get(k);e.doc=d;const x=d.data();if(!e.due)e.due=x.due||'';if(!e.dest)e.dest=x.dest||'PL';if(!e.cc&&x.cc)e.cc=x.cc});
+const plan=e=>e.plan&&badgeDest(e.plan.badge);const OV=META.due||{};M.forEach(e=>{if(!e.dest)e.dest=plan(e)||'PL';if(!e.cc&&e.plan&&/^[A-Z]{2,3}$/.test(e.plan.badge||''))e.cc=e.plan.badge==='USA'?'US':e.plan.badge;if(!e.cc)e.cc=e.dest==='PL'?'PL':'';const v=OV[e.ord];if(v&&v.d&&!(e.plan&&e.due!==v.d)){e.due=v.d;e.manual=true}});return[...M.values()]}
+function entPals(e){if(e.b&&e.b.res)return e.b.res.pallets||[];if(e.doc)return(e.doc.data().pallets)||[];return null}
+function entBad(e,R){const ps=entPals(e)||[];const un=(e.b&&e.b.res&&e.b.res.unplaceable&&e.b.res.unplaceable.length)||0;return R.has(e.ord)||un>0||ps.some(p=>p.gab&&!p.acc)}
+function boardRender(){const el=$('board');if(!el)return;metaSub();const today=isoDay(new Date()),lim=isoDay(new Date(Date.now()-14*86400000));const PR=prGet(),W=META.wyd||{},R=new Set(revGet().map(x=>x.ord)),pd=pdGet();
+const q=(($('savedQ')||{}).value||'').trim().toLowerCase();const qm=e=>!q||q.split(/\s+/).every(w=>[e.ord,e.due,e.due?fmtD(e.due):'',e.dest].join(' ').toLowerCase().includes(w));
+const all=boardData().filter(qm);const moved={};if(pd)(pd.moved||[]).forEach(([o,f,t])=>moved[o]=f);
+const act=all.filter(e=>!W[e.ord]&&!(e.due&&e.due<lim&&!e.plan)),arch=all.filter(e=>W[e.ord]||(e.due&&e.due<lim&&!e.plan));
+const byNum=(a,b)=>(+a.ord||0)-(+b.ord||0)||String(a.ord).localeCompare(String(b.ord));
+const groups={};act.forEach(e=>{const k=!e.due?'~':e.due<today?'<':e.due;(groups[k]=groups[k]||[]).push(e)});
+const keys=Object.keys(groups).sort((a,b)=>a==='<'?-1:b==='<'?1:a==='~'?1:b==='~'?-1:a.localeCompare(b));
+const row=e=>{const ps=entPals(e),bad=entBad(e,R),pr=PR[e.ord],ded=e.plan&&isDedic(e.plan),hold=e.plan&&/wstrzym/i.test(e.plan.status||'');
+const unsaved=e.b&&e.b.res&&!e.b.saved&&!e.b.fromSave;const pt=ded?'<span class="muted">transport dedykowany – ręcznie</span>':hold?'<span class="muted">wstrzymane</span>':ps&&ps.length?ps.slice(0,4).map(p=>p.L+'×'+p.W).join(' · ')+(ps.length>4?` +${ps.length-4}`:''):'<span class="muted">nie policzone</span>';
+return`<tr data-o="${esc(e.ord)}" class="${e.ord===boardSel?'on':''}${bad?' bad':''}"><td class="n">${esc(e.ord)}</td><td><span class="dst ${e.dest}" title="${esc((CCN[e.cc]||'kraj nieznany')+' – pakowanie: '+({PL:'Polska',ES:'Europa',US:'Świat'}[e.dest]||''))}">${e.cc||({ES:'EU',US:'ŚW'}[e.dest]||e.dest)}</span></td><td class="p">${pt}${bad?' <span class="tag r">sprawdź</span>':''}${unsaved?' <span class="tag w">niezapisane</span>':''}${moved[e.ord]?` <span class="tag w" title="przeniesione w nowym planie">z ${sdow(moved[e.ord])}</span>`:''}${e.manual?' <span class="tag" title="data wysyłki zmieniona ręcznie">📅 ręcznie</span>':''}</td>
+<td class="c"><span class="ck a${e.doc?' y':''}" title="${e.doc?'Rozpisane i zapisane':'Nie zapisane'}">${e.doc?'✓':''}</span></td><td class="c"><button class="ck${pr?' y':''}" data-ckd="${esc(e.ord)}" title="${pr?'Wydrukowane '+new Date(pr.at).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'})+' – kliknij, aby odznaczyć':'Nie drukowane – kliknij, aby oznaczyć ręcznie'}">${pr?'✓':''}</button></td><td class="c"><button class="ck${W[e.ord]?' y':''}" data-ckw="${esc(e.ord)}" title="${W[e.ord]?'Wydane – kliknij, aby cofnąć':'Oznacz jako wydane (trafi do archiwum)'}">${W[e.ord]?'✓':''}</button></td></tr>`};
+const tbl=L=>`<table class="otb"><tr><th>Nr</th><th></th><th>Palety</th><th class="c">R</th><th class="c">D</th><th class="c">W</th></tr>${L.sort(byNum).map(row).join('')}</table>`;
+const firstDay=keys.find(k=>k!=='<'&&k!=='~');const oSt=(()=>{try{return JSON.parse(sessionStorage.getItem('gds-bopen')||'null')}catch(e){return null}})();
+let h=keys.map(k=>{const L=groups[k],nP=L.reduce((a,e)=>a+((entPals(e)||[]).length),0),nc=L.filter(e=>!entPals(e)&&!(e.plan&&(isDedic(e.plan)||/wstrzym/i.test(e.plan.status||'')))).length,nb=L.filter(e=>entBad(e,R)).length;
+const name=k==='<'?'Zaległe – jeszcze nie wydane':k==='~'?'Bez daty':`${dowOf(k)[0].toUpperCase()+dowOf(k).slice(1)} ${fmtD(k)}`;const isOpen=oSt&&oSt[k]!=null?oSt[k]:(k===firstDay||k==='<'||!!q||L.some(e=>e.ord===boardSel));
+return`<details class="bday${k===today?' today':''}${k==='<'?' late':''}" data-k="${k}"${isOpen?' open':''}><summary>${name} <span class="tag">${L.length} zam.${nP?' · '+nP+' pal.':''}</span>${nc?`<span class="tag w">${nc} nie policzone</span>`:''}${nb?`<span class="tag r">${nb} sprawdź</span>`:''}<span class="sp"></span>${k.length===10?`${PL_has(k)?`<button class="btn" data-bcalc="${k}" title="Policz zamówienia z planu na ten dzień (bez zapisu i druku)">▶ Policz</button>`:''}<button class="btn or" data-blab="${k}" title="Zestawienie + do cięcia + etykiety – tylko jeszcze niedrukowane">🖨 Etykiety dnia</button><button class="btn" data-bpdf="${k}" title="PDF wszystkich zapisanych zamówień dnia${DK&&dkSet.pdfFolder?' do folderu '+esc(dkSet.pdfFolder):''}">PDF dnia</button>`:''}</summary>${tbl(L)}</details>`}).join('');
+if(!keys.length)h=`<p class="muted" style="margin:6px 0">${q?'Brak zamówień pasujących do wyszukiwania.':'Brak aktywnych zamówień. Wczytaj plan wydań (PDF) albo pliki Excel zamówień.'}</p>`;
+if(arch.length)h+=`<details class="barch"${q?' open':''}><summary>Archiwum – wydane i starsze (${arch.length})</summary>${tbl(arch.sort((a,b)=>String(b.due).localeCompare(String(a.due))).slice(0,150))}</details>`;
+h=`<div class="bact"><button class="btn" data-bweek="1" title="Same wykazy palet do wycięcia – osobna kartka na każdy dzień wysyłki (z zapisanych zamówień)">🪚 Do cięcia – cały tydzień</button></div>`+h;el.innerHTML=h;
+el.querySelectorAll('details.bday').forEach(d=>d.addEventListener('toggle',()=>{let o={};try{o=JSON.parse(sessionStorage.getItem('gds-bopen')||'{}')||{}}catch(e){}o[d.dataset.k]=d.open;try{sessionStorage.setItem('gds-bopen',JSON.stringify(o))}catch(e){}}));
+const bw=$('bwN');if(bw)bw.textContent=batch.length?'· '+batch.length:''}
+const PL_has=d=>{const P=planAll();return!!(P[d]&&P[d].orders&&P[d].orders.length)};
+$('board').addEventListener('click',async e=>{if(e.target.closest('[data-bweek]')){cutWeek();return}const bc=e.target.closest('[data-bcalc]');if(bc){e.preventDefault();planRun([bc.dataset.bcalc],{save:false});return}
+const bl=e.target.closest('[data-blab]');if(bl){e.preventDefault();dayPrint(bl.dataset.blab,false);return}const bp=e.target.closest('[data-bpdf]');if(bp){e.preventDefault();dayPrint(bp.dataset.bpdf,true);return}
+const cd=e.target.closest('[data-ckd]');if(cd){e.stopPropagation();const o=cd.dataset.ckd,P=prGet();if(P[o]){if(!confirm(`Odznaczyć „wydrukowane” dla ${o}? Wtedy wydrukuje się ponownie przy druku dnia.`))return;delete P[o];prPut(P)}else{const en=boardData().find(x=>x.ord===o);const ps=en&&entPals(en);P[o]={at:Date.now(),day:(en&&en.due)||'',sig:ps?palSig({pallets:ps}):'',n:1};prPut(P)}boardRender();return}
+const cw=e.target.closest('[data-ckw]');if(cw){e.stopPropagation();const o=cw.dataset.ckw;const v=META.wyd[o]?null:Date.now();if(v)META.wyd[o]=v;else delete META.wyd[o];try{localStorage.setItem('gds-wyd',JSON.stringify(META.wyd))}catch(x){}const r=metaRef('_status');if(r&&r.set)r.set({wyd:{[o]:v}},{merge:true}).catch(()=>{});boardRender();return}
+const tr=e.target.closest('tr[data-o]');if(tr)boardOpen(tr.dataset.o)});
+async function boardOpen(o){const e=boardData().find(x=>x.ord===o);if(!e)return;boardSel=o;
+if(e.b){const i=batch.indexOf(e.b);openBatch(i);renderBatch()}
+else if(e.doc){loadPlan(e.doc.data(),e.doc.id)}
+else if(DK&&e.plan){try{const fs=await DK.listFolder();const f=fileFor(o,fs);if(f){const F=await dkFile(f);await importMany([F]);const b=batch.find(x=>String(x.ord)===o);if(b){b.due=e.due;b.plan=e.plan;const bd=badgeDest(e.plan.badge);if(bd&&!b.da)b.dest=bd;openBatch(batch.indexOf(b));renderBatch()}}else $('saveMsg').innerHTML=`<p class="msg warn">Brak pliku Excel zamówienia ${esc(o)} w folderze.</p>`}catch(x){}}
+else $('saveMsg').innerHTML=`<p class="msg warn">Zamówienie ${esc(o)} jest tylko w planie – wrzuć jego plik Excel albo użyj „▶ Policz” przy dniu.</p>`;
+if(e.due&&(e.b||e.doc))$('ordDate').value=e.due;boardRender();$('secOrder').scrollIntoView({block:'nearest'})}
+/* druk dnia z zapisanych: etykiety (tylko nowe) albo PDF (wszystkie) */
+async function dayPrint(d,pdf){const L=boardData().filter(e=>e.due===d&&!(e.plan&&(skipAuto(e.plan))));const PR=prGet();const list=[],noS=[],gab=[];
+L.forEach(e=>{if(!e.doc){if(entPals(e)||e.plan)noS.push(e.ord);return}list.push({ord:e.ord,due:d,res:resFromDoc(e.doc.data())})});
+const m=$('saveMsg');if(!list.length){m.innerHTML=`<p class="msg err">Na ${dowOf(d)} ${fmtD(d)} nie ma zapisanych zamówień${noS.length?` (niezapisane: ${noS.join(', ')})`:''}.</p>`;return}
+if(pdf){const go=()=>printLabels(list,{force:true,noMark:true});if(DK&&dkSet.pdfFolder){const a=await dkPrintTo(`Cargo ${d} ${dowOf(d)}`,go);m.innerHTML=`<p class="msg ${a?'info':'err'}">${a?'PDF zapisany w folderze '+esc(dkSet.pdfFolder):'Nie udało się zapisać PDF.'}</p>`}else{go();m.innerHTML='<p class="msg info">W oknie druku wybierz „Zapisz jako PDF”. W programie na Windows PDF zapisze się sam w wybranym folderze (💻 Program i drukarki).</p>'}return}
+let fresh=list.filter(e=>!PR[e.ord]);const g=fresh.filter(e=>hasGab(e)&&!(e.res.pallets||[]).every(p=>!p.gab||p.acc));if(g.length){revAdd(g);fresh=fresh.filter(e=>!g.includes(e))}
+if(!fresh.length){if(g.length){m.innerHTML=`<p class="msg warn">Gabaryt do sprawdzenia: ${g.map(e=>e.ord).join(', ')} – otwórz, zaakceptuj paletę i drukuj zamówienie.</p>`;return}if(!confirm(`Wszystkie zamówienia z ${dowOf(d)} ${fmtD(d)} były już drukowane. Wydrukować je ponownie?`))return;fresh=list}
+if(DK&&dkSet.autoPrint&&DK.printSilent){const a=await dkPrintTo('',()=>printLabels(fresh,{force:true,noMark:true}),'labels');if(a&&a.ok)prMark(fresh);m.innerHTML=`<p class="msg ${a&&a.ok?'info':'err'}">${a&&a.ok?'Wydrukowano '+fresh.length+' zam.':'Błąd drukarki'}</p>`}
+else{await printLabels(fresh,{force:true})}
+if(noS.length||g.length)m.insertAdjacentHTML('beforeend',`<p class="msg warn">${noS.length?'Niezapisane – pominięte: '+noS.join(', ')+'. ':''}${g.length?'Gabaryt do sprawdzenia: '+g.map(e=>e.ord).join(', ')+'.':''}</p>`);boardRender()}
+/* ---- pasek palet otwartego zamówienia ---- */
+function palStrip(){const el=$('palStrip');if(!el)return;const r=result;if(!r||!r.custom||!r.pallets){el.innerHTML='';$('palCnt').textContent='';return}
+const mx=(r.cfg&&r.cfg.maxKg)||1e9;const nb=r.pallets.filter(p=>p.gab&&!p.acc||p.gross>mx+1).length;$('palCnt').textContent=`· ${r.pallets.length}${nb?' · '+nb+' do sprawdzenia':''}`;
+el.innerHTML=r.pallets.map((p,i)=>{const bad=p.gab&&!p.acc,heavy=p.gross>mx+1;return`<div class="pcard${i===curPal?' on':''}${bad||heavy?' chk':''}" data-pc="${i}"><div class="h">Paleta ${i+1}${p.gab?` <span class="tag ${bad?'r':''}">${bad?'gabaryt – sprawdź':'gabaryt ✓'}</span>`:''}${heavy?' <span class="tag r">za ciężka</span>':''}${p.orig?' <span class="tag">ręcznie</span>':''}<span class="sp"></span><small>${fmt(p.gross)} kg · ${(p.placed||[]).length} el.</small></div>
+<div class="dm"><input type="number" data-pd="L" value="${p.L}" title="Długość">×<input type="number" data-pd="W" value="${p.W}" title="Szerokość">×<input type="number" data-pd="T" value="${p.tot}" title="Wysokość z paletą"> cm</div>
+<div class="pb"><button class="btn red" data-pdel="${i}">✕ Usuń paletę</button>${i===curPal?`<button class="btn" data-pkeep="${i}" title="Zmień tylko wymiar, bez przekładania mebli">Tylko wymiar</button>`:''}${bad?`<button class="btn" data-pacc="${i}">✓ Akceptuj</button>`:''}</div></div>`}).join('')+`<button class="padd" id="palAdd2">＋ Dodaj paletę</button><div id="palMsg" style="width:100%"></div>`;
+const fm=$('fixMsg');if(fm&&fm.innerHTML)$('palMsg').innerHTML=fm.innerHTML}
+function palSel(i){if(!result)return;if(curPal!==i){curPal=i;showResult()}}
+function palVals(card){const g=k=>card.querySelector(`[data-pd=${k}]`).value;$('fixL').value=g('L');$('fixW').value=g('W');$('fixT').value=g('T')}
+$('palStrip').addEventListener('change',e=>{const inp=e.target.closest('[data-pd]');if(!inp)return;const card=inp.closest('[data-pc]'),i=+card.dataset.pc;const v=[...card.querySelectorAll('[data-pd]')].map(x=>x.value);curPal=i;fillFix();$('fixL').value=v[0];$('fixW').value=v[1];$('fixT').value=v[2];$('fixApply').click();setTimeout(palStrip,50)});
+$('palStrip').addEventListener('click',e=>{if(e.target.closest('input'))return;const d=e.target.closest('[data-pdel]');if(d){curPal=+d.dataset.pdel;fillFix();$('palDel').click();setTimeout(palStrip,50);return}
+const k=e.target.closest('[data-pkeep]');if(k){const card=k.closest('[data-pc]');curPal=+k.dataset.pkeep;fillFix();palVals(card);$('fixKeep').click();setTimeout(palStrip,50);return}
+const a=e.target.closest('[data-pacc]');if(a){result.pallets.forEach(p=>{if(p.gab)p.acc=true});const o=String(result.ord||$('ordNo').value||'');revPut(revGet().filter(x=>x.ord!==o));revRender();syncBatch&&syncBatch();palStrip();boardRender();return}
+if(e.target.closest('#palAdd2')){$('palAdd').click();setTimeout(palStrip,50);return}
+const c=e.target.closest('[data-pc]');if(c)palSel(+c.dataset.pc)});
+new MutationObserver(()=>{const pm=$('palMsg');if(pm)pm.innerHTML=$('fixMsg').innerHTML}).observe($('fixMsg'),{childList:true,subtree:true});
+$('palPrint').onclick=()=>{if(!result||!result.pallets||!result.pallets[curPal]){$('saveMsg').innerHTML='<p class="msg err">Najpierw ułóż palety.</p>';return}printLabels([{ord:$('ordNo').value||'—',due:$('ordDate').value||'',res:result}],{force:true,noMark:true,pi:curPal})};
+/* podpięcie pod istniejące funkcje */
+{const _sr=showResult;showResult=function(){_sr.apply(this,arguments);palStrip();const o=String((result&&result.ord)||$('ordNo').value||'');if(o&&o!==boardSel){boardSel=o;boardRender()}}}
+{const _ob=openBatch;openBatch=function(i){_ob.apply(this,arguments);const b=batch[i];if(b){boardSel=String(b.ord);if(!b.res){palStrip()}}boardRender()}}
+{const _rb=renderBatch;renderBatch=function(){_rb.apply(this,arguments);boardRender()}}
+{const _rs=renderSaved;renderSaved=function(){_rs.apply(this,arguments);boardRender()}}
+{const _pr=planRender;planRender=async function(){await _pr.apply(this,arguments);const pd=pdGet(),box=$('planView');box.querySelectorAll('details.pday').forEach(x=>x.remove());
+if(pd&&(pd.moved.length||pd.added.length||pd.removed.length))box.insertAdjacentHTML('afterbegin',`<div class="bchg">⚠ Zmiany względem poprzedniego planu (${fmtD(pd.a)}–${fmtD(pd.z)}): ${pd.moved.map(([o,f,t])=>`<b>${esc(o)}</b> ${sdow(f)} → ${sdow(t)}`).join(' · ')}${pd.added.length?`${pd.moved.length?' · ':''}nowe: ${pd.added.map(([o,d])=>`<b>${esc(o)}</b> (${sdow(d)})`).join(', ')}`:''}${pd.removed.length?` · usunięte: ${pd.removed.map(([o])=>`<b>${esc(o)}</b>`).join(', ')}`:''}</div>`);
+else if(pd)box.insertAdjacentHTML('afterbegin',`<div class="bchg" style="color:var(--ok)">✓ Nowy plan bez zmian w już zaplanowanych zamówieniach.</div>`);boardRender()}}
+$('savedQ').addEventListener('input',()=>boardRender());
+/* wykazy do cięcia na cały tydzień – każdy dzień na osobnej kartce */
+async function cutWeek(){const t=isoDay(new Date()),end=isoDay(new Date(Date.now()+7*86400000));const L=boardData().filter(e=>e.due&&e.due>=t&&e.due<=end&&e.doc&&!(e.plan&&skipAuto(e.plan)));const m=$('saveMsg');
+if(!L.length){m.innerHTML='<p class="msg err">Brak zapisanych zamówień na najbliższy tydzień – najpierw przelicz i zapisz.</p>';return}
+const list=L.sort((a,b)=>a.due.localeCompare(b.due)).map(e=>({ord:e.ord,due:e.due,res:resFromDoc(e.doc.data())}));const nd=new Set(list.map(x=>x.due)).size;
+const go=()=>printLabels(list,{force:true,noMark:true,cutOnly:true});if(DK&&dkSet.autoPrint&&DK.printSilent){const a=await dkPrintTo('',go,'labels');m.innerHTML=`<p class="msg ${a&&a.ok?'info':'err'}">${a&&a.ok?`Wydrukowano wykazy do cięcia: ${nd} dni.`:'Błąd drukarki'}</p>`}else{go();m.innerHTML=`<p class="msg info">Wykazy do cięcia: ${nd} dni, każdy na osobnej kartce.</p>`}
+const noS=boardData().filter(e=>e.due&&e.due>=t&&e.due<=end&&!e.doc&&!(e.plan&&skipAuto(e.plan))).map(e=>e.ord);if(noS.length)m.insertAdjacentHTML('beforeend',`<p class="msg warn">Niezapisane – nie ma ich w wykazie: ${noS.join(', ')}.</p>`)}
+/* ręczna zmiana daty wysyłki */
+function dueSet(o,d){const v={d,at:Date.now()};META.due[o]=v;try{localStorage.setItem('gds-due',JSON.stringify(META.due))}catch(e){}const r=metaRef('_status');if(r&&r.set)r.set({due:{[o]:v}},{merge:true}).catch(()=>{});
+batch.forEach(b=>{if(String(b.ord)===o)b.due=d});if(result&&String(result.ord||'')===o)result.due=d;boardSel=o;boardRender();planRender();
+$('saveMsg').innerHTML=`<p class="msg info">Data wysyłki ${esc(o)} zmieniona na ${dowOf(d)} ${fmtD(d)}. Zostaje, dopóki nie wczytasz nowszego planu wydań z tym zamówieniem.</p>`}
+$('ordDate').addEventListener('change',()=>{const o=String($('ordNo').value||'').trim(),d=$('ordDate').value;if(o&&/^\d{4}-\d\d-\d\d$/.test(d))dueSet(o,d)});
+
 
 const P=sub=>multi&&cid?`companies/${cid}/${sub}`:sub;
 const myMail=()=>String(myName||'').toLowerCase();
@@ -1656,7 +1899,7 @@ renderCompanies()};
 window.noDb=function(t){$('savedHint').textContent='niedostępne';$('savedList').innerHTML=`<p class="muted" style="margin:0">${t}</p>`};
 
 
-setPalMode('custom');setDest('PL');rulesInit();renderItems();palHint();setStep(1);
+setPalMode('custom');setDest('PL');rulesInit();renderItems();palHint();setStep(1);boardRender();planRender();
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";

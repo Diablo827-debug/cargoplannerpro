@@ -1,7 +1,7 @@
 {
   "name": "cargo-planner-pro",
   "productName": "Cargo Planner Pro",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Cargo Planner Pro – palety i załadunek (Grudka Studio)",
   "author": "Grudka Studio",
   "main": "main.js",
@@ -26,7 +26,7 @@
     "win": {
       "target": "nsis",
       "icon": "build/icon.png",
-      "signAndEditExecutable": false
+      "signAndEditExecutable": true
     },
     "nsis": {
       "oneClick": true,
