@@ -268,7 +268,7 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 .oact .btn,.top2 .btn{padding:11px 14px}#secOrder .modes .mode{padding:10px 18px}.pctl .wseg button{padding:8px 12px;font-size:13px}
 .sdlg .x{font-size:36px;padding:0 6px}}
 #savedList .it{padding:5px 2px;gap:8px;min-height:0}#savedList .t1{display:flex;align-items:baseline;gap:14px;flex:1}#savedList .t1 b{font-size:15px;min-width:60px}#savedList .t1 span{font-size:14px;color:var(--tx2)}#savedList .it .btn.sm{padding:5px 10px}
-.itbl select.pk{color:#ffc36b;font-weight:700}
+.itbl select.pk{color:#ffc36b;font-weight:700}.itbl select.pkl{color:var(--bad);font-weight:700;border-color:rgba(255,123,123,.5)}
 .lab .lhdf{margin-top:2mm;border-top:.5mm solid #000}
 </style>
 </head>
@@ -862,7 +862,7 @@ return`<tr class="pal${it.mem?' mem':''}" data-i="${i}"><td style="width:10px"><
 <td><input class="n" type="number" min="0.1" step="any" data-k="l" value="${it.l}" placeholder="${ph[0]}"></td><td><input class="n" type="number" min="0.1" step="any" data-k="w" value="${it.w}" placeholder="${ph[1]}"></td><td><input class="n" type="number" min="0.1" step="any" data-k="h" value="${it.h}" placeholder="${ph[2]}"></td>
 <td><input class="n" type="number" min="0" step="any" data-k="kg" value="${it.kg}" placeholder="${kgPh(it)}"></td><td><input class="n" type="number" min="1" data-k="q" value="${it.q}" style="width:48px"></td>
 <td>${palMode==='custom'?`<select data-pk="1" title="Ułożenie na palecie">${opts.map(([k,t])=>`<option value="${k}"${k===cur?' selected':''}>${t}</option>`).join('')}</select>`:''}</td>
-<td><select data-ship="1" title="Paleta albo paczka kartonowa (do 30 kg)" class="${it.ship==='paczka'?'pk':''}"><option value="">paleta</option><option value="paczka"${it.ship==='paczka'?' selected':''}>paczka</option></select></td><td style="text-align:center"><input type="checkbox" class="fr" data-k="fragile" title="Delikatna – nic na niej"${it.fragile?' checked':''}></td>
+<td><select data-ship="1" title="${it.ship==='paczka'&&pzTooLong(it)?'Za długie na paczkę (ponad 160 cm z opakowaniem) – pojedzie na palecie. Wybierz „paczka – dłuższa”, jeśli koniecznie w paczce.':'Paleta albo paczka kartonowa (do 30 kg, do 160 cm)'}" class="${it.ship==='paczka'&&pzTooLong(it)?'pkl':it.ship?'pk':''}"><option value="">paleta</option><option value="paczka"${it.ship==='paczka'?' selected':''}>paczka</option><option value="paczka+"${it.ship==='paczka+'?' selected':''}>paczka – dłuższa</option></select></td><td style="text-align:center"><input type="checkbox" class="fr" data-k="fragile" title="Delikatna – nic na niej"${it.fragile?' checked':''}></td>
 <td>${it.mem?'<span class="star" title="Wymiar/ustawienie zapamiętane z Twojej poprawki">★</span>':''}</td><td><button class="rm" data-rm="${i}" title="Usuń element">×</button></td></tr>${it.note?`<tr class="note"><td></td><td colspan="12">${esc(it.note)}</td></tr>`:''}`}
 function renderItems(){if(mode==='uni'){$('items').innerHTML=itemCard(uni,0,true);$('addItem2').hidden=true;$('uniInfo').hidden=false}
 else{$('items').innerHTML=items.length?`<div style="overflow-x:auto"><table class="itbl"><tr><th></th><th>Nazwa</th><th>Rodzaj</th><th>Szer.</th><th>Gł.</th><th>Wys.</th><th>kg/szt</th><th>Szt.</th><th>Ułożenie</th><th>Wysyłka</th><th title="Delikatna">Del.</th><th></th><th></th></tr>${items.map((it,i)=>itemRow(it,i)).join('')}</table></div>`:'<p class="muted" style="margin:0 0 10px">Dodaj pierwszy mebel albo kliknij zamówienie na liście.</p>';$('addItem2').hidden=false;$('uniInfo').hidden=true}
@@ -878,7 +878,7 @@ const tp=e.target.closest('[data-type]');if(tp){const it=itemOf(tp.closest('.pal
 const d=e.target.closest('[data-d]');if(d){const row=d.closest('.pal');const it=itemOf(row);it.q=Math.max(1,(+it.q||0)+(+d.dataset.d));row.querySelector('[data-k=q]').value=it.q;hint()}});
 $('addItem').onclick=()=>{items.push(emptyItem());renderItems();const rows=$('items').querySelectorAll('.pal');const row=rows[rows.length-1];if(row){row.scrollIntoView({block:'nearest'});row.querySelector('[data-k=l]').focus()}};
 $('addItem2').onclick=()=>{items.push(emptyItem());renderItems();const rows=$('items').querySelectorAll('tr.pal');const row=rows[rows.length-1];if(row){row.scrollIntoView({block:'nearest'});row.querySelector('[data-k=n]').focus()}};
-$('items').addEventListener('change',e=>{const row=e.target.closest('tr.pal');if(!row)return;const it=itemOf(row);if(e.target.dataset.ship){it.ship=e.target.value;e.target.classList.toggle('pk',it.ship==='paczka');memRec(it);setStep(2);if(result)calculate();return}if(e.target.dataset.pk){it.pose=e.target.value==='auto'?'':e.target.value;memRec(it);setStep(2);return}if(['l','w','h','kg'].includes(e.target.dataset.k))memRec(it)});
+$('items').addEventListener('change',e=>{const row=e.target.closest('tr.pal');if(!row)return;const it=itemOf(row);if(e.target.dataset.ship){it.ship=e.target.value;renderItems();memRec(it);setStep(2);if(result)calculate();return}if(e.target.dataset.pk){it.pose=e.target.value==='auto'?'':e.target.value;memRec(it);setStep(2);return}if(['l','w','h','kg'].includes(e.target.dataset.k))memRec(it)});
 function setMode(m){mode=m;if(m==='uni'&&palMode==='custom'){palMode='std';document.querySelectorAll('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==='std'));$('customBox').hidden=true;$('stdBox').hidden=false;palHint()}document.querySelectorAll('#mSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('goTxt').textContent=m==='uni'?'Policz kartony na palecie':'Ułóż na palecie';renderItems()}
 document.querySelectorAll('#mSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 
@@ -1157,7 +1157,7 @@ res=PalletEngine.solveUniform(box,qty||1e6,P,{ms:1200});if(!qty&&res.pallets.len
 else{const boxes=[],plain=[];const Hst=custom?C.maxH-C.palH:P.H;
 const Dd={...PalletEngine.DEST[C.dest],...C.destOverride};const kgCap=custom?Math.max(1,C.maxKg-Dd.pack-PalletEngine.palletBuild(C.minL,C.minW,{...C,deckMm:Dd.deck}).kg):Math.max(1,P.maxKg||1e9);
 if(custom&&C.dest==='US'){const a=C.us.wrap,N=C.us.bundle,groups={};
-for(let i=0;i<items.length;i++){const it=items[i];if(it.ship==='paczka')continue;const l=+it.l,w=+it.w,h=+it.h,q=Math.round(+it.q||0);
+for(let i=0;i<items.length;i++){const it=items[i];if(shipPz(it))continue;const l=+it.l,w=+it.w,h=+it.h,q=Math.round(+it.q||0);
 if(!(l>0&&w>0&&h>0&&q>0)){msg(`Uzupełnij wymiary i ilość pozycji ${esc(it.n||LETTERS[i]||i+1)}.`);return}
 const nm=it.n||(isFlat(it)?'Formatka ':'Mebel ')+(LETTERS[i]||i+1),kg1=kgOf(it),flat=isFlat(it);
 if(!flat){for(let k=0;k<q;k++)boxes.push({id:i+'_'+k,g:i,n:nm,l:r1(l+2*a),w:r1(w+2*a),h:r1(h+2*a),kg:kg1,cnt:1,flat:false,solid:true,fragile:!!it.fragile,side:false,fix:'flat'});continue}
@@ -1166,7 +1166,7 @@ for(const [key,ps] of Object.entries(groups)){ps.sort((x,y)=>y.l*y.w-x.l*x.w||y.
 const DU={...PalletEngine.DEST.US,...C.destOverride},tw=2*(DU.wall||2.5),capOf=(l,w,h)=>C.us.parcel?C.maxKg-PalletEngine.crateBuild(l+2*a+tw,w+2*a+tw,h+2*a,DU,0).crateKg:1e9;
 for(const p of ps){const b=bs.find(b=>b.c<N&&p.l<=b.l+1e-9&&p.w<=b.w+1e-9&&b.kg+p.kg<=capOf(b.l,b.w,b.h+p.h));if(b){b.c++;b.h+=p.h;b.kg+=p.kg}else bs.push({g:p.g,l:p.l,w:p.w,h:p.h,kg:p.kg,c:1})}
 bs.forEach((b,k)=>boxes.push({id:'us'+key+'_'+k,g:b.g,n:key+(bs.length>1?' – paczka '+(k+1):' – paczka'),l:r1(b.l+2*a),w:r1(b.w+2*a),h:r1(b.h+2*a),kg:b.kg,cnt:b.c,ph:0,flat:true,solid:false,fragile:false,side:false,fix:'flat'}))}}
-else for(let i=0;i<items.length;i++){const it=items[i];if(it.ship==='paczka')continue;const l=+it.l,w=+it.w,h=+it.h,q=Math.round(+it.q||0);
+else for(let i=0;i<items.length;i++){const it=items[i];if(shipPz(it))continue;const l=+it.l,w=+it.w,h=+it.h,q=Math.round(+it.q||0);
 if(!(l>0&&w>0&&h>0&&q>0)){msg(`Uzupełnij wymiary i ilość pozycji ${esc(it.n||LETTERS[i]||i+1)}.`);return}
 const nm=it.n||(isFlat(it)?'Formatka ':'Mebel ')+(LETTERS[i]||i+1),kg1=kgOf(it),flat=isFlat(it);
 for(let k=0;k<q;k++)plain.push({id:i+'_p'+k,g:i,n:nm,l,w,h,kg:kg1,cnt:1,flat,solid:!flat,fragile:!!it.fragile,side:!flat&&!!it.side,fix:poseOv[i+'_p'+k]||poseOv[i+'_'+k]||poseOv['g'+i]||itPose(it)});
@@ -1873,9 +1873,12 @@ $('ordDate').addEventListener('change',()=>{const o=String($('ordNo').value||'')
 
 /* ===================== PACZKI KARTONOWE ===================== */
 /* do 30 kg na paczkę; plaster miodu 2 cm z każdej strony (i w pustych miejscach), na wierzchu tektura + płyta HDF docięta na wymiar */
-const PZ={max:30,hc:2,hdf:0.3,karton:2};/* karton: ok. 2 cm na każdym wymiarze */
+const PZ={max:30,hc:2,hdf:0.3,karton:2,maxL:160};/* karton: ok. 2 cm na każdym wymiarze */
+/* paczka: maks. 160 cm długości z opakowaniem; dłuższa tylko, gdy pozwolisz („paczka – dłuższa niż 160”) */
+const pzTooLong=it=>Math.max(+it.l||0,+it.w||0,isFlat(it)?0:(+it.h||0))+2*PZ.hc+PZ.karton>PZ.maxL;
+function shipPz(it){return it.ship==='paczka+'||(it.ship==='paczka'&&!pzTooLong(it))}
 function packParcels(list){const units=[],out=[],tooHeavy=[];
-list.forEach((it,i)=>{if(it.ship!=='paczka')return;const q=Math.round(+it.q||0),l=+it.l,w=+it.w,h=+it.h;if(!(q>0&&l>0&&w>0&&h>0))return;const kg=kgOf(it)||0,nm=it.n||('Pozycja '+(i+1));
+list.forEach((it,i)=>{if(!shipPz(it))return;const q=Math.round(+it.q||0),l=+it.l,w=+it.w,h=+it.h;if(!(q>0&&l>0&&w>0&&h>0))return;const kg=kgOf(it)||0,nm=it.n||('Pozycja '+(i+1));
  for(let k=0;k<q;k++)units.push({g:i,n:nm,flat:isFlat(it),l:Math.max(l,w),w:Math.min(l,w),h,kg})});
 const packKg=(L,W)=>r1(L*W*(0.000255+0.0002)+0.4);/* HDF 3 mm + tektura + plaster */
 const mk=(base,cont,hh)=>{const iL=r1(base.l+2*PZ.hc),iW=r1(base.w+2*PZ.hc),L=r1(iL+PZ.karton),W=r1(iW+PZ.karton),H=Math.ceil(((hh!=null?hh:cont.reduce((a,c)=>a+c.h,0))+2*PZ.hc+PZ.hdf+PZ.karton)*2)/2;const kg=r1(cont.reduce((a,c)=>a+c.kg,0)+packKg(L,W));
@@ -1892,14 +1895,14 @@ fl.forEach((u,ix)=>{let tgt=null,lay=null;for(const b of bins){if(b.kg+u.kg+pack
 bins.forEach(b=>out.push(mk(b,b.c,b.layers.reduce((a,L)=>a+L.h,0))));
 out.forEach((p,k)=>{p.no=k+1});return out}
 /* wrapper na liczenie: palety bez paczek + osobno paczki */
-{const _calc=calculate;calculate=async function(){const pk=mode!=='uni'&&palMode==='custom'&&items.some(it=>it.ship==='paczka');
+{const _calc=calculate;calculate=async function(){const pk=mode!=='uni'&&palMode==='custom'&&items.some(shipPz);
  if(!pk){await _calc.apply(this,arguments);if(result)result.paczki=[];return}
- const pal=items.some(it=>it.ship!=='paczka');if(pal){await _calc.apply(this,arguments);if(!result)return}
+ const pal=items.some(it=>!shipPz(it));if(pal){await _calc.apply(this,arguments);if(!result)return}
  else{const C=custCfg();result={mode:'mixed',custom:true,cfg:C,dest:C.dest,items:items.map(x=>({...x})),pallets:[],unplaceable:[],shelf:[],alt:[],st:'',P:null,pattern:null};curPal=0}
  result.paczki=packParcels(items);if(!result.ord)result.ord=$('ordNo').value||'';showResult();syncBatch&&syncBatch()}}
-function pzRender(){const el=$('pzCard');if(!el)return;const r=result,P=r&&r.paczki||[];if(!P.length){el.hidden=true;return}el.hidden=false;const kg=P.reduce((a,p)=>a+p.kg,0),ov=P.filter(p=>p.over).length;
+function pzRender(){const el=$('pzCard');if(!el)return;const r=result,P=r&&r.paczki||[];const lg=items.filter(it=>it.ship==='paczka'&&pzTooLong(it));if(!P.length&&!lg.length){el.hidden=true;return}el.hidden=false;const kg=P.reduce((a,p)=>a+p.kg,0),ov=P.filter(p=>p.over).length;
 $('pzCnt').textContent=`· ${P.length} · ${fmt(kg)} kg${ov?' · '+ov+' za ciężkie':''}`;
-$('pzList').innerHTML=`<table class="otb"><tr><th>Paczka</th><th>Wymiar (cm)</th><th>Waga</th><th>Zawartość</th><th>HDF</th></tr>${P.map(p=>`<tr class="${p.over?'bad':''}"><td class="n">${p.no}/${P.length}</td><td><b>${p.L} × ${p.W} × ${p.H}</b></td><td>${fmt(p.kg)} kg${p.over?' <span class="tag r">ponad 30 kg</span>':''}</td><td style="font-size:12.5px">${p.cont.map(c=>esc(c.n)+(c.c>1?' ×'+c.c:'')).join(', ')}</td><td style="white-space:nowrap">${p.hdf[0]}×${p.hdf[1]}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:12px">Formatki warstwami, wąskie obok siebie; plaster miodu 2 cm z każdej strony i w pustych miejscach, HDF docięty na wymiar, karton +2 cm na każdym wymiarze.${ov?' Paczki ponad 30 kg to meble, których nie da się podzielić – rozważ paletę.':''}</p>`}
+$('pzList').innerHTML=`<table class="otb"><tr><th>Paczka</th><th>Wymiar (cm)</th><th>Waga</th><th>Zawartość</th><th>HDF</th></tr>${P.map(p=>`<tr class="${p.over?'bad':''}"><td class="n">${p.no}/${P.length}</td><td><b>${p.L} × ${p.W} × ${p.H}</b></td><td>${fmt(p.kg)} kg${p.over?' <span class="tag r">ponad 30 kg</span>':''}</td><td style="font-size:12.5px">${p.cont.map(c=>esc(c.n)+(c.c>1?' ×'+c.c:'')).join(', ')}</td><td style="white-space:nowrap">${p.hdf[0]}×${p.hdf[1]}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:12px">Formatki warstwami, wąskie obok siebie; plaster miodu 2 cm z każdej strony i w pustych miejscach, HDF docięty na wymiar, karton +2 cm na każdym wymiarze.${ov?' Paczki ponad 30 kg to meble, których nie da się podzielić – rozważ paletę.':''}</p>${lg.length?`<p class="msg warn" style="margin:8px 0 0">Za długie na paczkę (ponad ${PZ.maxL} cm z opakowaniem) – jadą na palecie: ${lg.map(it=>esc(it.n||'?')+' '+Math.max(+it.l,+it.w)+' cm').join(', ')}. Jeśli mają koniecznie iść w paczce, ustaw „paczka – dłuższa”.</p>`:''}`}
 {const _sr=showResult;showResult=function(){if(result&&!result.pallets.length){/* same paczki – bez widoku palet */$('resBox').hidden=true;palStrip();pzRender();const o=String((result&&result.ord)||$('ordNo').value||'');if(o&&o!==boardSel){boardSel=o}boardRender();return}_sr.apply(this,arguments);pzRender()}}
 $('pzAll').onclick=()=>{const all=items.length&&items.every(it=>it.ship==='paczka');items.forEach(it=>{it.ship=all?'':'paczka';memRec(it)});renderItems();if(result)calculate();$('pzAll').textContent=all?'📦 Wszystko w paczkach':'🎁 Wszystko na palecie'};
 $('pzPrint').onclick=()=>{if(!result||!(result.paczki||[]).length)return;printLabels([{ord:$('ordNo').value||'—',due:$('ordDate').value||'',res:result}],{force:true,noMark:true,pzOnly:true})};
