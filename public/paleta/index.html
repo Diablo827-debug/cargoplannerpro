@@ -919,7 +919,7 @@ if(!h&&!/blat|board|p[łl]yt/i.test(sym+' '+op))continue;
 const nm=(pname||op||code).replace(/\s+-\s+P048\w*$/,'').slice(0,42).trim();
 const qq=num('q')>0?Math.round(num('q')):1,kg=num('kg')>0?num('kg'):'';const prev=out[out.length-1];
 const tb=num('tb'),T=tb>5&&tb<=60?tb/10:tb>0&&tb<=6?tb:1.8;
-const it=(o)=>out.push({kg:'',q:qq,fragile:false,side:false,note:'',...o});
+const it=(o)=>out.push({kg:'',q:qq,fragile:false,side:false,note:'',code,corner:/naro[żz]n|corner/i.test(sym+' '+op),...o});
 if(!nm&&prev&&prev.desk){it({n:(prev.base||prev.n)+' – komoda',t:'solid',l,w,h,kg,q:num('q')>0?qq:prev.q});continue}
 const txt=sym+' '+op,solidT=/_(KR|KD|SB|SU|NW|RG|SZ)_|kontener|komod|szaf|nadstawk|rega[łl]|cabinet|chest|sideboard/i,deskT=/_(BI|SK|SO|LR|ST)_|biurk|desk|st[óo][łl]|stolik|table|lada|recep/i;
 if(!h){it({n:nm,t:'flat',l:Math.max(l,w),w:Math.min(l,w),h:T,kg,fixT:1});continue}
@@ -965,6 +965,17 @@ for(let r=0;r<R.length-2;r++){if(!isHead(r))continue;
  for(let k=r+2;k<R.length&&k<r+15;k++){if(k>r+2&&isHead(k))break;const nm=C(k,6),a=N(k,9),b=N(k,13),q=N(k,14);if(!nm||!(a>0)||!(b>0)||!(q>0))continue;
   out.push({n:nice+' – '+nm.toLowerCase(),t:'flat',l:r1(Math.max(a,b)),w:r1(Math.min(a,b)),h:/^blat/i.test(nm)&&p25>0?2.5:1.8,kg:'',q:Math.round(q)*bq,fixT:1,fragile:false,side:false,note:'',rz:true})}}
 return out}
+/* BIURKA ALEX (wszystkie) i NAROŻNE DUO: formatki z rozkroju + następne bloki KONTENER/SZAFKA DO BIURKA jako meble złożone */
+function desksFromRozkroj(sheets){const rs=(sheets||[]).find(x=>/rozkr/i.test(x.name));if(!rs)return[];const R=rs.rows||[],out=[];const C=(r,c)=>String(((R[r]||[])[c])??'').trim(),N=(r,c)=>parseFloat(C(r,c).replace(',','.'));
+const isHead=r=>C(r,0)&&/^szeroko/i.test(C(r+1,0));const nice=t=>t.replace(/\s*\(.*$/,'').replace(/\s+/g,' ').trim().toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
+let cur=null;for(let r=0;r<R.length-2;r++){if(!isHead(r))continue;const T=C(r,0);
+ if(/^biurko/i.test(T)){const bq=N(r+2,3)>0?Math.round(N(r+2,3)):1;let p25=0;for(let k=r+2;k<r+16&&k<R.length;k++){if(/p[łl]yta\s*25/i.test(C(k,1)))p25=N(k,2)||0}const fz=[];
+  for(let k=r+2;k<R.length&&k<r+15;k++){if(k>r+2&&isHead(k))break;const nm=C(k,6),a=N(k,9),b=N(k,13),q=N(k,14);if(!nm||!(a>0)||!(b>0)||!(q>0))continue;
+   fz.push({n:nice(T)+' – '+nm.toLowerCase(),t:'flat',l:r1(Math.max(a,b)),w:r1(Math.min(a,b)),h:/36/.test(nm)?3.6:/^blat/i.test(nm)&&p25>0?2.5:1.8,kg:'',q:Math.round(q)*bq,fixT:1,fragile:false,side:false,note:'',rz:true})}
+  cur={W:N(r+2,0),D:N(r+2,1),H:N(r+2,2),title:T,items:fz};out.push(cur);continue}
+ if(cur&&/^(kontener|szafka do biurka|komoda do biurka)/i.test(T)){const kw=N(r+2,0),kd=N(r+2,1),kh=N(r+2,2),kq=N(r+2,3)>0?Math.round(N(r+2,3)):1;if(kw>0&&kd>0&&kh>0)cur.items.push({n:nice(T),t:'solid',l:r1(kw),w:r1(kd),h:r1(kh),kg:/^kontener/i.test(T)?Math.max(20,Math.min(40,Math.round(kw*kd*kh/172800*30))):'',q:kq,fragile:false,side:false,note:'Wymiary z rozkroju',rz:true,kont:/^kontener/i.test(T),magSide:/magnus/i.test(T)});continue}
+ cur=null}
+return out}
 async function parseFile(f){let sheets;if(/\.csv$/i.test(f.name))sheets=readCsv(await f.text());else if(/\.xls$/i.test(f.name))sheets=await readXls(await f.arrayBuffer());else{const buf=await f.arrayBuffer();try{sheets=await readXlsx(buf)}catch(e){sheets=await readXls(buf)}}
 const pr=n=>/^zam/i.test(n)?3:/pacz|pack/i.test(n)?2:/rozkr|optym/i.test(n)?0:1;const ranked=[...sheets].sort((a,b)=>pr(b.name)-pr(a.name));let got=null;for(const sh of ranked){got=mapSheet(sh);if(got&&got.rows.length)break}
 if(!got||!got.rows.length)return null;
@@ -972,6 +983,10 @@ const dims=got.rows.flatMap(r=>[r.l,r.w,r.h]).sort((a,b)=>a-b);const med=dims[Ma
 const conv=got.rows.map(r=>mm?{...r,l:r1(r.l/10),w:r1(r.w/10),h:r.fixT?r.h:r1(r.h/10)}:r);const mt=got.meta||{};{const fm=f.name.match(/MEBWAY[^0-9]*(\d+)(?!.*\d)/i);if(fm)mt.ord=fm[1];else if(!mt.ord)mt.ord=f.name.replace(/\.[^.]+$/,'')} /* numer zamówienia = numer Mebway, zawsze ostatni w nazwie pliku */
 {const zs=sheets.find(x=>/^zam/i.test(x.name))||sheets[0];mt.dest=mt.dest||countryOf(zs&&zs.rows);mt.cc=mt.cc||ccFromRows(zs&&zs.rows)}
 let items2=conv;{const isMod=r=>/\bmodern\b|reception\s*desk|reprezentacyjn/i.test(String(r.base||r.n||''));if(conv.some(isMod)){const fz=modernFromRozkroj(sheets);if(fz.some(x=>!x.rzK)){const hasK=fz.some(x=>x.rzK);items2=[...conv.filter(r=>!isMod(r)&&!(hasK&&/kontener/i.test(String(r.base||r.n||'')))),...fz];mt.rz=true}else mt.wait='rozkroj'}}
+{/* biurka Alex / narożne Duo z rozkroju */const isT=r=>/_AL_BI_/i.test(r.code||'')||(/_DU_BI_/i.test(r.code||'')&&r.corner);const tg=[...new Set(items2.filter(isT).map(r=>r.base||r.n))];
+ if(tg.length){const D=desksFromRozkroj(sheets);const deskBases=[...new Set(items2.filter(r=>/_BI_/i.test(r.code||'')).map(r=>r.base||r.n))];const used=new Set(),add=[];let miss=false;
+  tg.forEach(b=>{const r0=items2.find(r=>(r.base||r.n)===b);let blk=D.find(x=>!used.has(x)&&r0&&Math.abs(x.W-Math.max(r0.l,r0.w))<1.5);if(!blk){const i=deskBases.indexOf(b);if(D[i]&&!used.has(D[i]))blk=D[i]}if(!blk){miss=true;return}used.add(blk);add.push(...blk.items)});
+  if(miss)mt.wait='rozkroj';else{const hasK=add.some(x=>x.t==='solid');items2=[...items2.filter(r=>!tg.includes(r.base||r.n)&&!(hasK&&(/_KR_/i.test(r.code||'')||/^kontener/i.test(String(r.n||''))))),...add];mt.rz=true}}}
 return{items:items2,meta:mt,sheet:got.sheet,mm,file:f.name}}
 async function importFile(f){if(batch.length){importMany([f]);return}const box=$('impMsg');box.innerHTML='<p class="msg info">Wczytuję plik…</p>';$('batchBox').innerHTML='';batch=[];
 try{const g=await parseFile(f);if(!g){box.innerHTML='<p class="msg err">Nie znalazłem w pliku kolumn z wymiarami (długość, szerokość, wysokość). Podeślij przykładowy plik – dopasuję import do Waszego formatu.</p>';return}
