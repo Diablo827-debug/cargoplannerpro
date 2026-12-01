@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Cargo Planner"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <script>try{if(localStorage.getItem('gds-auth'))document.documentElement.classList.add('authed')}catch(e){}</script>
-<script>/* jeden adres: zapamiętana zakładka Palety w tej karcie */try{if(sessionStorage.getItem('gds-view')==='pal')location.replace('/paleta/'+location.search);else sessionStorage.setItem('gds-view','cars')}catch(e){}</script>
+<script>/* jeden adres: zapamiętana zakładka Palety w tej karcie *//* domyślnie Palety (główna praca); Auta tylko po kliknięciu „Auta” */try{if(sessionStorage.getItem('gds-view')!=='cars')location.replace('/paleta/'+location.search)}catch(e){location.replace('/paleta/')}</script>
 <style>
 :root{--bg:#0b111b;--panel:#121b28;--card:#182334;--card2:#1f2c40;--tx:#eef2f7;--tx2:#9babbf;--tx3:#6f7f94;--bd:#2a3a50;--or:#f7931e;--or2:#ff9f2e;--orbg:#3a250f;--ok:#58d26a;--okbg:#14301c;--okbd:#2f9a45;--bad:#ff7b7b;--badbg:#3b1a1f;--warn:#ffbf5e;--warnbg:#3a2a12;--r:14px;color-scheme:dark}
 *{box-sizing:border-box}
