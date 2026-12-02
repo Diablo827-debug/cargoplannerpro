@@ -32,7 +32,7 @@ service cloud.firestore {
       match /{coll}/{pid} {
         allow read, write: if signedIn()
           && (coll == 'plans' || coll == 'stacks')
-          && me() in company(cid).members;
+          && (me() in company(cid).members || isSuper());
       }
     }
   }
