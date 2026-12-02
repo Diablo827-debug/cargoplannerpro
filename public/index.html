@@ -159,7 +159,7 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 .ctbl td.cc{text-align:center}.ctbl td.cc input{width:20px;height:20px}.cdot{display:inline-flex;width:24px;height:24px;border-radius:6px;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0b111b}
 .ctbl .del{position:static;background:none;border:none;color:var(--tx3);font-size:22px;cursor:pointer}
 @media(min-width:1400px){.app:not(.wide) .grid{grid-template-columns:minmax(520px,560px) 1fr}}
-.planedit .plp{cursor:grab}.planedit text{pointer-events:none}.planedit .plp:hover{stroke-width:3}
+.planedit .plp{cursor:grab}.planedit text{pointer-events:none}.plp.psel{stroke:#fff!important;stroke-width:3.5!important;stroke-dasharray:6 3}.planedit .plp:hover{stroke-width:3}
 </style>
 </head>
 <body>
@@ -407,7 +407,7 @@ for(const[l,w]of[[JACK.w,JACK.l],[JACK.l,JACK.w]]){if(w>VW)continue;const x=Lp-l
 
 
 /* ---------- RĘCZNE PRZESTAWIANIE PALET NA AUCIE ---------- */
-let planEditOn=false;
+let planEditOn=false,planSel=null;
 function planRecalc(o){const ends=o.lay.map(p=>p.x+p.l);if(o.jack)ends.push(o.jack.x+o.jack.l);o.length=Math.round(Math.max(0,...ends));o.fitL=o.length<=o.Lmax;o.ok=o.fitL&&o.fitP;o.manual=true}
 function planHit(o,obj,x,y,l,w){const g=(result&&result.cfg&&result.cfg.gap)||0;const all=[...o.lay.map((p,i)=>({p,k:i})),...(o.jack?[{p:o.jack,k:'jack'}]:[])];return all.some(({p,k})=>p!==obj&&x<p.x+p.l&&x+l>p.x&&y<p.y+p.w&&y+w>p.y)}
 function planBind(){const box=$('plan');if(!box)return;const svg=box.querySelector('svg');if(!svg)return;const r=result,o=r.opts[r.sel],v=o.veh;
@@ -416,18 +416,24 @@ function planBind(){const box=$('plan');if(!box)return;const svg=box.querySelect
  svg.style.touchAction=planEditOn?'none':'';svg.classList.toggle('planedit',planEditOn);if(!planEditOn)return;
  let drag=null,lastTap=0;
  const objOf=el=>{const k=el.dataset.pi;return k==='jack'?o.jack:o.lay[+k]};
- const rot=obj=>{const nl=obj.w,nw=obj.l;let ny=Math.min(obj.y,v.W-nw);if(ny<0)return false;if(planHit(o,obj,obj.x,ny,nl,nw))return false;obj.l=nl;obj.w=nw;obj.y=ny;return true};
+ window.__planRot=()=>{if(planSel==null)return flash('Najpierw kliknij paletę');const obj=planSel==='jack'?o.jack:o.lay[+planSel];if(!obj)return;if(!rot(obj)){flash('Brak miejsca na obrót');return}planRecalc(o);showResult()};
+ /* obrót: w miejscu, a jak się nie da – najbliższe wolne miejsce */
+ const rot=obj=>{const nl=obj.w,nw=obj.l;if(nw>v.W)return false;let best=null;const y0=Math.min(obj.y,v.W-nw);
+  if(!planHit(o,obj,obj.x,y0,nl,nw))best={x:obj.x,y:y0};else{let bd=1e9;for(let x=Math.max(0,obj.x-300);x<=obj.x+600;x+=5)for(let y=0;y<=v.W-nw;y+=5){const d=Math.abs(x-obj.x)+Math.abs(y-obj.y);if(d<bd&&!planHit(o,obj,x,y,nl,nw)){bd=d;best={x,y}}}}
+  if(!best)return false;obj.l=nl;obj.w=nw;obj.x=best.x;obj.y=best.y;return true};
  svg.addEventListener('pointerdown',ev=>{const el=ev.target.closest('.plp');if(!el)return;ev.preventDefault();const obj=objOf(el);const now=Date.now();
-  if(now-lastTap<350&&drag===null&&el.dataset.pi===svg.dataset.lastpi){if(!rot(obj))flash('Brak miejsca na obrót');planRecalc(o);showResult();return}lastTap=now;svg.dataset.lastpi=el.dataset.pi;
+  if(now-lastTap<350&&drag===null&&el.dataset.pi===svg.dataset.lastpi){if(!rot(obj)){flash('Brak miejsca na obrót');return}planRecalc(o);showResult();return}lastTap=now;svg.dataset.lastpi=el.dataset.pi;planSel=el.dataset.pi;svg.querySelectorAll('.plp').forEach(x=>x.classList.toggle('psel',x===el));
   const p0=toV(ev);drag={obj,el,dx:p0.x-obj.x,dy:p0.y-obj.y,ox:obj.x,oy:obj.y};try{svg.setPointerCapture(ev.pointerId)}catch(x){}});
  svg.addEventListener('pointermove',ev=>{if(!drag)return;const p=toV(ev);let x=Math.round((p.x-drag.dx)/5)*5,y=Math.round((p.y-drag.dy)/5)*5;x=Math.max(0,x);y=Math.max(0,Math.min(v.W-drag.obj.w,y));
   const q=vert?{x:pad+y*S,y:cab+10+x*S}:{x:cab+10+x*S,y:pad+y*S};drag.el.setAttribute('x',q.x+1.5);drag.el.setAttribute('y',q.y+1.5);drag.nx=x;drag.ny=y;drag.el.style.opacity=planHit(o,drag.obj,x,y,drag.obj.l,drag.obj.w)?.35:.9});
- svg.addEventListener('pointerup',ev=>{if(!drag)return;const d=drag;drag=null;if(d.nx==null){return}
+ svg.addEventListener('pointerup',ev=>{if(!drag)return;const d=drag;drag=null;if(d.nx==null){$('planRot').disabled=false;return}
   if(planHit(o,d.obj,d.nx,d.ny,d.obj.l,d.obj.w)){flash('Tu nie da się postawić – nachodzi na inną paletę');showResult();return}
   d.obj.x=d.nx;d.obj.y=d.ny;if(d.obj!==o.jack)d.obj.front=false;planRecalc(o);showResult()})}
 function flash(t){const h=$('planEditHint');if(!h)return;const old=h.textContent;h.textContent='⚠ '+t;h.style.color='var(--bad)';setTimeout(()=>{h.textContent=old;h.style.color=''},1800)}
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='planEdit'){planEditOn=!planEditOn;showResult()}});
-{const _sr=showResult;showResult=function(){_sr.apply(this,arguments);const b=$('planEdit');if(b){b.textContent=planEditOn?'✓ Gotowe':'✋ Przestawiaj ręcznie';b.classList.toggle('or',planEditOn);$('planEditHint').hidden=!planEditOn}planBind()}}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='planEdit'){planEditOn=!planEditOn;planSel=null;showResult()}});
+{const _sr=showResult;showResult=function(){_sr.apply(this,arguments);const b=$('planEdit');if(b){$('planRot').hidden=!planEditOn;b.textContent=planEditOn?'✓ Gotowe':'✋ Przestawiaj ręcznie';b.classList.toggle('or',planEditOn);$('planEditHint').hidden=!planEditOn}planBind();if(planEditOn&&planSel!=null){const el=document.querySelector(`#plan .plp[data-pi="${planSel}"]`);if(el)el.classList.add('psel')}}}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='planRot'&&window.__planRot)window.__planRot()});
+addEventListener('keydown',e=>{if(!planEditOn||/input|textarea|select/i.test((e.target.tagName||'')))return;if(e.key==='r'||e.key==='R'){e.preventDefault();window.__planRot&&window.__planRot()}});
 
 $('go').onclick=calculate;
 
@@ -472,7 +478,7 @@ $('recCard').innerHTML=`<div class="bar"><span class="ck"><svg width="14" height
 <div><span>Zajęta długość</span><b style="${o.fitL?'':'color:var(--bad)'}">${o.length} cm${free?` (wolne ${free} cm)`:''}</b></div>
 ${kg?`<div><span>Środek ciężkości${r.wMode==='total'?' (szac.)':''}</span><b>${Math.round(cg)} cm od kabiny</b></div>`:''}
 <div style="display:block;border:none"><span style="display:flex;justify-content:space-between"><span>Wykorzystanie podłogi</span><b style="color:var(--tx)">${o.ok||o.useA<=100?o.useA+'%':'brak miejsca'}</b></span><div class="meter"><i style="width:${Math.min(100,o.useA)}%;background:${o.ok?'var(--ok)':'var(--bad)'}"></i></div></div></div></div>
-<div class="planbox"><h4>Plan ustawienia – widok z góry (2D) <button class="btn sm" id="planEdit" style="margin-left:8px">✋ Przestawiaj ręcznie</button></h4><p class="muted" id="planEditHint" hidden style="margin:0 0 6px;font-size:13px">Przeciągnij paletę w inne miejsce, dwuklik/dwutap = obrót o 90°. Palety nie mogą na siebie nachodzić ani wystawać za burtę.</p><div id="plan">${drawPlan(r,o,isVert())}</div><p class="muted" style="margin:8px 0 0">Numery = kolejność ustawiania od kabiny.${o.lay.some(p=>p.front)?' Palety „przy kabinie” stoją z przodu, wyśrodkowane.':''}</p></div>`;
+<div class="planbox"><h4>Plan ustawienia – widok z góry (2D) <button class="btn sm" id="planEdit" style="margin-left:8px">✋ Przestawiaj ręcznie</button><button class="btn sm" id="planRot" hidden style="margin-left:6px">⟳ Obróć zaznaczoną</button></h4><p class="muted" id="planEditHint" hidden style="margin:0 0 6px;font-size:13px">Kliknij paletę, żeby ją zaznaczyć, i przeciągnij w inne miejsce. Obrót: „⟳ Obróć zaznaczoną”, klawisz R albo dwuklik. Palety nie mogą na siebie nachodzić ani wystawać za burtę.</p><div id="plan">${drawPlan(r,o,isVert())}</div><p class="muted" style="margin:8px 0 0">Numery = kolejność ustawiania od kabiny.${o.lay.some(p=>p.front)?' Palety „przy kabinie” stoją z przodu, wyśrodkowane.':''}</p></div>`;
 const others=r.opts.map((x,i)=>({x,i})).filter(z=>r.mode==='pick'||z.i!==r.sel);
 $('othersCard').hidden=r.mode==='have'||!others.length;$('othersHint').textContent=r.mode==='pick'?`sprawdzono ${r.opts.length}`:'';
 $('others').innerHTML=others.map(({x,i})=>{const lab=x.status==='best'?'Najlepszy':x.status==='ok'?'Możliwy, ale nieoptymalny':(!x.fitP&&x.fitL?'Za ciężki':'Za mały');const col=x.status==='best'?'var(--ok)':x.status==='ok'?'var(--warn)':'var(--bad)';
