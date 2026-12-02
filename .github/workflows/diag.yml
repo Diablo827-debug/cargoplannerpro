@@ -21,9 +21,9 @@ jobs:
            const isMem=mem.some(v=>(v.stringValue||'').toLowerCase()==='lukasz.grudka@gmail.com');
            let st=null;try{st=(await c.request({url:B+'/companies/'+id+'/stacks/_status'})).data}catch(e){}
            const w=st&&st.fields&&st.fields.wyd&&st.fields.wyd.mapValue&&st.fields.wyd.mapValue.fields||{};
-           const nW=Object.values(w).filter(v=>!('nullValue' in v)).length;
+           const nW=Object.values(w).filter(v=>!('nullValue' in v)).length,nWall=Object.keys(w).length;const F=st&&st.fields||{};const cnt=k=>F[k]&&F[k].mapValue&&F[k].mapValue.fields?Object.keys(F[k].mapValue.fields).length:0;const ut=st&&st.updateTime;
            let n=0;try{n=((await c.request({url:B+'/companies/'+id+'/stacks?pageSize=300&mask.fieldPaths=ord'})).data.documents||[]).length}catch(e){}
-           console.log('firma#'+cs.indexOf(d),'członków',mem.length,'admin członkiem',isMem,'_status',!!st,'wydane',nW,'dokumentów stacks',n)}
+           console.log('firma#'+cs.indexOf(d),'członków',mem.length,'admin członkiem',isMem,'_status',!!st,'wydane',nW,'kluczy wyd',nWall,'prn',cnt('prn'),'due',cnt('due'),'pola',Object.keys(F).join('/'),'zmiana',ut,'dokumentów stacks',n)}
           })().catch(e=>{console.error(e.response?.data?JSON.stringify(e.response.data):e.message);process.exit(1)});
           JS
           node d.cjs
