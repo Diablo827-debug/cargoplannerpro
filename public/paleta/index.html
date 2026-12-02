@@ -285,6 +285,7 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 .itbl select.pk{color:#ffc36b;font-weight:700}.itbl select.pkl{color:var(--bad);font-weight:700;border-color:rgba(255,123,123,.5)}
 .lab .lhdf{margin-top:2mm;border-top:.5mm solid #000}
 .dedbox{border:1px dashed var(--bd);border-radius:10px;padding:8px 10px;margin:0 0 10px}.dedbox>summary{cursor:pointer;font-weight:700}.dedbox[open]{border-color:var(--warn)}.dedrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dedrow #dedPal{flex:1;min-width:220px;font-size:15px}
+.shipseg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:0 0 10px 8px;vertical-align:top}.shipseg button{background:var(--card);border:none;color:var(--tx2);font:inherit;font-weight:700;font-size:14px;padding:7px 14px;cursor:pointer}.shipseg button.on{background:var(--or);color:#fff}
 </style>
 </head>
 <body>
@@ -434,12 +435,17 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 <div class="colM">
 <section class="card" id="secOrder"><div class="oh"><input type="text" id="ordNo" placeholder="Numer zamówienia" class="ordno"><input type="date" id="ordDate"><span id="ordSaved" class="muted"></span></div>
 <div class="modes" id="destSeg"><button class="mode on" data-dest="PL">Polska<span>blat 18 mm · stopery +10 cm · opak. 20 kg</span></button><button class="mode" data-dest="ES">Europa<span>blat 36 mm · stopery +20 cm · opak. 30 kg</span></button><button class="mode" data-dest="US">Świat<span>skrzynia HDF 2,5 cm · paleta drewniana lub paczki</span></button></div><div class="wseg" id="usSeg" hidden style="margin:10px 0 0"><button data-us="pallet" class="on">Skrzynia na palecie</button><button data-us="parcel">Paczki bez palety (do 45 kg)</button></div>
+<div class="shipseg" id="shipSeg" role="tablist" aria-label="Sposób wysyłki"><button data-sm="pal" class="on">🎁 Paleta</button><button data-sm="pz">📦 Paczka</button><button data-sm="odb">🚶 Odbiór osobisty</button></div>
 <div class="oact"><button class="btn or" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Zapisz (nadpisze stare)</button><button class="btn" id="sumPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Drukuj zamówienie</button><button class="btn" id="palPrint">🖨 Drukuj tę paletę</button><button class="btn or" id="mebCopy" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>Mebway</button></div>
 <div id="saveMsg" style="margin-top:8px"></div><div id="mebBox" hidden></div></section>
-<section class="card" id="secLoad"><h2>Meble <small id="itHint"></small><button class="btn sm" id="addItem2" style="margin-left:8px">＋ Dodaj element</button><button class="btn sm" id="pzAll" style="margin-left:6px" title="Przełącz wszystkie pozycje na paczki kartonowe albo z powrotem na paletę">📦 Wszystko w paczkach</button></h2>
+<section class="card" id="secLoad"><h2>Meble <small id="itHint"></small><button class="btn sm" id="addItem2" style="margin-left:8px">＋ Dodaj element</button></h2>
 <div id="items"></div>
 <button class="add" id="addItem" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Dodaj element</button>
-<p class="muted" id="uniInfo" hidden style="margin:10px 0 0">Zostaw ilość pustą, a program policzy, ile kartonów zmieści się na jednej palecie.</p><p class="muted" id="memInfo" style="margin:6px 0 0;font-size:12px" hidden>★ wymiar lub ustawienie zapamiętane z Twojej wcześniejszej poprawki – wstawione samo</p></section>
+<p class="muted" id="uniInfo" hidden style="margin:10px 0 0">Zostaw ilość pustą, a program policzy, ile kartonów zmieści się na jednej palecie.</p><p class="msg info" id="odbNote" hidden style="margin:10px 0 0">🚶 Odbiór osobisty – bez palet i paczek. Kliknij „Zapisz”, a zamówienie trafi na listę z oznaczeniem odbioru.</p><div id="goWrap" style="margin-top:10px"><div class="gobox">
+<button class="btn or big" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg><span id="goTxt">Ułóż na palecie</span></button>
+<div class="prog" id="prog" hidden><i></i></div>
+<div id="msgs" style="margin-top:10px"></div>
+</div></div><p class="muted" id="memInfo" style="margin:6px 0 0;font-size:12px" hidden>★ wymiar lub ustawienie zapamiętane z Twojej wcześniejszej poprawki – wstawione samo</p></section>
 <section class="card" id="pzCard" hidden><h2>📦 Paczki <small id="pzCnt"></small><span style="flex:1"></span><button class="btn sm" id="pzPrint">🖨 Etykiety paczek</button></h2><div id="pzList"></div></section>
 <section class="card" id="palCard"><h2>Palety <small id="palCnt"></small><span style="flex:1"></span><span class="pctl"><span class="lbl">Liczba:</span><div class="wseg" id="npSeg"><button data-np="0" class="on">Auto – najmniej palet</button><button data-np="1">1</button><button data-np="2">2</button><button data-np="3">3</button><button data-np="4">4</button></div><div id="npMsg"></div></span></h2>
 <div class="pctl2"><div class="lyt"><label class="lbl" for="layout">Ustawienie mebli złożonych (brył)</label><select id="layout"><option value="auto">Meble stoją normalnie (zalecane)</option><option value="up">W pionie</option><option value="side">Na boku</option><option value="flat">Na płasko</option></select></div></div>
@@ -447,11 +453,7 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 <p class="muted" style="margin:6px 0">Wpisz palety, które jadą (dł.×szer., oddziel przecinkami lub spacją, np. <b>240×120, 240×120, 120×80</b>). Bez limitu wagi, wysokość maks. <b>240 cm</b> z paletą. Program nie dokłada nowych palet – co się nie zmieści, trafi na półkę.</p>
 <div class="dedrow"><input type="text" id="dedPal" placeholder="np. 240x120, 240x120, 120x80"><label class="lbl" style="margin:0">Wys. maks.</label><input type="number" id="dedH" value="240" style="width:80px"><button class="btn or" id="dedGo">Ułóż na tych paletach</button></div><div id="dedMsg"></div></details>
 <div id="palStrip"></div>
-<div class="gobox">
-<button class="btn or big" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg><span id="goTxt">Ułóż na palecie</span></button>
-<div class="prog" id="prog" hidden><i></i></div>
-<div id="msgs" style="margin-top:10px"></div>
-</div>
+
 </section>
 <details class="card noprint" id="moreCard"><summary>Więcej: nazwa planu, PDF, obraz, opis, auto, Mebway – zakładka</summary>
 <div class="actions">
@@ -880,10 +882,10 @@ return`<tr class="pal${it.mem?' mem':''}" data-i="${i}"><td style="width:10px"><
 <td><input class="n" type="number" min="0.1" step="any" data-k="l" value="${it.l}" placeholder="${ph[0]}"></td><td><input class="n" type="number" min="0.1" step="any" data-k="w" value="${it.w}" placeholder="${ph[1]}"></td><td><input class="n" type="number" min="0.1" step="any" data-k="h" value="${it.h}" placeholder="${ph[2]}"></td>
 <td><input class="n" type="number" min="0" step="any" data-k="kg" value="${it.kg}" placeholder="${kgPh(it)}"></td><td><input class="n" type="number" min="1" data-k="q" value="${it.q}" style="width:48px"></td>
 <td>${palMode==='custom'?`<select data-pk="1" title="Ułożenie na palecie">${opts.map(([k,t])=>`<option value="${k}"${k===cur?' selected':''}>${t}</option>`).join('')}</select>`:''}</td>
-<td><select data-ship="1" title="${it.ship==='paczka'&&pzTooLong(it)?'Za długie na paczkę (ponad 160 cm z opakowaniem) – pojedzie na palecie. Wybierz „paczka – dłuższa”, jeśli koniecznie w paczce.':'Paleta albo paczka kartonowa (do 30 kg, do 160 cm)'}" class="${it.ship==='paczka'&&pzTooLong(it)?'pkl':it.ship?'pk':''}"><option value="">paleta</option><option value="paczka"${it.ship==='paczka'?' selected':''}>paczka</option><option value="paczka+"${it.ship==='paczka+'?' selected':''}>paczka – dłuższa</option></select></td><td style="text-align:center"><input type="checkbox" class="fr" data-k="fragile" title="Delikatna – nic na niej"${it.fragile?' checked':''}></td>
-<td>${it.mem?'<span class="star" title="Wymiar/ustawienie zapamiętane z Twojej poprawki">★</span>':''}</td><td><button class="rm" data-rm="${i}" title="Usuń element">×</button></td></tr>${it.note?`<tr class="note"><td></td><td colspan="12">${esc(it.note)}</td></tr>`:''}`}
+<td style="text-align:center"><input type="checkbox" class="fr" data-k="fragile" title="Delikatna – nic na niej"${it.fragile?' checked':''}></td>
+<td>${it.mem?'<span class="star" title="Wymiar/ustawienie zapamiętane z Twojej poprawki">★</span>':''}</td><td><button class="rm" data-rm="${i}" title="Usuń element">×</button></td></tr>${it.note?`<tr class="note"><td></td><td colspan="11">${esc(it.note)}</td></tr>`:''}`}
 function renderItems(){if(mode==='uni'){$('items').innerHTML=itemCard(uni,0,true);$('addItem2').hidden=true;$('uniInfo').hidden=false}
-else{$('items').innerHTML=items.length?`<div style="overflow-x:auto"><table class="itbl"><tr><th></th><th>Nazwa</th><th>Rodzaj</th><th>Szer.</th><th>Gł.</th><th>Wys.</th><th>kg/szt</th><th>Szt.</th><th>Ułożenie</th><th>Wysyłka</th><th title="Delikatna">Del.</th><th></th><th></th></tr>${items.map((it,i)=>itemRow(it,i)).join('')}</table></div>`:'<p class="muted" style="margin:0 0 10px">Dodaj pierwszy mebel albo kliknij zamówienie na liście.</p>';$('addItem2').hidden=false;$('uniInfo').hidden=true}
+else{$('items').innerHTML=items.length?`<div style="overflow-x:auto"><table class="itbl"><tr><th></th><th>Nazwa</th><th>Rodzaj</th><th>Szer.</th><th>Gł.</th><th>Wys.</th><th>kg/szt</th><th>Szt.</th><th>Ułożenie</th><th title="Delikatna">Del.</th><th></th><th></th></tr>${items.map((it,i)=>itemRow(it,i)).join('')}</table></div>`:'<p class="muted" style="margin:0 0 10px">Dodaj pierwszy mebel albo kliknij zamówienie na liście.</p>';$('addItem2').hidden=false;$('uniInfo').hidden=true}
 {const m=$('memInfo');if(m)m.hidden=!items.some(x=>x.mem)}hint()}
 function hint(){if(mode==='uni'){$('itHint').textContent=uni.q?uni.q+' szt.':'ile się zmieści';return}const n=items.reduce((a,b)=>a+(+b.q||0),0),kg=items.reduce((a,b)=>a+(+b.q||0)*kgOf(b),0);$('itHint').textContent=n+' szt. · '+fmt(kg)+' kg'}
 const itemOf=row=>row.dataset.i==='u'?uni:items[+row.dataset.i];
@@ -1100,7 +1102,7 @@ const byDay={},pzDay={};rows.forEach(x=>{const k=String(x.b.due||'');(byDay[k]=b
 if(opt.pi==null&&!opt.pzOnly)Object.keys(byDay).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b)).forEach(dk=>{const RR=byDay[dk];const iso=/^\d{4}-\d\d-\d\d$/.test(dk);const dayName=iso?dowOf(dk).toUpperCase():'';const dayDate=iso?new Date(dk+'T00:00').toLocaleDateString('pl-PL'):dk;
 const grp={};RR.forEach(x=>{const d=x.r.dest||'PL',key=d+'|'+x.p.L+'|'+x.p.W;(grp[key]=grp[key]||{d,L:x.p.L,W:x.p.W,deck:x.p.deck,c:0,o:new Set()}).c++;grp[key].o.add(x.b.ord)});
 const G=Object.values(grp).sort((a,b)=>a.d.localeCompare(b.d)||b.L-a.L||b.W-a.W);
-const ex={};RR.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);/* HDF na paczki – na tej samej kartce co palety do wycięcia */const hg={};(pzDay[dk]||[]).forEach(x=>{(x.p.hdfs||[[x.p.hdf[0],x.p.hdf[1],1]]).forEach(([a,b,q])=>{const k=a+' × '+b;hg[k]=(hg[k]||0)+q})});const H=Object.entries(hg).sort((a,b)=>parseFloat(b[0])-parseFloat(a[0]));
+const ex={};RR.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);/* HDF na paczki – na tej samej kartce co palety do wycięcia */const hg={};(pzDay[dk]||[]).forEach(x=>{hdfList(x.p).forEach(({a,b,q})=>{const k=a+' × '+b;hg[k]=(hg[k]||0)+q})});const H=Object.entries(hg).sort((a,b)=>parseFloat(b[0])-parseFloat(a[0]));
 const EXTRA=(E.length?`<div class="lex">${E.map(([k,q])=>`<span>${k} cm – <b>${q}</b> szt.</span>`).join('')}</div>`:'')+(H.length?`<table class="lt lhdf" style="font-size:5.5mm"><tr><th>HDF na paczki</th><th></th><th>Szt.</th></tr>${H.map(([k,q])=>`<tr style="height:8mm"><td><b>${k}</b></td><td>3 mm</td><td><b>${q}</b></td></tr>`).join('')}</table>`:'');
 const CAP=14,PG=[];for(let i=0;i<G.length;i+=CAP*2)PG.push(G.slice(i,i+CAP*2));if(!PG.length)PG.push([]);
 PG.forEach((GG,pi)=>{const cols=GG.length>CAP?2:1,per=Math.ceil(GG.length/cols),rh=cols>1?7:Math.min(10,92/Math.max(per,1)),fs=rh*.66;
@@ -1541,7 +1543,7 @@ if(currentPlanId&&name!==currentPlanName)currentPlanId=null;const r=result;const
 if(ordK){const same=(savedDocs||[]).filter(d=>String((d.data()||{}).ord||'').trim()===ordK).sort((a,b)=>String(b.data().updatedAt||'').localeCompare(String(a.data().updatedAt||'')));
 if(same.length){if(!currentPlanId||!same.some(d=>d.id===currentPlanId))currentPlanId=same[0].id;dupOld=same.filter(d=>d.id!==currentPlanId)}}
 const upd=!!currentPlanId;
-const body={name,poseOv,ord:r.ord||'',cc:(batch.find(b=>String(b.ord)===String(r.ord||$('ordNo').value||''))||{}).cc||r.cc||'',due:r.due||'',mode:r.mode,custom:!!r.custom,cfg:r.cfg||null,st:r.st||'',alt:r.alt||[],dest:r.dest||'',P:r.P||null,items:r.items,pattern:r.pattern,unplaceable:r.unplaceable,shelf:shelfAll(r),pallets:r.pallets.map(({alts,__shd,...q})=>q),paczki:r.paczki||[],dedPal:r.dedPal||'',dedH:r.dedH||0,updatedAt:now,updatedBy:myId,updatedByName:myName,createdAt:now};
+const body={name,poseOv,ord:r.ord||'',cc:(batch.find(b=>String(b.ord)===String(r.ord||$('ordNo').value||''))||{}).cc||r.cc||'',due:r.due||'',mode:r.mode,custom:!!r.custom,cfg:r.cfg||null,st:r.st||'',alt:r.alt||[],dest:r.dest||'',P:r.P||null,items:r.items,pattern:r.pattern,unplaceable:r.unplaceable,shelf:shelfAll(r),pallets:r.pallets.map(({alts,__shd,...q})=>q),paczki:r.paczki||[],dedPal:r.dedPal||'',dedH:r.dedH||0,ship:r.ship||(r.odb?'odb':''),odb:!!r.odb,updatedAt:now,updatedBy:myId,updatedByName:myName,createdAt:now};
 $('save').disabled=true;try{if(upd){const old=(savedDocs||[]).find(d=>d.id===currentPlanId);if(old&&old.data().createdAt)body.createdAt=old.data().createdAt;await db.collection(P('stacks')).doc(currentPlanId).set(body)}else{const ref=await db.collection(P('stacks')).add(body);currentPlanId=ref.id}
 for(const d of dupOld){try{await db.collection(P('stacks')).doc(d.id).delete()}catch(e){console.warn('nie usunięto kopii',e)}}
 currentPlanName=name;sm.innerHTML=`<p class="msg info">${upd?'Zaktualizowano':'Zapisano nowy'} plan „${esc(name)}”. Aby zapisać kolejny, wpisz inną nazwę.</p>`}
@@ -1647,7 +1649,7 @@ for(const d of days){const D=P[d];if(!D)continue;const list=[];for(const o of D.
 const txt=`${any?'Druk dzienny z zapisanych: ':''}${log.join(' · ')||'Nic do druku.'}${noSave.length?` Niezapisane (pominięte): ${noSave.join(', ')} – przelicz i zapisz je najpierw.`:''}${gabs.length?' DO SPRAWDZENIA (gabaryt, nie wydrukowano): '+gabs.join(', ')+'.':''}`;
 $('planMsg').innerHTML=`<p class="msg ${noSave.length||gabs.length?'warn':'info'}">${esc(txt)}</p>`;planRender();return{txt,n,noSave,gabs}}
 /* zapisane plany: nie licz od nowa tego, co już zapisane po ostatniej zmianie pliku (ręczne poprawki zostają) */
-function resFromDoc(x){return{mode:x.mode||'mixed',custom:!!x.custom,cfg:x.cfg||null,P:x.P||null,st:x.st||'',alt:x.alt||[],dest:x.dest||'',items:x.items||[],pallets:x.pallets||[],paczki:x.paczki||[],dedPal:x.dedPal||'',dedH:x.dedH||0,shelf:x.shelf||[],unplaceable:x.unplaceable||[],pattern:x.pattern||null,ord:x.ord||'',due:x.due||'',at:x.updatedAt}}
+function resFromDoc(x){return{mode:x.mode||'mixed',custom:!!x.custom,cfg:x.cfg||null,P:x.P||null,st:x.st||'',alt:x.alt||[],dest:x.dest||'',items:x.items||[],pallets:x.pallets||[],paczki:x.paczki||[],dedPal:x.dedPal||'',dedH:x.dedH||0,ship:x.ship||'',odb:!!x.odb,shelf:x.shelf||[],unplaceable:x.unplaceable||[],pattern:x.pattern||null,ord:x.ord||'',due:x.due||'',at:x.updatedAt}}
 function attachSaved(mt){const by={};(savedDocs||[]).forEach(d=>{const x=d.data()||{};if(!x.ord)return;const t=new Date(x.updatedAt||0).getTime();const k=String(x.ord);if(!by[k]||t>by[k].t)by[k]={id:d.id,x,t}});
 batch.forEach(b=>{const s=by[String(b.ord)];if(!s)return;b.planId=s.id;b.planName=s.x.name||'';const fm=mt&&mt[b.file]||0;if(s.t>fm&&s.x.pallets&&s.x.pallets.length){b.res=resFromDoc(s.x);b.fromSave=true;b.saved=true;b.st=`${b.res.pallets.length} pal. · z zapisu`;b.cls='ok'}})}
 async function planRun(dates,opt){opt=opt||{};const P=planAll(),msgEl=$('planMsg');const ent=[];const ded=[];dates.forEach(d=>((P[d]||{}).orders||[]).forEach(o=>{if(isDedic(o))ded.push(o.ord);if(!skipAuto(o))ent.push({...o,date:d})}));
@@ -1786,7 +1788,7 @@ if(b.onSnapshot)metaUns.push(b.onSnapshot(d=>{DIMS={...DIMS,...(d.data()||{})};t
 /* pamięć ręcznych poprawek mebla: nazwa + wymiar z pliku → Twój wymiar, rodzaj i ułożenie */
 const memNorm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function memKey(it){const o=it.o0||{};return memNorm(it.n)+'|'+[o.l,o.w,o.h].map(v=>v===''||v==null?'':+v).join('x')}
-function memApply(list){(list||[]).forEach(it=>{if(!it.o0)it.o0={l:it.l,w:it.w,h:it.h};const m=DIMS[memKey(it)];if(m){['l','w','h','kg','t','pose'].forEach(k=>{if(m[k]!=null&&m[k]!=='')it[k]=m[k]});if(m.pose==='')it.pose='';it.kit=!!m.kit;if(m.ship!=null)it.ship=m.ship;it.mem=true}})}
+function memApply(list){(list||[]).forEach(it=>{if(!it.o0)it.o0={l:it.l,w:it.w,h:it.h};const m=DIMS[memKey(it)];if(m){['l','w','h','kg','t','pose'].forEach(k=>{if(m[k]!=null&&m[k]!=='')it[k]=m[k]});if(m.pose==='')it.pose='';it.kit=!!m.kit;it.mem=true}})}
 function memRec(it){if(!it||!memNorm(it.n))return;if(!it.o0)it.o0={l:it.l,w:it.w,h:it.h};const v={l:it.l,w:it.w,h:it.h,kg:it.kg,t:it.t,kit:!!it.kit,pose:it.pose||'',ship:it.ship||'',at:Date.now()};const k=memKey(it);DIMS[k]=v;it.mem=true;
 try{localStorage.setItem('gds-dims',JSON.stringify(DIMS))}catch(e){}const r=metaRef('_dims');if(r&&r.set)r.set({[k]:v},{merge:true}).catch(()=>{});const m=$('memInfo');if(m)m.hidden=false;
 const row=[...document.querySelectorAll('#items tr.pal')].find(x=>items[+x.dataset.i]===it);if(row){row.classList.add('mem');const c=row.children[10];if(c&&!c.innerHTML)c.innerHTML='<span class="star" title="Zapamiętane">★</span>'}}
@@ -1815,7 +1817,7 @@ const byNum=(a,b)=>(+a.ord||0)-(+b.ord||0)||String(a.ord).localeCompare(String(b
 const groups={};act.forEach(e=>{const k=!e.due?'~':e.due<today?'<':e.due;(groups[k]=groups[k]||[]).push(e)});
 const keys=Object.keys(groups).sort((a,b)=>a==='<'?-1:b==='<'?1:a==='~'?1:b==='~'?-1:a.localeCompare(b));
 const row=e=>{const nPz=((e.b&&e.b.res&&e.b.res.paczki)||(e.doc&&e.doc.data().paczki)||[]).length,ps=entPals(e),bad=entBad(e,R),pr=PR[e.ord],ded=e.plan&&isDedic(e.plan),hold=e.plan&&/wstrzym/i.test(e.plan.status||'');
-const unsaved=e.b&&e.b.res&&!e.b.saved&&!e.b.fromSave,wt=e.b&&e.b.wait;const pt=ded?'<span class="muted">transport dedykowany – ręcznie</span>':hold?'<span class="muted">wstrzymane</span>':(ps&&ps.length)||nPz?(ps||[]).slice(0,4).map(p=>p.L+'×'+p.W).join(' · ')+((ps||[]).length>4?` +${ps.length-4}`:'')+(nPz?`${ps&&ps.length?' · ':''}📦 ${nPz} pacz.`:''):'<span class="muted">nie policzone</span>';
+const unsaved=e.b&&e.b.res&&!e.b.saved&&!e.b.fromSave,wt=e.b&&e.b.wait,odb=(e.b&&e.b.res&&e.b.res.odb)||(e.doc&&e.doc.data().odb);const pt=odb?'<span style="color:var(--tx2)">🚶 odbiór osobisty</span>':ded?'<span class="muted">transport dedykowany – ręcznie</span>':hold?'<span class="muted">wstrzymane</span>':(ps&&ps.length)||nPz?(ps||[]).slice(0,4).map(p=>p.L+'×'+p.W).join(' · ')+((ps||[]).length>4?` +${ps.length-4}`:'')+(nPz?`${ps&&ps.length?' · ':''}📦 ${nPz} pacz.`:''):'<span class="muted">nie policzone</span>';
 return`<tr data-o="${esc(e.ord)}" class="${e.ord===boardSel?'on':''}${bad?' bad':''}"><td class="n">${esc(e.ord)}</td><td><span class="dst ${e.dest}" title="${esc((CCN[e.cc]||'kraj nieznany')+' – pakowanie: '+({PL:'Polska',ES:'Europa',US:'Świat'}[e.dest]||''))}">${e.cc||({ES:'EU',US:'ŚW'}[e.dest]||e.dest)}</span></td><td class="p">${pt}${bad?' <span class="tag r">sprawdź</span>':''}${unsaved?' <span class="tag w">niezapisane</span>':''}${wt&&!e.doc?' <span class="tag w" title="Lada (Modern / reprezentacyjna) – w pliku nie ma jeszcze rozkroju. Program policzy, gdy plik zostanie uzupełniony.">⏳ czeka na rozkrój</span>':''}${moved[e.ord]?` <span class="tag w" title="przeniesione w nowym planie">z ${sdow(moved[e.ord])}</span>`:''}${e.manual?' <span class="tag" title="data wysyłki zmieniona ręcznie">📅 ręcznie</span>':''}</td>
 <td class="c"><span class="ck a${e.doc?' y':''}" title="${e.doc?'Rozpisane i zapisane':'Nie zapisane'}">${e.doc?'✓':''}</span></td><td class="c"><button class="ck${pr?' y':''}" data-ckd="${esc(e.ord)}" title="${pr?'Wydrukowane '+new Date(pr.at).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'})+' – kliknij, aby odznaczyć':'Nie drukowane – kliknij, aby oznaczyć ręcznie'}">${pr?'✓':''}</button></td><td class="c"><button class="ck${W[e.ord]?' y':''}" data-ckw="${esc(e.ord)}" title="${W[e.ord]?'Wydane – kliknij, aby cofnąć':'Oznacz jako wydane (trafi do archiwum)'}">${W[e.ord]?'✓':''}</button></td></tr>`};
 const tbl=L=>`<table class="otb"><tr><th>Nr</th><th></th><th>Palety</th><th class="c">R</th><th class="c">D</th><th class="c">W</th></tr>${L.sort(byNum).map(row).join('')}</table>`;
@@ -1895,12 +1897,13 @@ const PZ={max:30,hc:2,hdf:0.3,karton:2,maxL:160};/* karton: ok. 2 cm na każdym 
 /* paczka: maks. 160 cm długości z opakowaniem; dłuższa tylko, gdy pozwolisz („paczka – dłuższa niż 160”) */
 const pzTooLong=it=>Math.max(+it.l||0,+it.w||0,isFlat(it)?0:(+it.h||0))+2*PZ.hc+PZ.karton>PZ.maxL;
 function shipPz(it){return it.ship==='paczka+'||(it.ship==='paczka'&&!pzTooLong(it))}
+const hdfList=p=>(p.hdfs||[{a:p.hdf[0],b:p.hdf[1],q:1}]).map(h=>Array.isArray(h)?{a:h[0],b:h[1],q:h[2]}:h);
 function packParcels(list){const units=[],out=[],tooHeavy=[];
 list.forEach((it,i)=>{if(!shipPz(it))return;const q=Math.round(+it.q||0),l=+it.l,w=+it.w,h=+it.h;if(!(q>0&&l>0&&w>0&&h>0))return;const kg=kgOf(it)||0,nm=it.n||('Pozycja '+(i+1));
  for(let k=0;k<q;k++)units.push({g:i,n:nm,flat:isFlat(it),l:Math.max(l,w),w:Math.min(l,w),h,kg})});
 const packKg=(L,W)=>r1(L*W*(0.000255+0.0002)+0.4);/* HDF 3 mm + tektura + plaster */
 const mk=(base,cont,hh)=>{const iH=r1((hh!=null?hh:cont.reduce((a,c)=>a+c.h,0))+2*PZ.hc),iL=r1(base.l+2*PZ.hc),iW=r1(base.w+2*PZ.hc),L=r1(iL+PZ.karton),W=r1(iW+PZ.karton),H=Math.ceil(((hh!=null?hh:cont.reduce((a,c)=>a+c.h,0))+2*PZ.hc+PZ.hdf+PZ.karton)*2)/2;const kg=r1(cont.reduce((a,c)=>a+c.kg,0)+packKg(L,W));
- const cn={};cont.forEach(c=>cn[c.n]=(cn[c.n]||0)+1);return{L,W,H,kg,hdf:[iL,iW],hdfs:[[iL+2,iW+2,2],[iW+2,iH+2,2],[iL+2,iH+2,2]].map(([a,b,q])=>[Math.ceil(a-.05),Math.ceil(b-.05),q]).map(([a,b,q])=>[Math.max(a,b),Math.min(a,b),q]),cont:Object.entries(cn).map(([n,c])=>({n,c})),over:kg>PZ.max+0.05}};
+ const cn={};cont.forEach(c=>cn[c.n]=(cn[c.n]||0)+1);return{L,W,H,kg,hdf:[iL,iW],hdfs:[[iL+2,iW+2,2],[iW+2,iH+2,2],[iL+2,iH+2,2]].map(([a,b,q])=>[Math.ceil(a-.05),Math.ceil(b-.05),q]).map(([a,b,q])=>({a:Math.max(a,b),b:Math.min(a,b),q})),cont:Object.entries(cn).map(([n,c])=>({n,c})),over:kg>PZ.max+0.05}};
 /* meble złożone/niezłożone – każda sztuka osobno (nie da się ich podzielić) */
 units.filter(u=>!u.flat).forEach(u=>{const p=mk(u,[u]);out.push(p)});
 /* formatki: od największej; w paczce warstwami – wąskie kładziemy obok siebie, brakujący wymiar uzupełnia plaster miodu */
@@ -1918,11 +1921,11 @@ out.forEach((p,k)=>{p.no=k+1});return out}
  const pal=items.some(it=>!shipPz(it));if(pal){await _calc.apply(this,arguments);if(!result)return}
  else{const C=custCfg();result={mode:'mixed',custom:true,cfg:C,dest:C.dest,items:items.map(x=>({...x})),pallets:[],unplaceable:[],shelf:[],alt:[],st:'',P:null,pattern:null};curPal=0}
  result.paczki=packParcels(items);if(!result.ord)result.ord=$('ordNo').value||'';showResult();syncBatch&&syncBatch()}}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='pzLong'){items.forEach(it=>{if(it.ship==='paczka'&&pzTooLong(it))it.ship='paczka+'});calculate()}});
 function pzRender(){const el=$('pzCard');if(!el)return;const r=result,P=r&&r.paczki||[];const lg=items.filter(it=>it.ship==='paczka'&&pzTooLong(it));if(!P.length&&!lg.length){el.hidden=true;return}el.hidden=false;const kg=P.reduce((a,p)=>a+p.kg,0),ov=P.filter(p=>p.over).length;
 $('pzCnt').textContent=`· ${P.length} · ${fmt(kg)} kg${ov?' · '+ov+' za ciężkie':''}`;
-$('pzList').innerHTML=`<table class="otb"><tr><th>Paczka</th><th>Wymiar (cm)</th><th>Waga</th><th>Zawartość</th><th>HDF</th></tr>${P.map(p=>`<tr class="${p.over?'bad':''}"><td class="n">${p.no}/${P.length}</td><td><b>${p.L} × ${p.W} × ${p.H}</b></td><td>${fmt(p.kg)} kg${p.over?' <span class="tag r">ponad 30 kg</span>':''}</td><td style="font-size:12.5px">${p.cont.map(c=>esc(c.n)+(c.c>1?' ×'+c.c:'')).join(', ')}</td><td style="white-space:nowrap">${(p.hdfs||[[p.hdf[0],p.hdf[1],1]]).map(([a,b,q])=>a+'×'+b+' ×'+q).join('<br>')}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:12px">Formatki warstwami, wąskie obok siebie; plaster miodu 2 cm z każdej strony i w pustych miejscach, HDF na wszystkie 6 ścian (wymiar wnętrza +2 cm), karton +2 cm na każdym wymiarze.${ov?' Paczki ponad 30 kg to meble, których nie da się podzielić – rozważ paletę.':''}</p>${lg.length?`<p class="msg warn" style="margin:8px 0 0">Za długie na paczkę (ponad ${PZ.maxL} cm z opakowaniem) – jadą na palecie: ${lg.map(it=>esc(it.n||'?')+' '+Math.max(+it.l,+it.w)+' cm').join(', ')}. Jeśli mają koniecznie iść w paczce, ustaw „paczka – dłuższa”.</p>`:''}`}
+$('pzList').innerHTML=`<table class="otb"><tr><th>Paczka</th><th>Wymiar (cm)</th><th>Waga</th><th>Zawartość</th><th>HDF</th></tr>${P.map(p=>`<tr class="${p.over?'bad':''}"><td class="n">${p.no}/${P.length}</td><td><b>${p.L} × ${p.W} × ${p.H}</b></td><td>${fmt(p.kg)} kg${p.over?' <span class="tag r">ponad 30 kg</span>':''}</td><td style="font-size:12.5px">${p.cont.map(c=>esc(c.n)+(c.c>1?' ×'+c.c:'')).join(', ')}</td><td style="white-space:nowrap">${hdfList(p).map(({a,b,q})=>a+'×'+b+' ×'+q).join('<br>')}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:12px">Formatki warstwami, wąskie obok siebie; plaster miodu 2 cm z każdej strony i w pustych miejscach, HDF na wszystkie 6 ścian (wymiar wnętrza +2 cm), karton +2 cm na każdym wymiarze.${ov?' Paczki ponad 30 kg to meble, których nie da się podzielić – rozważ paletę.':''}</p>${lg.length?`<p class="msg warn" style="margin:8px 0 0">Za długie na paczkę (ponad ${PZ.maxL} cm z opakowaniem) – jadą na palecie: ${lg.map(it=>esc(it.n||'?')+' '+Math.max(+it.l,+it.w)+' cm').join(', ')}. </p><button class="btn sm" id="pzLong" style="margin-top:6px">📦 Pozwól dłuższe – też w paczce</button>`:''}`}
 {const _sr=showResult;showResult=function(){if(result&&!result.pallets.length){/* same paczki – bez widoku palet */$('resBox').hidden=true;palStrip();pzRender();const o=String((result&&result.ord)||$('ordNo').value||'');if(o&&o!==boardSel){boardSel=o}boardRender();return}_sr.apply(this,arguments);pzRender()}}
-$('pzAll').onclick=()=>{const all=items.length&&items.every(it=>it.ship==='paczka');items.forEach(it=>{it.ship=all?'':'paczka';memRec(it)});renderItems();if(result)calculate();$('pzAll').textContent=all?'📦 Wszystko w paczkach':'🎁 Wszystko na palecie'};
 $('pzPrint').onclick=()=>{if(!result||!(result.paczki||[]).length)return;printLabels([{ord:$('ordNo').value||'—',due:$('ordDate').value||'',res:result}],{force:true,noMark:true,pzOnly:true})};
 
 /* wysokie blaty stawiane pionowo: do 180 cm → paleta min. 80×60, dłuższe (np. 200×60) → min. 100×80 i przeciwwaga */
@@ -1947,6 +1950,29 @@ m.innerHTML=left?`<p class="msg warn">Nie zmieściło się ${left} el. – leż�
 $('dedGo').onclick=()=>dedPack();
 /* przy zamówieniu z transportem dedykowanym otwórz pole od razu */
 {const _ob2=openBatch;openBatch=function(i){_ob2.apply(this,arguments);const b=batch[i];const pe=b&&boardData().find(e=>e.ord===String(b.ord));const ded=!!(pe&&pe.plan&&isDedic(pe.plan));$('dedBox').open=ded||!!(b&&b.res&&b.res.dedPal);$('dedPal').value=(b&&b.res&&b.res.dedPal)||'';$('dedH').value=(b&&b.res&&b.res.dedH)||240;$('dedMsg').innerHTML=ded?'<p class="msg warn">To zamówienie ma transport dedykowany – wpisz palety, które jadą.</p>':''}}
+
+/* ===================== SPOSÓB WYSYŁKI ZAMÓWIENIA: paleta / paczka / odbiór osobisty ===================== */
+let shipMode='pal';
+function shipUI(){document.querySelectorAll('#shipSeg [data-sm]').forEach(b=>b.classList.toggle('on',b.dataset.sm===shipMode));const odb=shipMode==='odb';
+ $('goTxt').textContent=mode==='uni'?'Policz kartony na palecie':shipMode==='pz'?'Ułóż w paczce':'Ułóż na palecie';$('goWrap').hidden=odb;
+ const hasPal=result&&result.pallets&&result.pallets.length;$('palCard').hidden=odb||(shipMode==='pz'&&!hasPal);if(odb){$('pzCard').hidden=true;$('resBox').hidden=true}
+ $('odbNote').hidden=!odb}
+function setShip(m,recalc){shipMode=m;items.forEach(it=>{if(m==='pz')it.ship=it.ship==='paczka+'?'paczka+':'paczka';else it.ship=''});
+ const b=batch.find(x=>x.on);if(b)b.ship=m;
+ if(m==='odb'){result={mode:'mixed',custom:true,odb:true,ship:'odb',cfg:result&&result.cfg||{},dest:dest,items:items.map(x=>({...x})),pallets:[],paczki:[],unplaceable:[],shelf:[],ord:$('ordNo').value||''};if(b){b.res=result;b.saved=false;b.st='🚶 odbiór osobisty';b.cls='ok'}palStrip();boardRender()}
+ else if(recalc&&items.some(it=>+it.l>0)){if(result&&result.odb)result=null;calculate()}
+ shipUI()}
+$('shipSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b||b.dataset.sm===shipMode)return;setShip(b.dataset.sm,true)});
+/* liczenie: odbiór osobisty nic nie układa */
+{const _c3=calculate;calculate=async function(){if(shipMode==='odb'){setShip('odb');return}await _c3.apply(this,arguments);if(result)result.ship=shipMode;shipUI()}}
+/* po otwarciu zamówienia ustaw przełącznik wg zapisu */
+function shipFrom(r,b){const m=(r&&r.ship)||(b&&b.ship)||(r&&r.odb?'odb':'')||(items.length&&items.every(it=>it.ship==='paczka'||it.ship==='paczka+')?'pz':'pal');shipMode=m;shipUI()}
+{const _ob3=openBatch;openBatch=function(i){_ob3.apply(this,arguments);const b=batch[i];shipFrom(b&&b.res,b)}}
+{const _lp=loadPlan;loadPlan=function(x,id){_lp.apply(this,arguments);shipFrom(result,null)}}
+{const _sr2=showResult;showResult=function(){_sr2.apply(this,arguments);shipUI()}}
+
+/* po ręcznym zapisie oznacz zamówienie na liście jako zapisane */
+{const _sp=savePlan;savePlan=async function(){await _sp.apply(this,arguments);if(/msg info/.test($('saveMsg').innerHTML)){const o=String($('ordNo').value||'').trim();batch.forEach(b=>{if(String(b.ord)===o){b.saved=true;b.res=result}});boardRender()}};$('save').onclick=()=>savePlan()}
 
 const P=sub=>multi&&cid?`companies/${cid}/${sub}`:sub;
 const myMail=()=>String(myName||'').toLowerCase();
