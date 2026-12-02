@@ -159,6 +159,7 @@ body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 6
 .ctbl td.cc{text-align:center}.ctbl td.cc input{width:20px;height:20px}.cdot{display:inline-flex;width:24px;height:24px;border-radius:6px;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0b111b}
 .ctbl .del{position:static;background:none;border:none;color:var(--tx3);font-size:22px;cursor:pointer}
 @media(min-width:1400px){.app:not(.wide) .grid{grid-template-columns:minmax(520px,560px) 1fr}}
+.planedit .plp{cursor:grab}.planedit text{pointer-events:none}.planedit .plp:hover{stroke-width:3}
 </style>
 </head>
 <body>
@@ -404,6 +405,30 @@ for(const[l,w]of[[JACK.w,JACK.l],[JACK.l,JACK.w]]){if(w>VW)continue;const x=Lp-l
 {const _pf=packFor;packFor=async function(list,gap,VW){const lay=await _pf.apply(this,arguments);if(lay&&jackOn())lay.jack=placeJack(lay,VW,gap);return lay}}
 {const _ev=evalOpt;evalOpt=function(v,lay,kg,o){const r=_ev.apply(this,arguments);if(lay&&lay.jack){r.jack=lay.jack;r.length=Math.max(r.length,lay.jack.x+lay.jack.l);r.fitL=r.length<=r.Lmax;r.ok=r.fitL&&r.fitP}return r}}
 
+
+/* ---------- RĘCZNE PRZESTAWIANIE PALET NA AUCIE ---------- */
+let planEditOn=false;
+function planRecalc(o){const ends=o.lay.map(p=>p.x+p.l);if(o.jack)ends.push(o.jack.x+o.jack.l);o.length=Math.round(Math.max(0,...ends));o.fitL=o.length<=o.Lmax;o.ok=o.fitL&&o.fitP;o.manual=true}
+function planHit(o,obj,x,y,l,w){const g=(result&&result.cfg&&result.cfg.gap)||0;const all=[...o.lay.map((p,i)=>({p,k:i})),...(o.jack?[{p:o.jack,k:'jack'}]:[])];return all.some(({p,k})=>p!==obj&&x<p.x+p.l&&x+l>p.x&&y<p.y+p.w&&y+w>p.y)}
+function planBind(){const box=$('plan');if(!box)return;const svg=box.querySelector('svg');if(!svg)return;const r=result,o=r.opts[r.sel],v=o.veh;
+ const S=+svg.dataset.s,vert=svg.dataset.vert==='1',cab=+svg.dataset.cab,pad=+svg.dataset.pad;
+ const toV=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return vert?{x:(q.y-cab-10)/S,y:(q.x-pad)/S}:{x:(q.x-cab-10)/S,y:(q.y-pad)/S}};
+ svg.style.touchAction=planEditOn?'none':'';svg.classList.toggle('planedit',planEditOn);if(!planEditOn)return;
+ let drag=null,lastTap=0;
+ const objOf=el=>{const k=el.dataset.pi;return k==='jack'?o.jack:o.lay[+k]};
+ const rot=obj=>{const nl=obj.w,nw=obj.l;let ny=Math.min(obj.y,v.W-nw);if(ny<0)return false;if(planHit(o,obj,obj.x,ny,nl,nw))return false;obj.l=nl;obj.w=nw;obj.y=ny;return true};
+ svg.addEventListener('pointerdown',ev=>{const el=ev.target.closest('.plp');if(!el)return;ev.preventDefault();const obj=objOf(el);const now=Date.now();
+  if(now-lastTap<350&&drag===null&&el.dataset.pi===svg.dataset.lastpi){if(!rot(obj))flash('Brak miejsca na obrót');planRecalc(o);showResult();return}lastTap=now;svg.dataset.lastpi=el.dataset.pi;
+  const p0=toV(ev);drag={obj,el,dx:p0.x-obj.x,dy:p0.y-obj.y,ox:obj.x,oy:obj.y};try{svg.setPointerCapture(ev.pointerId)}catch(x){}});
+ svg.addEventListener('pointermove',ev=>{if(!drag)return;const p=toV(ev);let x=Math.round((p.x-drag.dx)/5)*5,y=Math.round((p.y-drag.dy)/5)*5;x=Math.max(0,x);y=Math.max(0,Math.min(v.W-drag.obj.w,y));
+  const q=vert?{x:pad+y*S,y:cab+10+x*S}:{x:cab+10+x*S,y:pad+y*S};drag.el.setAttribute('x',q.x+1.5);drag.el.setAttribute('y',q.y+1.5);drag.nx=x;drag.ny=y;drag.el.style.opacity=planHit(o,drag.obj,x,y,drag.obj.l,drag.obj.w)?.35:.9});
+ svg.addEventListener('pointerup',ev=>{if(!drag)return;const d=drag;drag=null;if(d.nx==null){return}
+  if(planHit(o,d.obj,d.nx,d.ny,d.obj.l,d.obj.w)){flash('Tu nie da się postawić – nachodzi na inną paletę');showResult();return}
+  d.obj.x=d.nx;d.obj.y=d.ny;if(d.obj!==o.jack)d.obj.front=false;planRecalc(o);showResult()})}
+function flash(t){const h=$('planEditHint');if(!h)return;const old=h.textContent;h.textContent='⚠ '+t;h.style.color='var(--bad)';setTimeout(()=>{h.textContent=old;h.style.color=''},1800)}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='planEdit'){planEditOn=!planEditOn;showResult()}});
+{const _sr=showResult;showResult=function(){_sr.apply(this,arguments);const b=$('planEdit');if(b){b.textContent=planEditOn?'✓ Gotowe':'✋ Przestawiaj ręcznie';b.classList.toggle('or',planEditOn);$('planEditHint').hidden=!planEditOn}planBind()}}
+
 $('go').onclick=calculate;
 
 /* ---------- DRAW ---------- */
@@ -415,18 +440,18 @@ const T=vert?(x,y,l,w)=>({x:pad+y*S,y:cab+10+x*S,pw:w*S,ph:l*S}):(x,y,l,w)=>({x:
 const box=T(0,0,Ldraw,v.W),tr=T(0,0,v.L,v.W);const VW=vert?box.x+box.pw+40:box.x+box.pw+80,VH=vert?box.y+box.ph+14:box.y+box.ph+16;
 const order=lay.map((p,i)=>i).sort((a,b)=>lay[a].x-lay[b].x||lay[a].y-lay[b].y);const num={};order.forEach((i,k)=>num[i]=k+1);
 if(printing)forExport=true;const ink=forExport?'#111':'var(--tx)',ink2=forExport?'#555':'var(--tx2)',bg=forExport?'#fff':'var(--card)';
-let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${VH}" width="${forExport&&!printing?VW*2:'100%'}" ${forExport&&!printing?`height="${VH*2}"`:''} style="display:block;margin:0 auto;max-width:${vert?VW+'px':'100%'}" role="img" aria-label="Plan ustawienia, widok z góry"><rect width="${VW}" height="${VH}" fill="${forExport?'#fff':'none'}"/>`;
+let s=`<svg xmlns="http://www.w3.org/2000/svg" data-s="${S}" data-vert="${vert?1:0}" data-cab="${cab}" data-pad="${pad}" viewBox="0 0 ${VW} ${VH}" width="${forExport&&!printing?VW*2:'100%'}" ${forExport&&!printing?`height="${VH*2}"`:''} style="display:block;margin:0 auto;max-width:${vert?VW+'px':'100%'}" role="img" aria-label="Plan ustawienia, widok z góry"><rect width="${VW}" height="${VH}" fill="${forExport?'#fff':'none'}"/>`;
 if(vert)s+=`<path d="M${tr.x+10} ${cab+6}V18q0-14 14-14h${tr.pw-48}q14 0 14 14V${cab+6}z" fill="#dfe3e9" stroke="#8d97a6"/><rect x="${tr.x+22}" y="10" width="${tr.pw-44}" height="${cab-26}" rx="4" fill="#5b6b80"/>`;
 else s+=`<path d="M${cab+6} ${tr.y+10}H18q-14 0-14 14v${tr.ph-48}q0 14 14 14H${cab+6}z" fill="#dfe3e9" stroke="#8d97a6"/><rect x="10" y="${tr.y+22}" width="${cab-26}" height="${tr.ph-44}" rx="4" fill="#5b6b80"/>`;
 s+=`<rect x="${tr.x}" y="${tr.y}" width="${tr.pw}" height="${tr.ph}" fill="${bg}" stroke="#c7ced8" stroke-width="2.5"/>`;
 if(o.length>v.L){const q=T(v.L,0,o.length-v.L,v.W);s+=`<rect x="${q.x}" y="${q.y}" width="${q.pw}" height="${q.ph}" fill="rgba(255,90,90,.15)" stroke="#ff7b7b" stroke-dasharray="5 4"/>`}
 else if(o.Lmax<v.L){const q=T(o.Lmax,0,v.L-o.Lmax,v.W);s+=`<rect x="${q.x}" y="${q.y}" width="${q.pw}" height="${q.ph}" fill="none" stroke="#ffbf5e" stroke-dasharray="4 4"/>`}
 lay.forEach((p,i)=>{const c=COLORS[p.g%COLORS.length];const q=T(p.x,p.y,p.l,p.w);const it=r.items[p.g];const fill=forExport?c[0]+'55':c[1],st=c[0],tx=forExport?'#111':c[0];
-s+=`<rect x="${q.x+1.5}" y="${q.y+1.5}" width="${Math.max(1,q.pw-3)}" height="${Math.max(1,q.ph-3)}" rx="3" fill="${fill}" stroke="${st}" stroke-width="1.6"/>`;
+s+=`<rect data-pi="${i}" class="plp" x="${q.x+1.5}" y="${q.y+1.5}" width="${Math.max(1,q.pw-3)}" height="${Math.max(1,q.ph-3)}" rx="3" fill="${fill}" stroke="${st}" stroke-width="1.6"/>`;
 const cx=q.x+q.pw/2,cy=q.y+q.ph/2,mn=Math.min(q.pw,q.ph);const fN=Math.max(11,Math.min(22,mn/3)),fL=Math.max(9,Math.min(12,mn/5.5));
 s+=`<text x="${cx}" y="${cy+(mn>58?-2:fN/3)}" text-anchor="middle" font-size="${fN}" font-weight="800" fill="${tx}">${num[i]}</text>`;
 if(mn>58)s+=`<text x="${cx}" y="${cy+fL+6}" text-anchor="middle" font-size="${fL}" fill="${tx}" opacity=".85">${it.l}×${it.w}</text>`});
-if(o.jack){const j=o.jack,q=T(j.x,j.y,j.l,j.w),cx=q.x+q.pw/2,cy=q.y+q.ph/2;s+=`<rect x="${q.x+1.5}" y="${q.y+1.5}" width="${Math.max(1,q.pw-3)}" height="${Math.max(1,q.ph-3)}" rx="3" fill="${forExport?'#ddd':'#2b3446'}" stroke="#8d97a6" stroke-width="1.6" stroke-dasharray="5 3"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${Math.max(9,Math.min(12,Math.min(q.pw,q.ph)/4.5))}" font-weight="700" fill="${forExport?'#111':'#c7ced8'}">paleciak</text>`}
+if(o.jack){const j=o.jack,q=T(j.x,j.y,j.l,j.w),cx=q.x+q.pw/2,cy=q.y+q.ph/2;s+=`<rect data-pi="jack" class="plp" x="${q.x+1.5}" y="${q.y+1.5}" width="${Math.max(1,q.pw-3)}" height="${Math.max(1,q.ph-3)}" rx="3" fill="${forExport?'#ddd':'#2b3446'}" stroke="#8d97a6" stroke-width="1.6" stroke-dasharray="5 3"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${Math.max(9,Math.min(12,Math.min(q.pw,q.ph)/4.5))}" font-weight="700" fill="${forExport?'#111':'#c7ced8'}">paleciak</text>`}
 const A='stroke="'+ink2+'" stroke-width="1.2"';
 if(vert){const x=tr.x+tr.pw+16;s+=`<path d="M${x} ${tr.y}V${tr.y+tr.ph}M${x-5} ${tr.y}h10M${x-5} ${tr.y+tr.ph}h10" ${A}/><text x="${x+6}" y="${tr.y+tr.ph/2}" font-size="13" fill="${ink}" font-weight="700" transform="rotate(90 ${x+6} ${tr.y+tr.ph/2})" text-anchor="middle">${m2(v.L)} m</text>`;
 s+=`<path d="M${tr.x} ${cab+5}" />`;}
@@ -447,7 +472,7 @@ $('recCard').innerHTML=`<div class="bar"><span class="ck"><svg width="14" height
 <div><span>Zajęta długość</span><b style="${o.fitL?'':'color:var(--bad)'}">${o.length} cm${free?` (wolne ${free} cm)`:''}</b></div>
 ${kg?`<div><span>Środek ciężkości${r.wMode==='total'?' (szac.)':''}</span><b>${Math.round(cg)} cm od kabiny</b></div>`:''}
 <div style="display:block;border:none"><span style="display:flex;justify-content:space-between"><span>Wykorzystanie podłogi</span><b style="color:var(--tx)">${o.ok||o.useA<=100?o.useA+'%':'brak miejsca'}</b></span><div class="meter"><i style="width:${Math.min(100,o.useA)}%;background:${o.ok?'var(--ok)':'var(--bad)'}"></i></div></div></div></div>
-<div class="planbox"><h4>Plan ustawienia – widok z góry (2D)</h4><div id="plan">${drawPlan(r,o,isVert())}</div><p class="muted" style="margin:8px 0 0">Numery = kolejność ustawiania od kabiny.${o.lay.some(p=>p.front)?' Palety „przy kabinie” stoją z przodu, wyśrodkowane.':''}</p></div>`;
+<div class="planbox"><h4>Plan ustawienia – widok z góry (2D) <button class="btn sm" id="planEdit" style="margin-left:8px">✋ Przestawiaj ręcznie</button></h4><p class="muted" id="planEditHint" hidden style="margin:0 0 6px;font-size:13px">Przeciągnij paletę w inne miejsce, dwuklik/dwutap = obrót o 90°. Palety nie mogą na siebie nachodzić ani wystawać za burtę.</p><div id="plan">${drawPlan(r,o,isVert())}</div><p class="muted" style="margin:8px 0 0">Numery = kolejność ustawiania od kabiny.${o.lay.some(p=>p.front)?' Palety „przy kabinie” stoją z przodu, wyśrodkowane.':''}</p></div>`;
 const others=r.opts.map((x,i)=>({x,i})).filter(z=>r.mode==='pick'||z.i!==r.sel);
 $('othersCard').hidden=r.mode==='have'||!others.length;$('othersHint').textContent=r.mode==='pick'?`sprawdzono ${r.opts.length}`:'';
 $('others').innerHTML=others.map(({x,i})=>{const lab=x.status==='best'?'Najlepszy':x.status==='ok'?'Możliwy, ale nieoptymalny':(!x.fitP&&x.fitL?'Za ciężki':'Za mały');const col=x.status==='best'?'var(--ok)':x.status==='ok'?'var(--warn)':'var(--bad)';
