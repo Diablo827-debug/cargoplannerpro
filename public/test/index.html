@@ -978,7 +978,7 @@ function modernFromRozkroj(sheets){const rs=(sheets||[]).find(x=>/rozkr/i.test(x
 const isHead=r=>C(r,0)&&/^szeroko/i.test(C(r+1,0));
 for(let r=0;r<R.length-2;r++){if(!isHead(r))continue;
  /* KONTENEREK 1A/1B/1C/2A… z rozkroju → mebel złożony o wymiarach z rozkroju */
- if(/^kontenerek\b/i.test(C(r,0))){const kw=N(r+2,0),kd=N(r+2,1),kh=N(r+2,2),kq=N(r+2,3)>0?Math.round(N(r+2,3)):1;if(kw>0&&kd>0&&kh>0){const nm=C(r,0).replace(/\s+/g,' ').trim();out.push({n:nm.charAt(0)+nm.slice(1).toLowerCase().replace(/\b(\d+\s*[a-z])\b/i,m=>m.toUpperCase()),t:'solid',l:r1(kw),w:r1(kd),h:r1(kh),kg:Math.max(20,Math.min(40,Math.round(kw*kd*kh/172800*30))),q:kq,fragile:false,side:false,note:'Wymiary z rozkroju',rz:true,kont:true,rzK:true})}continue}
+ if(/^kontener/i.test(C(r,0))){const kw=N(r+2,0),kd=N(r+2,1),kh=N(r+2,2),kq=N(r+2,3)>0?Math.round(N(r+2,3)):1;if(kw>0&&kd>0&&kh>0){const nm=C(r,0).replace(/\s+/g,' ').trim();out.push({n:nm.charAt(0)+nm.slice(1).toLowerCase().replace(/\b(\d+\s*[a-z])\b/i,m=>m.toUpperCase()),t:'solid',l:r1(kw),w:r1(kd),h:r1(kh),kg:Math.max(20,Math.min(40,Math.round(kw*kd*kh/172800*30))),q:kq,fragile:false,side:false,note:'Wymiary z rozkroju',rz:true,kont:true,rzK:true})}continue}
  if(!/lada.*modern|reprezent|recep/i.test(C(r,0)))continue;const title=C(r,0).replace(/\s*\(.*$/,'').replace(/\s+/g,' ').trim();const nice=title.toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase()).replace(/\bM(\d)/i,'M$1');
  const bq=N(r+2,3)>0?Math.round(N(r+2,3)):1;let p25=0;for(let k=r+2;k<r+16&&k<R.length;k++){if(/p[łl]yta\s*25/i.test(C(k,1)))p25=N(k,2)||0}
  for(let k=r+2;k<R.length&&k<r+15;k++){if(k>r+2&&isHead(k))break;const nm=C(k,6),a=N(k,9),b=N(k,13),q=N(k,14);if(!nm||!(a>0)||!(b>0)||!(q>0))continue;
