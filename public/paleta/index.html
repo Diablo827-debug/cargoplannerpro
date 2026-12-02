@@ -26,7 +26,7 @@ input,select,button{font:inherit;font-size:16px;color:var(--tx)}
 .steps{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;margin:0 0 14px}
 .step{display:flex;align-items:center;gap:9px;cursor:pointer;background:none;border:none;padding:0;text-align:left}
 .step .n{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:#3a4658;color:#dfe5ee;flex:none}
-.step.on .n{background:linear-gradient(180deg,var(--or2),#ec760a);color:#fff;box-shadow:0 0 0 4px rgba(247,147,30,.18)}
+.step.on .n{background:linear-gradient(180deg,var(--or2),#1673e6);color:#fff;box-shadow:0 0 0 4px rgba(30,136,255,.18)}
 .step.done .n{background:var(--okbd);color:#fff}
 .step b{display:block;font-size:15px}.step span{display:block;font-size:12px;color:var(--tx2)}
 .arrow{flex:1;height:2px;background:var(--bd);min-width:14px;position:relative}.arrow:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--bd)}
@@ -49,7 +49,7 @@ input:focus,select:focus{outline:2px solid var(--or);outline-offset:-1px}
 button{cursor:pointer}
 .btn{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
 .btn:hover{border-color:var(--tx3)}.btn svg{width:18px;height:18px;flex:none}
-.btn.or{background:linear-gradient(180deg,var(--or2),#ec760a);border-color:var(--or);color:#fff;box-shadow:0 6px 18px rgba(247,147,30,.25)}
+.btn.or{background:linear-gradient(180deg,var(--or2),#1673e6);border-color:var(--or);color:#fff;box-shadow:0 6px 18px rgba(30,136,255,.25)}
 .btn.big{width:100%;padding:15px;font-size:18px;border-radius:13px}.btn.big svg{width:22px;height:22px}
 .btn:disabled{opacity:.6;cursor:default}
 .btn.sm{padding:6px 10px;font-size:14px;border-radius:8px}
@@ -71,7 +71,7 @@ button{cursor:pointer}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mode{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;color:var(--tx)}
 .mode svg{width:36px;height:36px}.mode span{font-weight:400;font-size:12px;color:var(--tx2);text-align:center}
-.mode.on{background:linear-gradient(180deg,var(--or2),#ec760a);border-color:var(--or);color:#fff}.mode.on span{color:#ffe9d1}
+.mode.on{background:linear-gradient(180deg,var(--or2),#1673e6);border-color:var(--or);color:#fff}.mode.on span{color:#d6e8ff}
 .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .muted{color:var(--tx2);font-size:13px}
 .msg{font-size:14px;padding:10px 12px;border-radius:10px;margin:0}
@@ -142,6 +142,20 @@ body{font-size:15px}.order{font-size:16px!important}.order div{padding:4px 0!imp
 .foot{text-align:center;color:var(--tx3);font-size:12px;padding:22px 10px 6px;line-height:1.6}.foot b{color:var(--tx2);font-weight:600}
 @media print{.foot{color:#555;padding:10px 0 0;font-size:10px}.gds{color:#c56a00;border-color:#c56a00}}
 .appsw{display:flex;gap:6px;background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:5px;margin:0 0 12px}.appsw a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;border-radius:10px;color:var(--tx2);text-decoration:none;font-weight:700;font-size:15px}.appsw a.on{background:var(--orbg);color:var(--or2);box-shadow:inset 0 0 0 1.5px var(--or)}.appsw svg{width:20px;height:20px;flex:none}@media print{.appsw{display:none!important}}
+
+/* ===== nowy wygląd GDS Cargo (wspólny z Paletami) ===== */
+@media screen{:root{--bg:#0a1120;--panel:#0f1a2e;--card:#15223a;--card2:#1a2a46;--bd:#243656;--or:#1e88ff;--or2:#39a6ff;--orbg:#0f2a52;--tx2:#a2b3d2;--tx3:#6d82a8}
+body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 60%),var(--bg)}
+.btn.or{background:linear-gradient(180deg,#3d9bff,#1673e6);border-color:#1e88ff;box-shadow:0 6px 18px rgba(30,136,255,.25)}}
+.app:not(.wide){max-width:1760px}
+.top .lgimg{height:50px;width:auto;border-radius:8px}
+.jacktog{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctbl{width:100%;border-collapse:collapse;font-size:14px}.ctbl th{font-size:11px;color:var(--tx3);text-align:left;font-weight:600;padding:4px 3px;text-transform:uppercase;white-space:nowrap}
+.ctbl td{padding:3px;border-top:1px solid var(--bd);vertical-align:middle}.ctbl tr.pal{display:table-row;background:none;border:none;border-radius:0;padding:0;margin:0}
+.ctbl input[type=number],.ctbl input[type=text]{width:54px;min-height:36px;padding:4px 6px;text-align:right}.ctbl input.co{width:100%;min-width:64px;text-align:left;font-weight:700}.ctbl input.cq{width:46px}
+.ctbl td.cc{text-align:center}.ctbl td.cc input{width:20px;height:20px}.cdot{display:inline-flex;width:24px;height:24px;border-radius:6px;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0b111b}
+.ctbl .del{position:static;background:none;border:none;color:var(--tx3);font-size:22px;cursor:pointer}
+@media(min-width:1400px){.app:not(.wide) .grid{grid-template-columns:minmax(520px,560px) 1fr}}
 </style>
 <script>try{if(localStorage.getItem('gds-auth'))document.documentElement.classList.add('authed')}catch(e){}</script>
 <script>/* w pasku adresu zawsze sam cargo.grudka-studio.dev */try{sessionStorage.setItem('gds-view','pal');if(location.pathname.indexOf('/paleta')===0)history.replaceState(null,'','/'+location.search+location.hash)}catch(e){}</script>
@@ -1082,7 +1096,7 @@ const byDay={},pzDay={};rows.forEach(x=>{const k=String(x.b.due||'');(byDay[k]=b
 if(opt.pi==null&&!opt.pzOnly)Object.keys(byDay).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b)).forEach(dk=>{const RR=byDay[dk];const iso=/^\d{4}-\d\d-\d\d$/.test(dk);const dayName=iso?dowOf(dk).toUpperCase():'';const dayDate=iso?new Date(dk+'T00:00').toLocaleDateString('pl-PL'):dk;
 const grp={};RR.forEach(x=>{const d=x.r.dest||'PL',key=d+'|'+x.p.L+'|'+x.p.W;(grp[key]=grp[key]||{d,L:x.p.L,W:x.p.W,deck:x.p.deck,c:0,o:new Set()}).c++;grp[key].o.add(x.b.ord)});
 const G=Object.values(grp).sort((a,b)=>a.d.localeCompare(b.d)||b.L-a.L||b.W-a.W);
-const ex={};RR.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);/* HDF na paczki – na tej samej kartce co palety do wycięcia */const hg={};(pzDay[dk]||[]).forEach(x=>{const k=x.p.hdf[0]+' × '+x.p.hdf[1];hg[k]=(hg[k]||0)+1});const H=Object.entries(hg).sort((a,b)=>parseFloat(b[0])-parseFloat(a[0]));
+const ex={};RR.forEach(x=>(x.p.cut||[]).filter(c=>/Przegroda|Trójkąt/.test(c.n)).forEach(c=>{const k=c.n+' '+c.l+' × '+c.w;ex[k]=(ex[k]||0)+c.q}));const E=Object.entries(ex);/* HDF na paczki – na tej samej kartce co palety do wycięcia */const hg={};(pzDay[dk]||[]).forEach(x=>{(x.p.hdfs||[[x.p.hdf[0],x.p.hdf[1],1]]).forEach(([a,b,q])=>{const k=a+' × '+b;hg[k]=(hg[k]||0)+q})});const H=Object.entries(hg).sort((a,b)=>parseFloat(b[0])-parseFloat(a[0]));
 const EXTRA=(E.length?`<div class="lex">${E.map(([k,q])=>`<span>${k} cm – <b>${q}</b> szt.</span>`).join('')}</div>`:'')+(H.length?`<table class="lt lhdf" style="font-size:5.5mm"><tr><th>HDF na paczki</th><th></th><th>Szt.</th></tr>${H.map(([k,q])=>`<tr style="height:8mm"><td><b>${k}</b></td><td>3 mm</td><td><b>${q}</b></td></tr>`).join('')}</table>`:'');
 const CAP=14,PG=[];for(let i=0;i<G.length;i+=CAP*2)PG.push(G.slice(i,i+CAP*2));if(!PG.length)PG.push([]);
 PG.forEach((GG,pi)=>{const cols=GG.length>CAP?2:1,per=Math.ceil(GG.length/cols),rh=cols>1?7:Math.min(10,92/Math.max(per,1)),fs=rh*.66;
@@ -1881,8 +1895,8 @@ function packParcels(list){const units=[],out=[],tooHeavy=[];
 list.forEach((it,i)=>{if(!shipPz(it))return;const q=Math.round(+it.q||0),l=+it.l,w=+it.w,h=+it.h;if(!(q>0&&l>0&&w>0&&h>0))return;const kg=kgOf(it)||0,nm=it.n||('Pozycja '+(i+1));
  for(let k=0;k<q;k++)units.push({g:i,n:nm,flat:isFlat(it),l:Math.max(l,w),w:Math.min(l,w),h,kg})});
 const packKg=(L,W)=>r1(L*W*(0.000255+0.0002)+0.4);/* HDF 3 mm + tektura + plaster */
-const mk=(base,cont,hh)=>{const iL=r1(base.l+2*PZ.hc),iW=r1(base.w+2*PZ.hc),L=r1(iL+PZ.karton),W=r1(iW+PZ.karton),H=Math.ceil(((hh!=null?hh:cont.reduce((a,c)=>a+c.h,0))+2*PZ.hc+PZ.hdf+PZ.karton)*2)/2;const kg=r1(cont.reduce((a,c)=>a+c.kg,0)+packKg(L,W));
- const cn={};cont.forEach(c=>cn[c.n]=(cn[c.n]||0)+1);return{L,W,H,kg,hdf:[iL,iW],cont:Object.entries(cn).map(([n,c])=>({n,c})),over:kg>PZ.max+0.05}};
+const mk=(base,cont,hh)=>{const iH=r1((hh!=null?hh:cont.reduce((a,c)=>a+c.h,0))+2*PZ.hc),iL=r1(base.l+2*PZ.hc),iW=r1(base.w+2*PZ.hc),L=r1(iL+PZ.karton),W=r1(iW+PZ.karton),H=Math.ceil(((hh!=null?hh:cont.reduce((a,c)=>a+c.h,0))+2*PZ.hc+PZ.hdf+PZ.karton)*2)/2;const kg=r1(cont.reduce((a,c)=>a+c.kg,0)+packKg(L,W));
+ const cn={};cont.forEach(c=>cn[c.n]=(cn[c.n]||0)+1);return{L,W,H,kg,hdf:[iL,iW],hdfs:[[iL+2,iW+2,2],[iW+2,iH+2,2],[iL+2,iH+2,2]].map(([a,b,q])=>[Math.ceil(a-.05),Math.ceil(b-.05),q]).map(([a,b,q])=>[Math.max(a,b),Math.min(a,b),q]),cont:Object.entries(cn).map(([n,c])=>({n,c})),over:kg>PZ.max+0.05}};
 /* meble złożone/niezłożone – każda sztuka osobno (nie da się ich podzielić) */
 units.filter(u=>!u.flat).forEach(u=>{const p=mk(u,[u]);out.push(p)});
 /* formatki: od największej; w paczce warstwami – wąskie kładziemy obok siebie, brakujący wymiar uzupełnia plaster miodu */
@@ -1902,7 +1916,7 @@ out.forEach((p,k)=>{p.no=k+1});return out}
  result.paczki=packParcels(items);if(!result.ord)result.ord=$('ordNo').value||'';showResult();syncBatch&&syncBatch()}}
 function pzRender(){const el=$('pzCard');if(!el)return;const r=result,P=r&&r.paczki||[];const lg=items.filter(it=>it.ship==='paczka'&&pzTooLong(it));if(!P.length&&!lg.length){el.hidden=true;return}el.hidden=false;const kg=P.reduce((a,p)=>a+p.kg,0),ov=P.filter(p=>p.over).length;
 $('pzCnt').textContent=`· ${P.length} · ${fmt(kg)} kg${ov?' · '+ov+' za ciężkie':''}`;
-$('pzList').innerHTML=`<table class="otb"><tr><th>Paczka</th><th>Wymiar (cm)</th><th>Waga</th><th>Zawartość</th><th>HDF</th></tr>${P.map(p=>`<tr class="${p.over?'bad':''}"><td class="n">${p.no}/${P.length}</td><td><b>${p.L} × ${p.W} × ${p.H}</b></td><td>${fmt(p.kg)} kg${p.over?' <span class="tag r">ponad 30 kg</span>':''}</td><td style="font-size:12.5px">${p.cont.map(c=>esc(c.n)+(c.c>1?' ×'+c.c:'')).join(', ')}</td><td style="white-space:nowrap">${p.hdf[0]}×${p.hdf[1]}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:12px">Formatki warstwami, wąskie obok siebie; plaster miodu 2 cm z każdej strony i w pustych miejscach, HDF docięty na wymiar, karton +2 cm na każdym wymiarze.${ov?' Paczki ponad 30 kg to meble, których nie da się podzielić – rozważ paletę.':''}</p>${lg.length?`<p class="msg warn" style="margin:8px 0 0">Za długie na paczkę (ponad ${PZ.maxL} cm z opakowaniem) – jadą na palecie: ${lg.map(it=>esc(it.n||'?')+' '+Math.max(+it.l,+it.w)+' cm').join(', ')}. Jeśli mają koniecznie iść w paczce, ustaw „paczka – dłuższa”.</p>`:''}`}
+$('pzList').innerHTML=`<table class="otb"><tr><th>Paczka</th><th>Wymiar (cm)</th><th>Waga</th><th>Zawartość</th><th>HDF</th></tr>${P.map(p=>`<tr class="${p.over?'bad':''}"><td class="n">${p.no}/${P.length}</td><td><b>${p.L} × ${p.W} × ${p.H}</b></td><td>${fmt(p.kg)} kg${p.over?' <span class="tag r">ponad 30 kg</span>':''}</td><td style="font-size:12.5px">${p.cont.map(c=>esc(c.n)+(c.c>1?' ×'+c.c:'')).join(', ')}</td><td style="white-space:nowrap">${(p.hdfs||[[p.hdf[0],p.hdf[1],1]]).map(([a,b,q])=>a+'×'+b+' ×'+q).join('<br>')}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:12px">Formatki warstwami, wąskie obok siebie; plaster miodu 2 cm z każdej strony i w pustych miejscach, HDF na wszystkie 6 ścian (wymiar wnętrza +2 cm), karton +2 cm na każdym wymiarze.${ov?' Paczki ponad 30 kg to meble, których nie da się podzielić – rozważ paletę.':''}</p>${lg.length?`<p class="msg warn" style="margin:8px 0 0">Za długie na paczkę (ponad ${PZ.maxL} cm z opakowaniem) – jadą na palecie: ${lg.map(it=>esc(it.n||'?')+' '+Math.max(+it.l,+it.w)+' cm').join(', ')}. Jeśli mają koniecznie iść w paczce, ustaw „paczka – dłuższa”.</p>`:''}`}
 {const _sr=showResult;showResult=function(){if(result&&!result.pallets.length){/* same paczki – bez widoku palet */$('resBox').hidden=true;palStrip();pzRender();const o=String((result&&result.ord)||$('ordNo').value||'');if(o&&o!==boardSel){boardSel=o}boardRender();return}_sr.apply(this,arguments);pzRender()}}
 $('pzAll').onclick=()=>{const all=items.length&&items.every(it=>it.ship==='paczka');items.forEach(it=>{it.ship=all?'':'paczka';memRec(it)});renderItems();if(result)calculate();$('pzAll').textContent=all?'📦 Wszystko w paczkach':'🎁 Wszystko na palecie'};
 $('pzPrint').onclick=()=>{if(!result||!(result.paczki||[]).length)return;printLabels([{ord:$('ordNo').value||'—',due:$('ordDate').value||'',res:result}],{force:true,noMark:true,pzOnly:true})};

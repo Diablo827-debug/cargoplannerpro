@@ -29,7 +29,7 @@ input,select,button{font:inherit;font-size:16px;color:var(--tx)}
 .steps{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;margin:0 0 14px}
 .step{display:flex;align-items:center;gap:9px;cursor:pointer;background:none;border:none;padding:0;text-align:left}
 .step .n{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:#3a4658;color:#dfe5ee;flex:none}
-.step.on .n{background:linear-gradient(180deg,var(--or2),#ec760a);color:#fff;box-shadow:0 0 0 4px rgba(247,147,30,.18)}
+.step.on .n{background:linear-gradient(180deg,var(--or2),#1673e6);color:#fff;box-shadow:0 0 0 4px rgba(30,136,255,.18)}
 .step.done .n{background:var(--okbd);color:#fff}
 .step b{display:block;font-size:15px}.step span{display:block;font-size:12px;color:var(--tx2)}
 .arrow{flex:1;height:2px;background:var(--bd);min-width:14px;position:relative}.arrow:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--bd)}
@@ -52,7 +52,7 @@ input:focus,select:focus{outline:2px solid var(--or);outline-offset:-1px}
 button{cursor:pointer}
 .btn{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
 .btn:hover{border-color:var(--tx3)}.btn svg{width:18px;height:18px;flex:none}
-.btn.or{background:linear-gradient(180deg,var(--or2),#ec760a);border-color:var(--or);color:#fff;box-shadow:0 6px 18px rgba(247,147,30,.25)}
+.btn.or{background:linear-gradient(180deg,var(--or2),#1673e6);border-color:var(--or);color:#fff;box-shadow:0 6px 18px rgba(30,136,255,.25)}
 .btn.big{width:100%;padding:15px;font-size:18px;border-radius:13px}.btn.big svg{width:22px;height:22px}
 .btn:disabled{opacity:.6;cursor:default}
 .btn.sm{padding:6px 10px;font-size:14px;border-radius:8px}
@@ -74,7 +74,7 @@ button{cursor:pointer}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mode{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;color:var(--tx)}
 .mode svg{width:36px;height:36px}.mode span{font-weight:400;font-size:12px;color:var(--tx2);text-align:center}
-.mode.on{background:linear-gradient(180deg,var(--or2),#ec760a);border-color:var(--or);color:#fff}.mode.on span{color:#ffe9d1}
+.mode.on{background:linear-gradient(180deg,var(--or2),#1673e6);border-color:var(--or);color:#fff}.mode.on span{color:#d6e8ff}
 .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .muted{color:var(--tx2);font-size:13px}
 .msg{font-size:14px;padding:10px 12px;border-radius:10px;margin:0}
@@ -145,6 +145,20 @@ body{font-size:15px}.order{font-size:16px!important}.order div{padding:4px 0!imp
 .foot{text-align:center;color:var(--tx3);font-size:12px;padding:22px 10px 6px;line-height:1.6}.foot b{color:var(--tx2);font-weight:600}
 @media print{.foot{color:#555;padding:10px 0 0;font-size:10px}.gds{color:#c56a00;border-color:#c56a00}}
 .appsw{display:flex;gap:6px;background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:5px;margin:0 0 12px}.appsw a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;border-radius:10px;color:var(--tx2);text-decoration:none;font-weight:700;font-size:15px}.appsw a.on{background:var(--orbg);color:var(--or2);box-shadow:inset 0 0 0 1.5px var(--or)}.appsw svg{width:20px;height:20px;flex:none}@media print{.appsw{display:none!important}}
+
+/* ===== nowy wygląd GDS Cargo (wspólny z Paletami) ===== */
+@media screen{:root{--bg:#0a1120;--panel:#0f1a2e;--card:#15223a;--card2:#1a2a46;--bd:#243656;--or:#1e88ff;--or2:#39a6ff;--orbg:#0f2a52;--tx2:#a2b3d2;--tx3:#6d82a8}
+body{background:radial-gradient(1200px 500px at 30% -10%,#0d2350 0,transparent 60%),var(--bg)}
+.btn.or{background:linear-gradient(180deg,#3d9bff,#1673e6);border-color:#1e88ff;box-shadow:0 6px 18px rgba(30,136,255,.25)}}
+.app:not(.wide){max-width:1760px}
+.top .lgimg{height:50px;width:auto;border-radius:8px}
+.jacktog{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctbl{width:100%;border-collapse:collapse;font-size:14px}.ctbl th{font-size:11px;color:var(--tx3);text-align:left;font-weight:600;padding:4px 3px;text-transform:uppercase;white-space:nowrap}
+.ctbl td{padding:3px;border-top:1px solid var(--bd);vertical-align:middle}.ctbl tr.pal{display:table-row;background:none;border:none;border-radius:0;padding:0;margin:0}
+.ctbl input[type=number],.ctbl input[type=text]{width:54px;min-height:36px;padding:4px 6px;text-align:right}.ctbl input.co{width:100%;min-width:64px;text-align:left;font-weight:700}.ctbl input.cq{width:46px}
+.ctbl td.cc{text-align:center}.ctbl td.cc input{width:20px;height:20px}.cdot{display:inline-flex;width:24px;height:24px;border-radius:6px;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0b111b}
+.ctbl .del{position:static;background:none;border:none;color:var(--tx3);font-size:22px;cursor:pointer}
+@media(min-width:1400px){.app:not(.wide) .grid{grid-template-columns:minmax(520px,560px) 1fr}}
 </style>
 </head>
 <body>
@@ -158,8 +172,8 @@ body{font-size:15px}.order{font-size:16px!important}.order div{padding:4px 0!imp
 <div id="lmsg" class="muted"></div><div class="muted" style="font-size:11px;text-align:center;border-top:1px solid var(--bd);padding-top:10px">© 2026 Łukasz Grudka · Grudka Digital System (GDS)</div></form></div>
 <div class="app">
 <header class="top">
-<svg class="logo" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#f7931e" stroke-width="3.6" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l18 10v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg>
-<div><h1>Cargo Planner <em>Pro</em> <span class="gds">GDS</span></h1><p>Planer załadunku · Dobór pojazdu · Plan ustawienia · Masa ładunku</p></div>
+<img class="lgimg" src="/cargo-logo.png" alt="GDS Cargo" width="104" height="50">
+<div><h1>Cargo Planner</h1><p>Planowanie załadunku aut · Dobór pojazdu · Plan ustawienia · Masa ładunku</p></div>
 <div class="user"><button class="btn sm or" id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Zainstaluj</button><span id="who"></span><button class="iconbtn" id="logout" title="Wyloguj" aria-label="Wyloguj" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button></div>
 </header>
 <nav class="appsw" aria-label="Aplikacje"><a href="/" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 4v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Auta</a><a href="/paleta/" onclick="try{sessionStorage.setItem('gds-view','pal')}catch(e){}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M5 18v2M12 18v2M19 18v2"/><rect x="4" y="11" width="7" height="7"/><rect x="13" y="11" width="7" height="7"/><rect x="8" y="4" width="8" height="7"/></svg>Palety</a></nav>
@@ -199,6 +213,7 @@ body{font-size:15px}.order{font-size:16px!important}.order div{padding:4px 0!imp
 <div id="items"></div>
 <button class="add" id="addItem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Dodaj kolejny ładunek</button>
 <div class="chips"><button data-q="120,80">EUR 120×80</button><button data-q="120,100">Przemysłowa 120×100</button><button data-q="80,60">Półpaleta 80×60</button></div>
+<label class="tog jacktog"><input type="checkbox" id="jackOn"> <b>Z paleciakiem</b> <small class="muted">(ok. 70×45 cm – wchodzi na końcu, razem z ostatnią paletą)</small></label>
 </section>
 
 <section class="card" id="secMode">
@@ -301,18 +316,12 @@ function setStep(n){document.querySelectorAll('.step').forEach(s=>{const k=+s.da
 document.querySelectorAll('.step').forEach(s=>s.onclick=()=>{const el=$(s.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 
 /* ---------- ITEMS ---------- */
-function renderItems(){$('items').innerHTML=items.map((it,i)=>{const c=COLORS[i%COLORS.length];return`<div class="pal${wMode==='total'?' nokg':''}" data-i="${i}">
-<div class="ico" style="background:${c[1]};border-color:${c[0]}">${palIco(c)}</div>
-<div><div class="hd"><b>Paleta ${LETTERS[i]||i+1}</b><span class="muted" style="font-size:12px">${it.l&&it.w?it.l+'×'+it.w+' cm':''}${it.ord?' · zam. <b data-noi18n>'+esc(it.ord)+'</b>':''}</span><button class="del" data-rm="${i}" aria-label="Usuń paletę">×</button></div>
-<div class="f3"><div><label class="lbl">Długość (cm)</label><input type="number" min="1" inputmode="numeric" data-k="l" value="${it.l||''}"></div>
-<div><label class="lbl">Szerokość (cm)</label><input type="number" min="1" inputmode="numeric" data-k="w" value="${it.w||''}"></div>
-<div class="kgf"><label class="lbl">Waga (kg/szt.)</label><input type="number" min="0" inputmode="numeric" data-k="kg" value="${it.kg??''}"></div></div>
-<div class="f2"><span class="muted">Ilość</span><span class="qty"><button data-d="-1" aria-label="Mniej">−</button><input type="number" min="1" inputmode="numeric" data-k="q" value="${it.q||''}"><button data-d="1" aria-label="Więcej">+</button></span>
-<label class="tog" style="margin-left:auto"><input type="checkbox" data-k="front" ${it.front?'checked':''}>Przy kabinie</label></div>
-<div class="f2" style="margin-top:6px"><label class="tog"><input type="checkbox" data-k="rot" ${it.rot!==false?'checked':''}>Ustaw najkorzystniej (obracaj)</label><span class="muted" style="font-size:12px">${it.rot===false?'długość zawsze wzdłuż auta':''}</span></div></div></div>`}).join('')||'<p class="muted" style="margin:0 0 10px">Dodaj pierwszą paletę.</p>';hint()}
+function renderItems(){const nk=wMode==='total';$('items').innerHTML=items.length?`<div style="overflow-x:auto"><table class="ctbl"><tr><th></th><th>Zamówienie</th><th>Dł.</th><th>Szer.</th>${nk?'':'<th>kg/szt.</th>'}<th>Szt.</th><th title="Przy kabinie">Kabina</th><th title="Ustaw najkorzystniej (obracaj)">Obrót</th><th></th></tr>${items.map((it,i)=>{const c=COLORS[i%COLORS.length];return`<tr class="pal" data-i="${i}"><td><span class="cdot" style="background:${c[0]}" title="Paleta ${LETTERS[i]||i+1}">${LETTERS[i]||i+1}</span></td>
+<td><input type="text" data-k="ord" value="${esc(it.ord??'')}" placeholder="nr" class="co"></td><td><input type="number" min="1" inputmode="numeric" data-k="l" value="${it.l||''}" placeholder="dł."></td><td><input type="number" min="1" inputmode="numeric" data-k="w" value="${it.w||''}" placeholder="szer."></td>${nk?'':`<td><input type="number" min="0" inputmode="numeric" data-k="kg" value="${it.kg??''}" placeholder="kg"></td>`}
+<td><input type="number" min="1" inputmode="numeric" data-k="q" value="${it.q||''}" class="cq"></td><td class="cc"><input type="checkbox" data-k="front" ${it.front?'checked':''} title="Przy kabinie"></td><td class="cc"><input type="checkbox" data-k="rot" ${it.rot!==false?'checked':''} title="Ustaw najkorzystniej (obracaj); bez – długość zawsze wzdłuż auta"></td><td><button class="del" data-rm="${i}" aria-label="Usuń paletę">×</button></td></tr>`}).join('')}</table></div>`:'<p class="muted" style="margin:0 0 10px">Dodaj pierwszą paletę.</p>';hint()}
 function totalKg(){return wMode==='total'?Math.max(0,+$('totalKg').value||0):items.reduce((a,b)=>a+(+b.q||0)*(+b.kg||0),0)}
 function hint(){const n=items.reduce((a,b)=>a+(+b.q||0),0),kg=totalKg();$('itHint').textContent=n+' szt. · '+fmt(kg)+' kg'}
-$('items').addEventListener('input',e=>{const row=e.target.closest('.pal');if(!row)return;const it=items[+row.dataset.i],k=e.target.dataset.k;if(!k)return;if(k==='front')it.front=e.target.checked;else if(k==='rot'){it.rot=e.target.checked;renderItems();return}else it[k]=e.target.value===''?'':+e.target.value;hint();setStep(1)});
+$('items').addEventListener('input',e=>{const row=e.target.closest('.pal');if(!row)return;const it=items[+row.dataset.i],k=e.target.dataset.k;if(!k)return;if(k==='front')it.front=e.target.checked;else if(k==='rot'){it.rot=e.target.checked;return}else if(k==='ord'){it.ord=e.target.value.trim()}else it[k]=e.target.value===''?'':+e.target.value;hint();setStep(1)});
 $('items').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){items.splice(+rm.dataset.rm,1);renderItems();return}
 const d=e.target.closest('[data-d]');if(d){const row=d.closest('.pal');const it=items[+row.dataset.i];it.q=Math.max(1,(+it.q||0)+(+d.dataset.d));row.querySelector('[data-k=q]').value=it.q;hint()}});
 function addItem(l,w){const last=items[items.length-1];if(l&&last&&!last.l&&!last.w&&!last.kg){last.l=l;last.w=w}else items.push({l:l||'',w:w||'',q:1,kg:'',front:false,rot:true});renderItems();const rows=$('items').querySelectorAll('.pal');const row=rows[rows.length-1];if(row){row.scrollIntoView({block:'nearest'});row.querySelector(l?'[data-k=kg]':'[data-k=l]').focus()}}
@@ -383,6 +392,18 @@ result={ord:$('ordNo').value.trim(),due:$('ordDate').value,mode,wMode,opts,sel:o
 if(mode==='pick'&&!best)msg('Cały ładunek nie zmieści się na żadne auto. Podziel go na dwa kursy.','warn');
 currentPlanId=null;currentPlanName='';showResult();setStep(3);if(window.innerWidth<1000)$('secRes').scrollIntoView({behavior:'smooth',block:'start'})}
 finally{running=false;$('go').disabled=false;setMode(mode);pr.hidden=true}}
+
+/* ---------- PALECIAK: ok. 70×45, zawsze na samym końcu, przy ostatniej palecie ---------- */
+const JACK={l:70,w:45};const jackOn=()=>!!($('jackOn')&&$('jackOn').checked);
+try{$('jackOn').checked=localStorage.getItem('gds-jack')!=='0'}catch(e){$('jackOn').checked=true}
+$('jackOn').onchange=e=>{try{localStorage.setItem('gds-jack',e.target.checked?'1':'0')}catch(x){}setStep(1)};
+function placeJack(lay,VW,gap){if(!lay||!lay.length)return null;const Lp=Math.max(...lay.map(p=>p.x+p.l));const ov=(x,y,l,w)=>lay.some(p=>x<p.x+p.l+gap&&x+l+gap>p.x&&y<p.y+p.w+gap&&y+w+gap>p.y);
+/* 1) w wolnym miejscu obok ostatnich palet – bez dodatkowej długości */
+for(const[l,w]of[[JACK.w,JACK.l],[JACK.l,JACK.w]]){if(w>VW)continue;const x=Lp-l;if(x<0)continue;for(let y=VW-w;y>=0;y--){if(!ov(x,y,l,w))return{x,y,l,w}}}
+/* 2) za ostatnią paletą – węższym bokiem wzdłuż auta */const o=JACK.l<=VW?[JACK.w,JACK.l]:[JACK.l,JACK.w];return{x:Lp+gap,y:Math.max(0,(VW-o[1])/2),l:o[0],w:o[1]}}
+{const _pf=packFor;packFor=async function(list,gap,VW){const lay=await _pf.apply(this,arguments);if(lay&&jackOn())lay.jack=placeJack(lay,VW,gap);return lay}}
+{const _ev=evalOpt;evalOpt=function(v,lay,kg,o){const r=_ev.apply(this,arguments);if(lay&&lay.jack){r.jack=lay.jack;r.length=Math.max(r.length,lay.jack.x+lay.jack.l);r.fitL=r.length<=r.Lmax;r.ok=r.fitL&&r.fitP}return r}}
+
 $('go').onclick=calculate;
 
 /* ---------- DRAW ---------- */
@@ -405,6 +426,7 @@ s+=`<rect x="${q.x+1.5}" y="${q.y+1.5}" width="${Math.max(1,q.pw-3)}" height="${
 const cx=q.x+q.pw/2,cy=q.y+q.ph/2,mn=Math.min(q.pw,q.ph);const fN=Math.max(11,Math.min(22,mn/3)),fL=Math.max(9,Math.min(12,mn/5.5));
 s+=`<text x="${cx}" y="${cy+(mn>58?-2:fN/3)}" text-anchor="middle" font-size="${fN}" font-weight="800" fill="${tx}">${num[i]}</text>`;
 if(mn>58)s+=`<text x="${cx}" y="${cy+fL+6}" text-anchor="middle" font-size="${fL}" fill="${tx}" opacity=".85">${it.l}×${it.w}</text>`});
+if(o.jack){const j=o.jack,q=T(j.x,j.y,j.l,j.w),cx=q.x+q.pw/2,cy=q.y+q.ph/2;s+=`<rect x="${q.x+1.5}" y="${q.y+1.5}" width="${Math.max(1,q.pw-3)}" height="${Math.max(1,q.ph-3)}" rx="3" fill="${forExport?'#ddd':'#2b3446'}" stroke="#8d97a6" stroke-width="1.6" stroke-dasharray="5 3"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${Math.max(9,Math.min(12,Math.min(q.pw,q.ph)/4.5))}" font-weight="700" fill="${forExport?'#111':'#c7ced8'}">paleciak</text>`}
 const A='stroke="'+ink2+'" stroke-width="1.2"';
 if(vert){const x=tr.x+tr.pw+16;s+=`<path d="M${x} ${tr.y}V${tr.y+tr.ph}M${x-5} ${tr.y}h10M${x-5} ${tr.y+tr.ph}h10" ${A}/><text x="${x+6}" y="${tr.y+tr.ph/2}" font-size="13" fill="${ink}" font-weight="700" transform="rotate(90 ${x+6} ${tr.y+tr.ph/2})" text-anchor="middle">${m2(v.L)} m</text>`;
 s+=`<path d="M${tr.x} ${cab+5}" />`;}
@@ -458,7 +480,7 @@ async function savePlan(){if(!result)return;const sm=$('saveMsg');if(!db){sm.inn
 if(multi&&!cid){sm.innerHTML='<p class="msg err">Aby zapisywać plany, dołącz najpierw do firmy (u góry ekranu).</p>';return}
 const name=($('planName').value.trim()||($('ordNo').value.trim()?'Zlecenie '+$('ordNo').value.trim():''));if(name&&!$('planName').value.trim())$('planName').value=name;if(!name){sm.innerHTML='<p class="msg err">Podaj nazwę planu.</p>';$('planName').focus();return}
 if(currentPlanId&&name!==currentPlanName)currentPlanId=null;const upd=!!currentPlanId;const r=result;const now=new Date().toISOString();
-const body={name,ord:r.ord||'',due:r.due||'',mode:r.mode,wMode:r.wMode||'each',totalKg:r.wMode==='total'?r.kg:0,sel:r.sel,kg:r.kg,gap:r.gap,o:r.o,items:r.items,opts:r.opts.map(x=>({veh:x.veh,length:x.length,Lmax:x.Lmax,fitL:x.fitL,fitP:x.fitP,ok:x.ok,useA:x.useA,useP:x.useP,status:x.status,lay:x.lay.map(p=>({x:p.x,y:p.y,l:p.l,w:p.w,g:p.g,kg:Math.round((p.kg||0)*100)/100,f:p.front?1:0}))})),updatedAt:now,updatedBy:myId,updatedByName:myName};
+const body={name,ord:r.ord||'',due:r.due||'',mode:r.mode,wMode:r.wMode||'each',totalKg:r.wMode==='total'?r.kg:0,sel:r.sel,kg:r.kg,gap:r.gap,o:r.o,items:r.items,opts:r.opts.map(x=>({veh:x.veh,length:x.length,Lmax:x.Lmax,fitL:x.fitL,fitP:x.fitP,ok:x.ok,useA:x.useA,useP:x.useP,status:x.status,lay:x.lay.map(p=>({x:p.x,y:p.y,l:p.l,w:p.w,g:p.g,kg:Math.round((p.kg||0)*100)/100,f:p.front?1:0})),jack:x.jack||null})),updatedAt:now,updatedBy:myId,updatedByName:myName};
 $('save').disabled=true;try{if(upd){body.createdAt=now;await db.collection(P('plans')).doc(currentPlanId).set(body)}else{body.createdAt=now;const ref=await db.collection(P('plans')).add(body);currentPlanId=ref.id}
 currentPlanName=name;sm.innerHTML=`<p class="msg info">${upd?'Zaktualizowano':'Zapisano nowy'} plan „${esc(name)}”. Aby zapisać kolejny, wpisz inną nazwę.</p>`}
 catch(e){console.error('save',e);sm.innerHTML=`<p class="msg err">${e&&e.code==='quota_exceeded'?'Baza jest pełna. Usuń stare plany.':e&&e.code==='permission-denied'?'Brak uprawnień do zapisu w tej firmie.':'Nie udało się zapisać. Spróbuj ponownie.'}</p>`}finally{$('save').disabled=false}}
