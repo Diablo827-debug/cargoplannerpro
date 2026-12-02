@@ -8,7 +8,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0b111b">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cargo Planner"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GDS Cargo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
 <style>
 :root{--bg:#0b111b;--panel:#121b28;--card:#182334;--card2:#1f2c40;--tx:#eef2f7;--tx2:#9babbf;--tx3:#6f7f94;--bd:#2a3a50;--or:#f7931e;--or2:#ff9f2e;--orbg:#3a250f;--ok:#58d26a;--okbg:#14301c;--okbd:#2f9a45;--bad:#ff7b7b;--badbg:#3b1a1f;--warn:#ffbf5e;--warnbg:#3a2a12;--r:14px;color-scheme:dark}
@@ -1785,8 +1785,12 @@ try{DIMS=JSON.parse(localStorage.getItem('gds-dims')||'{}')}catch(e){}try{META.d
 function metaRef(id){try{return db&&!(multi&&!cid)?db.collection(P('stacks')).doc(id):null}catch(e){return null}}
 function metaSub(){const k=(db?'1':'0')+'|'+(cid||'');if(k===metaKey)return;metaKey=k;metaUns.forEach(u=>{try{u()}catch(e){}});metaUns=[];const a=metaRef('_status'),b=metaRef('_dims'),c=metaRef('_plans');if(!a)return;
 if(c&&c.onSnapshot)metaUns.push(c.onSnapshot(d=>{const R=(d.data()||{}).days||{};const L=planRaw();const nw=Object.values(R).filter(x=>x&&x.date&&(!L[x.date]||(x.at||0)>(L[x.date].at||0)));if(nw.length){planStore(nw,true);planRender()}},()=>{}));
-if(a.onSnapshot)metaUns.push(a.onSnapshot(d=>{const x=d.data()||{};META.wyd=x.wyd||{};META.prn=x.prn||{};META.due=x.due||{};try{localStorage.setItem('gds-due',JSON.stringify(META.due))}catch(e){}try{localStorage.setItem('gds-wyd',JSON.stringify(META.wyd))}catch(e){}boardRender()},()=>{}));
-if(b.onSnapshot)metaUns.push(b.onSnapshot(d=>{DIMS={...DIMS,...(d.data()||{})};try{localStorage.setItem('gds-dims',JSON.stringify(DIMS))}catch(e){}},()=>{}))}
+let first=true;if(a.onSnapshot)metaUns.push(a.onSnapshot(d=>{const x=d.data()||{};
+ /* jednorazowo: oznaczenia zrobione wcześniej tylko lokalnie (W, wydruki) dopisz do bazy */
+ if(first){first=false;try{const L=JSON.parse(localStorage.getItem('gds-wyd')||'{}'),R=x.wyd||{},up={};Object.keys(L).forEach(k=>{if(L[k]&&!(k in R))up[k]=L[k]});const PL=prLoc(),RP=x.prn||{},upp={};Object.keys(PL).forEach(k=>{if(!(k in RP))upp[k]=PL[k]});
+  if(Object.keys(up).length||Object.keys(upp).length){a.set({...(Object.keys(up).length?{wyd:up}:{}),...(Object.keys(upp).length?{prn:upp}:{})},{merge:true}).catch(()=>{});x.wyd={...R,...up};x.prn={...RP,...upp}}}catch(e){}}
+ META.wyd=x.wyd||{};META.prn=x.prn||{};META.due=x.due||{};try{localStorage.setItem('gds-due',JSON.stringify(META.due))}catch(e){}try{localStorage.setItem('gds-wyd',JSON.stringify(META.wyd))}catch(e){}boardRender()},()=>{}));
+let firstD=true;if(b.onSnapshot)metaUns.push(b.onSnapshot(d=>{const R=d.data()||{};if(firstD){firstD=false;const up={};Object.keys(DIMS).forEach(k=>{if(!(k in R)||((R[k]||{}).at||0)<((DIMS[k]||{}).at||0))up[k]=DIMS[k]});if(Object.keys(up).length&&b.set)b.set(up,{merge:true}).catch(()=>{})}DIMS={...DIMS,...R};try{localStorage.setItem('gds-dims',JSON.stringify(DIMS))}catch(e){}},()=>{}))}
 /* pamięć ręcznych poprawek mebla: nazwa + wymiar z pliku → Twój wymiar, rodzaj i ułożenie */
 const memNorm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function memKey(it){const o=it.o0||{};return memNorm(it.n)+'|'+[o.l,o.w,o.h].map(v=>v===''||v==null?'':+v).join('x')}
@@ -2055,7 +2059,7 @@ import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,onSnapshot,qu
 import {firebaseConfig} from "/paleta/firebase-config.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
 const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
-const dref=(p,id)=>{const r=doc(fs,p,id);return{id:r.id,get:async()=>wrap(await getDoc(r)),set:d=>setDoc(r,d),delete:()=>deleteDoc(r)}};
+const dref=(p,id)=>{const r=doc(fs,p,id);return{id:r.id,get:async()=>wrap(await getDoc(r)),set:(d,o)=>setDoc(r,d,o||{}),delete:()=>deleteDoc(r),onSnapshot:(cb,er)=>onSnapshot(r,x=>cb(wrap(x)),er||(()=>{}))}};
 const coll=(p,c=[])=>({where:(f,op,v)=>coll(p,[...c,where(f,op,v)]),doc:id=>dref(p,id||doc(collection(fs,p)).id),add:async d=>({id:(await addDoc(collection(fs,p),d)).id}),orderBy:(f,dir)=>coll(p,[...c,orderBy(f,dir)]),limit:n=>coll(p,[...c,limit(n)]),onSnapshot:(n,e)=>onSnapshot(query(collection(fs,p),...c),s=>n({docs:s.docs.map(wrap),metadata:s.metadata}),x=>e&&e(x))});
 const $=id=>document.getElementById(id);let started=false;
 onAuthStateChanged(auth,u=>{try{u?localStorage.setItem('gds-auth','1'):localStorage.removeItem('gds-auth')}catch(e){}document.documentElement.classList.toggle('authed',!!u);if(u){$('login').style.display='none';$('logout').hidden=false;if(!started){started=true;window.startDb({collection:p=>coll(p)},{uid:u.uid,email:u.email,multi:true})}}else{$('login').style.display='flex';if(started)location.reload()}});

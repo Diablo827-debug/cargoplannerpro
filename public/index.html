@@ -605,7 +605,7 @@ import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,onSnapshot,qu
 import {firebaseConfig} from "./firebase-config.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
 const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
-const dref=(p,id)=>{const r=doc(fs,p,id);return{id:r.id,get:async()=>wrap(await getDoc(r)),set:d=>setDoc(r,d),delete:()=>deleteDoc(r)}};
+const dref=(p,id)=>{const r=doc(fs,p,id);return{id:r.id,get:async()=>wrap(await getDoc(r)),set:(d,o)=>setDoc(r,d,o||{}),delete:()=>deleteDoc(r),onSnapshot:(cb,er)=>onSnapshot(r,x=>cb(wrap(x)),er||(()=>{}))}};
 const coll=(p,c=[])=>({where:(f,op,v)=>coll(p,[...c,where(f,op,v)]),doc:id=>dref(p,id||doc(collection(fs,p)).id),add:async d=>({id:(await addDoc(collection(fs,p),d)).id}),orderBy:(f,dir)=>coll(p,[...c,orderBy(f,dir)]),limit:n=>coll(p,[...c,limit(n)]),onSnapshot:(n,e)=>onSnapshot(query(collection(fs,p),...c),s=>n({docs:s.docs.map(wrap),metadata:s.metadata}),x=>e&&e(x))});
 const $=id=>document.getElementById(id);let started=false;
 onAuthStateChanged(auth,u=>{try{u?localStorage.setItem('gds-auth','1'):localStorage.removeItem('gds-auth')}catch(e){}document.documentElement.classList.toggle('authed',!!u);if(u){$('login').style.display='none';$('logout').hidden=false;if(!started){started=true;window.startDb({collection:p=>coll(p)},{uid:u.uid,email:u.email,multi:true})}}else{$('login').style.display='flex';if(started)location.reload()}});
