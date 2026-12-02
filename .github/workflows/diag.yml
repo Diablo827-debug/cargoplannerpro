@@ -1,0 +1,29 @@
+# Tymczasowa diagnostyka (tylko liczby, bez danych) – do usunięcia
+name: Diag
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - env: {SA: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}"}
+        run: printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+      - env: {GOOGLE_APPLICATION_CREDENTIALS: "${{ runner.temp }}/sa.json"}
+        run: |
+          cd "$RUNNER_TEMP" && npm i -s google-auth-library@9 >/dev/null
+          cat > d.cjs <<'JS'
+          const {GoogleAuth}=require('google-auth-library');
+          (async()=>{const c=await new GoogleAuth({scopes:['https://www.googleapis.com/auth/datastore']}).getClient();
+          const B='https://firestore.googleapis.com/v1/projects/cargoplannerpro/databases/(default)/documents';
+          const cs=(await c.request({url:B+'/companies?pageSize=50'})).data.documents||[];
+          for(const d of cs){const id=d.name.split('/').pop();const f=d.fields||{};const mem=((f.members||{}).arrayValue||{}).values||[];
+           const isMem=mem.some(v=>(v.stringValue||'').toLowerCase()==='lukasz.grudka@gmail.com');
+           let st=null;try{st=(await c.request({url:B+'/companies/'+id+'/stacks/_status'})).data}catch(e){}
+           const w=st&&st.fields&&st.fields.wyd&&st.fields.wyd.mapValue&&st.fields.wyd.mapValue.fields||{};
+           const nW=Object.values(w).filter(v=>!('nullValue' in v)).length;
+           let n=0;try{n=((await c.request({url:B+'/companies/'+id+'/stacks?pageSize=300&mask.fieldPaths=ord'})).data.documents||[]).length}catch(e){}
+           console.log('firma#'+cs.indexOf(d),'członków',mem.length,'admin członkiem',isMem,'_status',!!st,'wydane',nW,'dokumentów stacks',n)}
+          })().catch(e=>{console.error(e.response?.data?JSON.stringify(e.response.data):e.message);process.exit(1)});
+          JS
+          node d.cjs
