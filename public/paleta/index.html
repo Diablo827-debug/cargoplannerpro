@@ -936,7 +936,12 @@ let A,B;if(m.wid!==undefined&&m.dep!==undefined){A='wid';B='dep'}else if(m.len!=
 if(!A||m.hei===undefined)continue;
 const out=[];for(let j=r+1;j<sh.rows.length;j++){const x=sh.rows[j]||[];const num=k=>m[k]===undefined?NaN:parseFloat(String(x[m[k]]??'').replace(',','.'));
 const parts=k=>m[k]===undefined?[]:String(x[m[k]]??'').replace(/,/g,'.').split(/\s*[x×*]\s*/i).map(parseFloat).filter(v=>!isNaN(v));
-const [l,l2]=parts(A),[w,w2]=parts(B),[h,h2]=parts('hei');if(!(l>0&&w>0&&h>=0))continue;
+const [l,l2]=parts(A),[w,w2]=parts(B),[h,h2]=parts('hei');
+/* FORMATKA / TABLEBOARD w symbolu: szerokość × wysokość = wymiary formatki, grubość z „grubość wieńca/blatu” */
+{const sy0=(m.sym!==undefined?String(x[m.sym]??''):'')+' '+(m.n!==undefined?String(x[m.n]??''):'');if(/formatk|table\s*-?\s*board/i.test(sy0)){const a1=num(A)>0?parts(A)[0]:NaN,b1=parts('hei')[0];const fa=a1>0?a1:(w>0?w:NaN),fb=b1>0?b1:(w>0&&a1>0?w:NaN);
+ if(fa>0&&fb>0){const tb0=num('tb'),T0=tb0>5&&tb0<=60?tb0/10:tb0>0&&tb0<=6?tb0:1.8;const q0=num('q')>0?Math.round(num('q')):1;const nm0=(String(x[m.n]??'').split(/\r?\n/).map(v=>v.trim()).find(Boolean)||String(x[m.sym]??'').split(/\r?\n/).map(v=>v.trim()).find(Boolean)||'Formatka').replace(/\s+/g,' ').slice(0,42);
+  out.push({n:nm0,t:'flat',l:r1(Math.max(fa,fb)),w:r1(Math.min(fa,fb)),h:T0,kg:num('kg')>0?num('kg'):'',q:q0,fixT:1,fragile:false,side:false,note:'',code:'FORMATKA'});continue}}}
+if(!(l>0&&w>0&&h>=0))continue;
 const symR=m.sym!==undefined?String(x[m.sym]??'').trim():'',SL=symR.split(/\r?\n|\s+\/\s+/).map(v=>v.trim()).filter(Boolean),code=SL[0]||'',pname=SL.slice(1).join(' ')||(/\s/.test(code)?code:''),op=m.n!==undefined?(String(x[m.n]??'').split(/\r?\n/).map(v=>v.trim()).find(Boolean)||'').replace(/\s+/g,' '):'',sym=symR.replace(/\s+/g,' ');
 if(!h&&!/blat|board|p[łl]yt/i.test(sym+' '+op))continue;
 const nm=(pname||op||code).replace(/\s+-\s+P048\w*$/,'').slice(0,42).trim();
