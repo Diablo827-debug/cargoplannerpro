@@ -1015,6 +1015,7 @@ let items2=conv;{const isMod=r=>/\bmodern\b|reception\s*desk|reprezentacyjn/i.te
  if(tg.length){const D=desksFromRozkroj(sheets);const deskBases=[...new Set(items2.filter(r=>/_BI_/i.test(r.code||'')).map(r=>r.base||r.n))];const used=new Set(),add=[];let miss=false;
   tg.forEach(b=>{const r0=items2.find(r=>(r.base||r.n)===b);let blk=D.find(x=>!used.has(x)&&r0&&Math.abs(x.W-Math.max(r0.l,r0.w))<1.5);if(!blk){const i=deskBases.indexOf(b);if(D[i]&&!used.has(D[i]))blk=D[i]}if(!blk){miss=true;return}used.add(blk);add.push(...blk.items)});
   if(miss)mt.wait='rozkroj';else{const hasK=add.some(x=>x.t==='solid');items2=[...items2.filter(r=>!tg.includes(r.base||r.n)&&!(hasK&&(/_KR_/i.test(r.code||'')||/^kontener/i.test(String(r.n||''))))),...add];mt.rz=true}}}
+/* zamówienie z samych formatek (Formatka/Tableboard) → zawsze na płasko */if(items2.length&&items2.every(r=>r.code==='FORMATKA'))items2.forEach(r=>{r.pose='flat'});
 return{items:items2,meta:mt,sheet:got.sheet,mm,file:f.name}}
 async function importFile(f){if(batch.length){importMany([f]);return}const box=$('impMsg');box.innerHTML='<p class="msg info">Wczytuję plik…</p>';$('batchBox').innerHTML='';batch=[];
 try{const g=await parseFile(f);if(!g){box.innerHTML='<p class="msg err">Nie znalazłem w pliku kolumn z wymiarami (długość, szerokość, wysokość). Podeślij przykładowy plik – dopasuję import do Waszego formatu.</p>';return}
