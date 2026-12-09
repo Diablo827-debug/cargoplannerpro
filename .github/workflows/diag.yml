@@ -11,6 +11,7 @@ jobs:
         run: printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
       - env: {GOOGLE_APPLICATION_CREDENTIALS: "${{ runner.temp }}/sa.json"}
         run: |
+          export DAY=2026-12-09
           cd "$RUNNER_TEMP" && npm i -s google-auth-library@9 >/dev/null
           cat > d.cjs <<'JS'
           const {GoogleAuth}=require('google-auth-library');
@@ -23,6 +24,12 @@ jobs:
            const w=st&&st.fields&&st.fields.wyd&&st.fields.wyd.mapValue&&st.fields.wyd.mapValue.fields||{};
            const nW=Object.values(w).filter(v=>!('nullValue' in v)).length,nWall=Object.keys(w).length;const F=st&&st.fields||{};const cnt=k=>F[k]&&F[k].mapValue&&F[k].mapValue.fields?Object.keys(F[k].mapValue.fields).length:0;const ut=st&&st.updateTime;
            let n=0;try{n=((await c.request({url:B+'/companies/'+id+'/stacks?pageSize=300&mask.fieldPaths=ord'})).data.documents||[]).length}catch(e){}
+           try{let all=[],tok='';do{const q=(await c.request({url:B+'/companies/'+id+'/stacks?pageSize=300'+(tok?'&pageToken='+tok:'')})).data;all=all.concat(q.documents||[]);tok=q.nextPageToken||''}while(tok);
+            const V=v=>v==null?null:'stringValue' in v?v.stringValue:'integerValue' in v?+v.integerValue:'doubleValue' in v?v.doubleValue:'booleanValue' in v?v.booleanValue:'nullValue' in v?null:'arrayValue' in v?(v.arrayValue.values||[]).map(V):'mapValue' in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,V(x)])):null;
+            const prn=F.prn?V(F.prn):{};const day=process.env.DAY;const T=all.map(d=>V({mapValue:{fields:d.fields||{}}})).filter(x=>x.due===day&&x.ord);
+            const byOrd={};T.forEach(x=>{byOrd[x.ord]=(byOrd[x.ord]||0)+1});
+            console.log('dzień',day,'zapisanych dok.',T.length,'różnych zamówień',Object.keys(byOrd).length,'duplikaty',Object.values(byOrd).filter(n=>n>1).length,'oznaczone jako drukowane',Object.keys(byOrd).filter(o=>prn[o]).length);
+            T.forEach((x,i)=>{const P=x.pallets||[];console.log(' zam#'+i,'palet',P.length,'pustych',P.filter(p=>!(p.placed||[]).length).length,'gab niezaakc.',P.filter(p=>p.gab&&!p.acc).length,'na półce',(x.shelf||[]).length,'custom',x.custom,'ship',x.ship||'-','ded',!!x.dedPal,'drukowane',!!prn[x.ord])})}catch(e){console.log('err',e.message)}
            console.log('firma#'+cs.indexOf(d),'członków',mem.length,'admin członkiem',isMem,'_status',!!st,'wydane',nW,'kluczy wyd',nWall,'prn',cnt('prn'),'due',cnt('due'),'pola',Object.keys(F).join('/'),'zmiana',ut,'dokumentów stacks',n)}
           })().catch(e=>{console.error(e.response?.data?JSON.stringify(e.response.data):e.message);process.exit(1)});
           JS
