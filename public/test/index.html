@@ -957,7 +957,7 @@ if(deskT.test(txt)&&!/_(KR|KD|SB|SU|NW|RG|SZ)_/i.test(code)&&!/^(kontener|komod|
  F=(n,a,b,k,th,last)=>it({desk:!!last,fixT:1,base,n:base+' – '+n,t:'flat',l:r1(Math.max(a,b)),w:r1(Math.min(a,b)),h:th,q:qq*k,note:n==='blat'?nt:''});
  const hb=Math.min(!(l2>0)&&h2>0&&h2<h?h2:36,Math.max(5,h-T-2));
  /* biurka z kontenerami zamiast nóg: MARON, FELIX, ELTON, JASPER, RONALD, SIMON – 2 kontenery; NATAL, LUCAS, ORSON, KRIS, PORTER – 1 kontener */
- const nK=/\b(maron|felix|elton|jasper|ronald|simon|maestro)\b/i.test(txt+' '+base)?2:/\b(natal|lucas|orson|kris|porter)\b/i.test(txt+' '+base)?1:0;
+ const nK=/\b(maron|maraton|felix|elton|jasper|ronald|simon|maestro)\b/i.test(txt+' '+base)?2:/\b(natal|lucas|orson|kris|porter)\b/i.test(txt+' '+base)?1:0;
  /* kontener 20–40 kg zależnie od wielkości (ok. 30 kg przy 40×60×72) */const kKg=(kl,kd,kh)=>Math.max(20,Math.min(40,Math.round(kl*kd*kh/172800*30)));
  /* MAESTRO: blat skręcony z dwoma wieńcami 18 mm odsuniętymi 13 cm – jedna sztywna bryła ok. 18 cm, lekka; + 2 kontenery jak w Maronie */
  if(/\bmaestro\b/i.test(txt+' '+base)){/* blat z wieńcami stoi na boku, a 2 kontenery stoją przy nim i podpierają go, żeby się nie przewrócił → liczymy jako jeden zestaw */
